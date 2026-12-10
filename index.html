@@ -2297,44 +2297,37 @@ const react = new THREE.Group(); react.position.set(...NODES[1].pos); react.posi
   };
   lbl('คิด', Math.PI / 2); lbl('ทำ', Math.PI * 7 / 6); lbl('ดูผล', -Math.PI / 6);
 }
-// big MCP logo floating in the dusk windscreen sky (shown right after the hardware/equipment steps)
-const mcpCanvas = document.createElement('canvas'); mcpCanvas.width = 1280; mcpCanvas.height = 860;
+// big MCP logo floating in the dusk windscreen sky
+const mcpCanvas = document.createElement('canvas'); mcpCanvas.width = 1024; mcpCanvas.height = 1024;
 const mcpTex = new THREE.CanvasTexture(mcpCanvas); mcpTex.colorSpace = THREE.SRGBColorSpace; mcpTex.anisotropy = 8;
 let mcpDrawn = false;
 function paintMcpHero(logo) {
-  const g = mcpCanvas.getContext('2d'), W = 1280, H = 860, cx = W / 2, cy = 330;
+  const g = mcpCanvas.getContext('2d'), W = 1024, H = 1024, cx = W / 2, cy = H / 2;
   g.clearRect(0, 0, W, H);
-  const aura = g.createRadialGradient(cx, cy, 40, cx, cy, 380);
-  aura.addColorStop(0, 'rgba(138, 255, 200, 0.36)');
-  aura.addColorStop(0.5, 'rgba(127, 216, 255, 0.14)');
+  const aura = g.createRadialGradient(cx, cy, 80, cx, cy, 500);
+  aura.addColorStop(0, 'rgba(138, 255, 200, 0.38)');
+  aura.addColorStop(0.55, 'rgba(127, 216, 255, 0.14)');
   aura.addColorStop(1, 'rgba(127, 216, 255, 0)');
   g.fillStyle = aura; g.fillRect(0, 0, W, H);
   g.save();
-  g.beginPath(); g.arc(cx, cy, 225, 0, Math.PI * 2);
-  const bg = g.createLinearGradient(cx - 225, cy - 225, cx + 225, cy + 225);
+  g.beginPath(); g.arc(cx, cy, 385, 0, Math.PI * 2);
+  const bg = g.createLinearGradient(cx - 385, cy - 385, cx + 385, cy + 385);
   bg.addColorStop(0, 'rgba(30, 52, 92, 0.72)'); bg.addColorStop(1, 'rgba(10, 20, 44, 0.84)');
   g.fillStyle = bg; g.fill();
-  g.lineWidth = 8; g.strokeStyle = '#8affc8'; g.shadowColor = '#8affc8'; g.shadowBlur = 34; g.stroke();
+  g.lineWidth = 10; g.strokeStyle = '#8affc8'; g.shadowColor = '#8affc8'; g.shadowBlur = 40; g.stroke();
   g.restore();
   if (logo) {
-    g.save(); g.shadowColor = 'rgba(138, 255, 200, 0.85)'; g.shadowBlur = 26;
-    const sz = 290; g.drawImage(logo, cx - sz / 2, cy - sz / 2, sz, sz);
+    g.save(); g.shadowColor = 'rgba(138, 255, 200, 0.9)'; g.shadowBlur = 32;
+    const sz = 550; g.drawImage(logo, cx - sz / 2, cy - sz / 2, sz, sz);
     g.restore();
   }
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.save(); g.shadowColor = 'rgba(138, 255, 200, 0.75)'; g.shadowBlur = 22;
-  g.fillStyle = '#ffffff'; g.font = '700 104px Rajdhani, sans-serif';
-  g.fillText('MCP', cx, 665);
-  g.restore();
-  g.fillStyle = '#8affc8'; g.font = '600 42px Rajdhani, sans-serif';
-  g.fillText('MODEL CONTEXT PROTOCOL', cx, 755);
   mcpTex.needsUpdate = true;
 }
 const mcpHero = new THREE.Mesh(
-  new THREE.PlaneGeometry(15.5, 10.4),
+  new THREE.PlaneGeometry(13.2, 13.2),
   new THREE.MeshBasicMaterial({ map: mcpTex, transparent: true, depthWrite: false, fog: false, toneMapped: false })
 );
-mcpHero.position.set(-0.3, 11.2, -38);
+mcpHero.position.set(-0.3, 11.4, -38);
 mcpHero.scale.setScalar(0.001);
 mcpHero.visible = false;
 ch2.add(mcpHero);
@@ -2710,8 +2703,8 @@ function showChapter2() {
   showChapter3();
   // cards
   const th = onMcp
-    ? ['MODEL CONTEXT PROTOCOL · MCP', 'MCP คืออะไร?',
-       '<b>Model Context Protocol (MCP)</b> คือมาตรฐานเปิดสำหรับเชื่อมต่อ <b>AI (LLM)</b> เข้ากับเครื่องมือ ข้อมูล และอุปกรณ์ภายนอกอย่างเป็นระบบ<br>ทำหน้าที่ประกาศเครื่องมือและพารามิเตอร์ให้โมเดลเข้าใจได้ทันที ช่วยให้สลับโมเดลได้อย่างอิสระ และสั่งงานทั้ง <b>X-Plane 12</b> กับ<b>ฮาร์ดแวร์จริง</b>ผ่านมาตรฐานเดียวกัน',
+    ? ['MODEL CONTEXT PROTOCOL · MCP SERVER', 'MCP Server คืออะไร?',
+       '<b>MCP Server</b> คือโปรแกรมตัวกลางที่รวบรวมและเปิดให้บริการเครื่องมือ (<b>Tools</b>) และคำสั่งของระบบต่างๆ ตามมาตรฐาน <b>Model Context Protocol</b><br>ทำหน้าที่รับคำสั่งจาก <b>AI (LLM)</b> ผ่าน <b>JSON-RPC</b> ไปควบคุมระบบปลายทางอย่าง <b>X-Plane 12</b> และ<b>ฮาร์ดแวร์จริง</b> พร้อมส่งผลลัพธ์กลับให้โมเดลอย่างปลอดภัยและเป็นระบบ',
        MCP_ICON]
     : THEORY[step];
   clearTimeout(thTimer);
@@ -2726,7 +2719,7 @@ function showChapter2() {
 }
 function animateChapter2(dt, t) {
   if (!mcpDrawn) { mcpDrawn = true; const img = new Image(); img.onload = () => paintMcpHero(img); img.src = MCP_ICON; }
-  if (mcpHero.visible) mcpHero.position.y = 11.2 + Math.sin(t * 1.4) * 0.25;
+  if (mcpHero.visible) mcpHero.position.y = 11.4 + Math.sin(t * 1.4) * 0.25;
   for (const L of linkObj) if (L.dot.visible) { L.t = (L.t + dt * 0.45) % 1; L.dot.position.copy(L.curve.getPoint(L.t)); }
   if (react.visible) {
     const u = react.userData; u.a -= dt * 1.1;
