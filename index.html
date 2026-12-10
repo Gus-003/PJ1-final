@@ -2964,10 +2964,10 @@ function showChapter2() {
       'ส่วนหน้าฝั่งผู้ใช้ที่เชื่อม <b>LLM</b> เข้ากับ <b>MCP Server</b> ผ่าน <b>JSON-RPC</b><br>รับคำสั่งภาษาธรรมชาติผ่านเว็บอินเทอร์เฟซ <b>Gradio</b> แล้ววนรอบคิด-เรียกเครื่องมือ-แสดงผลตอบกลับทันที',
       GRADIO_ICON],
   };
-  const th = onMcp ? mcpCards[step] : THEORY[step];
+  const th = onMcp ? mcpCards[step] : (step >= 1 && step <= 7 ? THEORY[step] : null);
   clearTimeout(thTimer);
   const wait = thHold - performance.now();
-  if (th && wait > 0) { $('th').classList.remove('show'); thTimer = setTimeout(() => { if (THEORY[step] || (step >= MCP_STEP && step <= MCP_CHAT_STEP)) $('th').classList.add('show'); }, wait); }
+  if (th && wait > 0) { $('th').classList.remove('show'); thTimer = setTimeout(() => { if ((step >= 1 && step <= 7 && THEORY[step]) || (step >= MCP_STEP && step <= MCP_CHAT_STEP)) $('th').classList.add('show'); }, wait); }
   else $('th').classList.toggle('show', !!th);
   $('th').classList.toggle('side', step >= 1 && step <= 7);
   $('th').classList.toggle('hero', onMcpTools);
