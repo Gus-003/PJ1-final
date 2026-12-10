@@ -386,6 +386,9 @@
 <div id="mcp-flow" aria-hidden="true">
   <svg class="flow-svg" viewBox="0 0 900 420" preserveAspectRatio="none">
     <defs>
+      <marker id="arr-orange" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+        <path d="M1,1 L11,6 L1,11 z" fill="#ff9f2e"/>
+      </marker>
       <marker id="arr-mint" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
         <path d="M1,1 L11,6 L1,11 z" fill="#8affc8"/>
       </marker>
@@ -393,8 +396,8 @@
         <path d="M1,1 L11,6 L1,11 z" fill="#7fd8ff"/>
       </marker>
     </defs>
-    <!-- MCP Server -> MCP Client -->
-    <path class="flow-line" style="color:#8affc8" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 335 95 L 258 95"/>
+    <!-- MCP Client -> MCP Server -->
+    <path class="flow-line" style="color:#ff9f2e" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 250 95 L 327 95"/>
     <!-- MCP Server -> LLM -->
     <path class="flow-line" style="color:#8affc8" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 450 160 L 450 252"/>
     <!-- LLM -> Result -->
