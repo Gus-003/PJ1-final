@@ -224,35 +224,23 @@
   #ag-chat .ag-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
   #ag-chat .ag-badge { font-family: 'Rajdhani', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
     padding: 3px 9px; border-radius: 999px; color: #ffd180; background: rgba(249,155,20,.16); border: 1px solid rgba(255,159,46,.42); }
-  #ag-chat .ag-body { min-height: 210px; padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
+  #ag-chat .ag-body { min-height: 224px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
   #ag-chat .ag-placeholder { display: flex; align-items: center; gap: 6px; }
   #ag-chat .ag-caret { width: 2px; height: 17px; background: rgba(255,255,255,.85); animation: blink 1s steps(1) infinite; }
   #ag-chat .ag-msg { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .5s ease; }
   #ag-chat.show .ag-msg { opacity: 1; transform: none; }
-  #ag-chat.show .ag-msg.m1 { transition-delay: .18s; }
-  #ag-chat.show .ag-msg.m2 { transition-delay: .52s; }
-  #ag-chat.show .ag-msg.m3 { transition-delay: .95s; }
-  #ag-chat .ag-user { align-self: flex-end; max-width: 86%; padding: 9px 14px; border-radius: 14px 14px 4px 14px;
-    background: linear-gradient(135deg, rgba(66,133,244,.38), rgba(37,99,235,.48)); border: 1px solid rgba(147,197,253,.42);
-    font-size: 14.5px; line-height: 1.5; color: #fff; }
-  #ag-chat .ag-tool { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04);
-    border: 1px solid rgba(255,255,255,.11); display: flex; flex-direction: column; gap: 6px; }
-  #ag-chat .ag-thought { font-family: 'Rajdhani', 'Prompt', sans-serif; font-size: 12px; font-weight: 600;
-    letter-spacing: .06em; color: rgba(203,213,225,.78); display: flex; align-items: center; gap: 6px; }
-  #ag-chat .ag-call { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px;
-    border-radius: 8px; background: rgba(10,16,30,.65); border: 1px solid rgba(138,255,200,.24);
-    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; color: #d8f3ff; }
-  #ag-chat .ag-ok { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 12px; color: #6ee7b7; flex: none; }
-  #ag-chat .ag-ai { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.55; color: #e8eefc; }
-  #ag-chat .ag-av { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
-    background: linear-gradient(135deg, rgba(249,209,0,.25), rgba(249,119,0,.35)); border: 1px solid rgba(255,159,46,.5);
-    font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 13px; color: #ffd180; }
+  #ag-chat.show .ag-msg.m1 { transition-delay: .15s; }
+  #ag-chat.show .ag-msg.m2 { transition-delay: .4s; }
+  #ag-chat.show .ag-msg.m3 { transition-delay: .65s; }
+  #ag-chat.show .ag-msg.m4 { transition-delay: .9s; }
+  #ag-chat .ag-bub { border-radius: 14px; }
+  #ag-chat .ag-bub.r { align-self: flex-end; border-bottom-right-radius: 4px;
+    background: linear-gradient(135deg, rgba(66,133,244,.34), rgba(37,99,235,.44)); border: 1px solid rgba(147,197,253,.4); }
+  #ag-chat .ag-bub.l { align-self: flex-start; border-bottom-left-radius: 4px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
   #ag-chat .ag-foot { padding: 10px 14px 12px; border-top: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.025); }
   #ag-chat .ag-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 14px;
     border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); font-size: 13.5px; color: rgba(226,232,240,.58); }
-  #ag-chat .ag-meta { display: flex; align-items: center; gap: 8px; }
-  #ag-chat .ag-pill { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .08em;
-    padding: 3px 8px; border-radius: 6px; background: rgba(138,255,200,.14); border: 1px solid rgba(138,255,200,.35); color: #8affc8; }
   #ag-chat .ag-send { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
     background: linear-gradient(135deg, #f9d100, #f97700); color: #111827; font-weight: 800; font-size: 15px; }
   #paper { --acc: #5aa0ff; position: fixed; right: 4vw; bottom: 6vh; z-index: 17; width: min(430px, 88vw); padding: 20px 24px;
@@ -363,14 +351,18 @@
 <div id="mcp-board" class="glass" aria-hidden="true"></div>
 <div id="ag-chat" class="glass" aria-hidden="true">
   <div class="ag-top">
-    <div class="ag-title"><span class="ag-dot"></span>Flight Control Agent · Gradio</div>
-    <span class="ag-badge">DEEPSEEK · REACT</span>
+    <div class="ag-title"><span class="ag-dot"></span>Gradio Chat</div>
   </div>
-  <div class="ag-body"></div>
+  <div class="ag-body">
+    <div class="ag-msg m1 ag-bub r" style="width:56%;height:34px"></div>
+    <div class="ag-msg m2 ag-bub l" style="width:72%;height:48px"></div>
+    <div class="ag-msg m3 ag-bub r" style="width:46%;height:34px"></div>
+    <div class="ag-msg m4 ag-bub l" style="width:66%;height:44px"></div>
+  </div>
   <div class="ag-foot">
     <div class="ag-box">
-      <span class="ag-placeholder"><i class="ag-caret"></i>พิมพ์คำสั่งควบคุมการบิน...</span>
-      <div class="ag-meta"><span class="ag-pill">MCP · 61 TOOLS</span><span class="ag-send">↑</span></div>
+      <span class="ag-placeholder"><i class="ag-caret"></i></span>
+      <span class="ag-send">↑</span>
     </div>
   </div>
 </div>
