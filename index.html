@@ -251,16 +251,22 @@
   #mcp-flow.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   #mcp-flow svg.flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #mcp-flow .flow-line { fill: none; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 10 8; animation: flowDash 1.4s linear infinite; filter: drop-shadow(0 0 7px currentColor); }
+    stroke-dasharray: 10 8; animation: flowDash 1.4s linear infinite; filter: drop-shadow(0 0 7px currentColor);
+    opacity: 0; transition: opacity .35s ease; }
   #mcp-flow .flow-lbl { font-family: 'Prompt', sans-serif; font-size: 20px; font-weight: 600; fill: #d8fff0;
-    paint-order: stroke; stroke: rgba(8,14,32,.9); stroke-width: 6px; stroke-linejoin: round; }
+    paint-order: stroke; stroke: rgba(8,14,32,.9); stroke-width: 6px; stroke-linejoin: round;
+    opacity: 0; transition: opacity .35s ease; }
+  #mcp-flow.show .flow-line, #mcp-flow.show .flow-lbl { opacity: 1; transition-delay: var(--d, 0s); }
   @keyframes flowDash { to { stroke-dashoffset: -36; } }
   #mcp-flow .flow-node { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; padding: 10px 12px; border-radius: 18px;
+    opacity: 0; transform: scale(.78) translateY(10px);
+    transition: opacity .4s ease, transform .5s cubic-bezier(.2,.9,.25,1.1);
     background: linear-gradient(145deg, rgba(24,36,72,.82), rgba(10,16,38,.9));
     -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
     border: 2px solid var(--acc, #8affc8);
     box-shadow: 0 12px 36px rgba(0,0,0,.42), 0 0 22px color-mix(in srgb, var(--acc, #8affc8) 36%, transparent), inset 0 1px 0 rgba(255,255,255,.45); }
+  #mcp-flow.show .flow-node { opacity: 1; transform: scale(1) translateY(0); transition-delay: var(--d, 0s); }
   #mcp-flow .flow-node b { font-family: 'Rajdhani', 'Prompt', sans-serif; font-size: clamp(16px, 1.9vw, 24px); font-weight: 700; color: #fff; line-height: 1.2; }
   #mcp-flow .flow-node span { margin-top: 4px; font-size: clamp(11px, 1.15vw, 14px); font-weight: 400; color: rgba(226,238,255,.9); line-height: 1.3; }
   #mcp-flow .flow-chat { align-items: stretch; justify-content: center; text-align: left; padding: 10px 12px; gap: 6px;
@@ -410,36 +416,36 @@
         <path d="M1,1 L11,6 L1,11 z" fill="#ffd27f"/>
       </marker>
     </defs>
-    <!-- Shrunken Chat -> MCP Client -->
-    <path class="flow-line" style="color:#cfe3ff" stroke="#cfe3ff" marker-end="url(#arr-white)" d="M 220 96 L 284 96"/>
-    <!-- MCP Client <-> MCP Server (with 'ผลลัพธ์' above bottom return arrow) -->
-    <path class="flow-line" style="color:#ff9f2e" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 492 66 L 608 66"/>
-    <text class="flow-lbl" x="554" y="114" text-anchor="middle">ผลลัพธ์</text>
-    <path class="flow-line" style="color:#8affc8" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 616 132 L 500 132"/>
-    <!-- MCP Client <-> LLM -->
-    <path class="flow-line" style="color:#ff9f2e" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 368 166 L 368 252"/>
-    <path class="flow-line" style="color:#7fd8ff" stroke="#7fd8ff" marker-end="url(#arr-blue)" d="M 416 260 L 416 174"/>
-    <!-- MCP Server <-> Device -->
-    <path class="flow-line" style="color:#8affc8" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 816 76 L 900 76"/>
-    <path class="flow-line" style="color:#ffd27f" stroke="#ffd27f" marker-end="url(#arr-gold)" d="M 908 116 L 824 116"/>
+    <!-- 1. Shrunken Chat -> MCP Client -->
+    <path class="flow-line" style="color:#cfe3ff;--d:.45s" stroke="#cfe3ff" marker-end="url(#arr-white)" d="M 220 96 L 284 96"/>
+    <!-- 2. MCP Client <-> MCP Server (with 'ผลลัพธ์' above bottom return arrow) -->
+    <path class="flow-line" style="color:#ff9f2e;--d:1.25s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 492 66 L 608 66"/>
+    <text class="flow-lbl" style="--d:2.05s" x="554" y="114" text-anchor="middle">ผลลัพธ์</text>
+    <path class="flow-line" style="color:#8affc8;--d:2.05s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 616 132 L 500 132"/>
+    <!-- 3. MCP Client <-> LLM -->
+    <path class="flow-line" style="color:#ff9f2e;--d:2.60s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 368 166 L 368 252"/>
+    <path class="flow-line" style="color:#7fd8ff;--d:3.40s" stroke="#7fd8ff" marker-end="url(#arr-blue)" d="M 416 260 L 416 174"/>
+    <!-- 4. MCP Server <-> Device -->
+    <path class="flow-line" style="color:#8affc8;--d:3.95s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 816 76 L 900 76"/>
+    <path class="flow-line" style="color:#ffd27f;--d:4.80s" stroke="#ffd27f" marker-end="url(#arr-gold)" d="M 908 116 L 824 116"/>
   </svg>
-  <div class="flow-node flow-chat" style="--acc:#cfe3ff;left:1.07%;top:6.19%;width:18.57%;height:33.33%">
+  <div class="flow-node flow-chat" style="--acc:#cfe3ff;--d:.05s;left:1.07%;top:6.19%;width:18.57%;height:33.33%">
     <div class="fc-who">USER · COMMAND</div>
     <div class="fc-in">ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก</div>
   </div>
-  <div class="flow-node" style="--acc:#ff9f2e;left:26.07%;top:6.19%;width:17.86%;height:33.33%">
+  <div class="flow-node" style="--acc:#ff9f2e;--d:.80s;left:26.07%;top:6.19%;width:17.86%;height:33.33%">
     <b>MCP Client</b>
     <span>รับคำสั่งจากผู้ใช้</span>
   </div>
-  <div class="flow-node" style="--acc:#8affc8;left:55.00%;top:6.19%;width:17.86%;height:33.33%">
+  <div class="flow-node" style="--acc:#8affc8;--d:1.60s;left:55.00%;top:6.19%;width:17.86%;height:33.33%">
     <b>MCP Server</b>
     <span>เรียกใช้เครื่องมือ</span>
   </div>
-  <div class="flow-node" style="--acc:#ffd27f;left:81.07%;top:6.19%;width:17.86%;height:33.33%">
+  <div class="flow-node" style="--acc:#ffd27f;--d:4.30s;left:81.07%;top:6.19%;width:17.86%;height:33.33%">
     <b>Device</b>
     <span>X-Plane 12 · ฮาร์ดแวร์</span>
   </div>
-  <div class="flow-node" style="--acc:#7fd8ff;left:26.07%;top:61.90%;width:17.86%;height:31.43%">
+  <div class="flow-node" style="--acc:#7fd8ff;--d:2.95s;left:26.07%;top:61.90%;width:17.86%;height:31.43%">
     <b>LLM</b>
     <span>ประมวลผลและตัดสินใจ</span>
   </div>
@@ -3301,7 +3307,7 @@ function goStep(n) {
     setWeather(0, 1.0);
     playChat('rainDemo', prevStep > RAIN_STEP);
   } else if (step === FLOW_STEP) {
-    rainTimer = setTimeout(() => { if (step === FLOW_STEP) setWeather(1, 2.2); }, 900);
+    rainTimer = setTimeout(() => { if (step === FLOW_STEP) setWeather(1, 2.2); }, 4300);
   } else {
     playChat(null);
     setWeather(0, 1.2);
