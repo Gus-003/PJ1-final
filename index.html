@@ -224,7 +224,9 @@
   #ag-chat .ag-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
   #ag-chat .ag-badge { font-family: 'Rajdhani', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
     padding: 3px 9px; border-radius: 999px; color: #ffd180; background: rgba(249,155,20,.16); border: 1px solid rgba(255,159,46,.42); }
-  #ag-chat .ag-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
+  #ag-chat .ag-body { min-height: 210px; padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
+  #ag-chat .ag-placeholder { display: flex; align-items: center; gap: 6px; }
+  #ag-chat .ag-caret { width: 2px; height: 17px; background: rgba(255,255,255,.85); animation: blink 1s steps(1) infinite; }
   #ag-chat .ag-msg { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .5s ease; }
   #ag-chat.show .ag-msg { opacity: 1; transform: none; }
   #ag-chat.show .ag-msg.m1 { transition-delay: .18s; }
@@ -364,21 +366,10 @@
     <div class="ag-title"><span class="ag-dot"></span>Flight Control Agent · Gradio</div>
     <span class="ag-badge">DEEPSEEK · REACT</span>
   </div>
-  <div class="ag-body">
-    <div class="ag-msg m1 ag-user">ขอฝนตกหนัก ทัศนวิสัยต่ำ แล้วเปิดไฟลงจอดให้หน่อย</div>
-    <div class="ag-msg m2 ag-tool">
-      <div class="ag-thought">▾ Thought for 1s · Calling 2 MCP tools</div>
-      <div class="ag-call"><span>set_weather(rain=1.0, visibility=1200)</span><span class="ag-ok">✓ DONE</span></div>
-      <div class="ag-call"><span>set_landing_lights(on=true)</span><span class="ag-ok">✓ DONE</span></div>
-    </div>
-    <div class="ag-msg m3 ag-ai">
-      <div class="ag-av">AI</div>
-      <div>ปรับสภาพอากาศเป็นฝนตกหนัก ลดทัศนวิสัยเหลือ 1,200 เมตร และเปิดไฟลงจอดใน X-Plane 12 เรียบร้อยครับ</div>
-    </div>
-  </div>
+  <div class="ag-body"></div>
   <div class="ag-foot">
     <div class="ag-box">
-      <span>พิมพ์คำสั่งควบคุมการบิน...</span>
+      <span class="ag-placeholder"><i class="ag-caret"></i>พิมพ์คำสั่งควบคุมการบิน...</span>
       <div class="ag-meta"><span class="ag-pill">MCP · 61 TOOLS</span><span class="ag-send">↑</span></div>
     </div>
   </div>
@@ -2872,8 +2863,8 @@ function showChapter2() {
     [MCP_CLIENT_STEP]: ['MCP CLIENT · GRADIO', 'MCP Client คืออะไร?',
       'ส่วนหน้าฝั่งผู้ใช้ที่เชื่อม <b>LLM</b> เข้ากับ <b>MCP Server</b> ผ่าน <b>JSON-RPC</b><br>รับคำสั่งภาษาธรรมชาติผ่านเว็บอินเทอร์เฟซ <b>Gradio</b> แล้ววนรอบคิด-เรียกเครื่องมือ-แสดงผลตอบกลับทันที',
       GRADIO_ICON],
-    [MCP_CHAT_STEP]: ['MCP CLIENT · LIVE INTERACTION', 'MCP Client · ตัวอย่างการสนทนา',
-      'ผู้ใช้พิมพ์คำสั่งภาษาธรรมชาติผ่าน <b>Gradio</b> → โมเดลคิดและเรียก <b>MCP Tools</b> อัตโนมัติแล้วตอบกลับทันที',
+    [MCP_CHAT_STEP]: ['MCP CLIENT · GRADIO', 'MCP Client คืออะไร?',
+      'ส่วนหน้าฝั่งผู้ใช้ที่เชื่อม <b>LLM</b> เข้ากับ <b>MCP Server</b> ผ่าน <b>JSON-RPC</b><br>รับคำสั่งภาษาธรรมชาติผ่านเว็บอินเทอร์เฟซ <b>Gradio</b> แล้ววนรอบคิด-เรียกเครื่องมือ-แสดงผลตอบกลับทันที',
       GRADIO_ICON],
   };
   const th = onMcp ? mcpCards[step] : THEORY[step];
