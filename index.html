@@ -244,19 +244,22 @@
     border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); font-size: 13.5px; color: rgba(226,232,240,.58); }
   #ag-chat .ag-send { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
     background: linear-gradient(135deg, #f9d100, #f97700); color: #111827; font-weight: 800; font-size: 15px; }
-  /* Step 15: MCP architecture flow diagram (Mini Chat -> MCP Client <-> MCP Server <-> Device, MCP Client <-> LLM) */
-  #mcp-flow { position: fixed; left: 50%; top: 48%; z-index: 18; width: min(1060px, 94vw); aspect-ratio: 1120 / 420;
-    transform: translate(-50%, -50%) scale(.93); opacity: 0; pointer-events: none;
-    transition: opacity .55s ease, transform .65s cubic-bezier(.2,.9,.25,1.08); }
+  /* Steps 15-17: Scroll-stepped MCP architecture flow diagram */
+  #mcp-flow { position: fixed; left: 50%; top: 48%; z-index: 18; width: min(1100px, 95vw); aspect-ratio: 1180 / 450;
+    transform: translate(-50%, -50%) scale(.94); opacity: 0; pointer-events: none;
+    transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08); }
   #mcp-flow.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   #mcp-flow svg.flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #mcp-flow .flow-line { fill: none; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 10 8; animation: flowDash 1.4s linear infinite; filter: drop-shadow(0 0 7px currentColor);
     opacity: 0; transition: opacity .35s ease; }
-  #mcp-flow .flow-lbl { font-family: 'Prompt', sans-serif; font-size: 20px; font-weight: 600; fill: #d8fff0;
-    paint-order: stroke; stroke: rgba(8,14,32,.9); stroke-width: 6px; stroke-linejoin: round;
+  #mcp-flow .flow-lbl { font-family: 'Prompt', sans-serif; font-size: 16.5px; font-weight: 600; fill: #eef6ff;
+    paint-order: stroke; stroke: rgba(8,14,32,.92); stroke-width: 6px; stroke-linejoin: round;
     opacity: 0; transition: opacity .35s ease; }
-  #mcp-flow.show .flow-line, #mcp-flow.show .flow-lbl { opacity: 1; transition-delay: var(--d, 0s); }
+  #mcp-flow .flow-lbl.mint { fill: #b8ffe0; }
+  #mcp-flow .flow-lbl.orange { fill: #ffd28a; }
+  #mcp-flow .flow-lbl.blue { fill: #bfeaff; }
+  #mcp-flow .flow-lbl.gold { fill: #ffe6a8; }
   @keyframes flowDash { to { stroke-dashoffset: -36; } }
   #mcp-flow .flow-node { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; padding: 10px 12px; border-radius: 18px;
@@ -266,14 +269,16 @@
     -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
     border: 2px solid var(--acc, #8affc8);
     box-shadow: 0 12px 36px rgba(0,0,0,.42), 0 0 22px color-mix(in srgb, var(--acc, #8affc8) 36%, transparent), inset 0 1px 0 rgba(255,255,255,.45); }
-  #mcp-flow.show .flow-node { opacity: 1; transform: scale(1) translateY(0); transition-delay: var(--d, 0s); }
-  #mcp-flow .flow-node b { font-family: 'Rajdhani', 'Prompt', sans-serif; font-size: clamp(16px, 1.9vw, 24px); font-weight: 700; color: #fff; line-height: 1.2; }
-  #mcp-flow .flow-node span { margin-top: 4px; font-size: clamp(11px, 1.15vw, 14px); font-weight: 400; color: rgba(226,238,255,.9); line-height: 1.3; }
+  #mcp-flow.s1 .st1, #mcp-flow.s2 .st2, #mcp-flow.s3 .st3 { opacity: 1; transition-delay: var(--d, 0s); }
+  #mcp-flow.s1 .flow-node.st1, #mcp-flow.s2 .flow-node.st2, #mcp-flow.s3 .flow-node.st3 { transform: scale(1) translateY(0); }
+  #mcp-flow.s3 .hide-s3 { opacity: 0; transition-delay: 0s; }
+  #mcp-flow .flow-node b { font-family: 'Rajdhani', 'Prompt', sans-serif; font-size: clamp(15px, 1.8vw, 23px); font-weight: 700; color: #fff; line-height: 1.2; }
+  #mcp-flow .flow-node span { margin-top: 4px; font-size: clamp(10.5px, 1.1vw, 13.5px); font-weight: 400; color: rgba(226,238,255,.9); line-height: 1.3; }
   #mcp-flow .flow-chat { align-items: stretch; justify-content: center; text-align: left; padding: 10px 12px; gap: 6px;
     background: linear-gradient(140deg, rgba(40,60,95,.74), rgba(12,24,48,.86)); }
-  #mcp-flow .flow-chat .fc-who { font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .24em; color: var(--gold); }
+  #mcp-flow .flow-chat .fc-who { font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .22em; color: var(--gold); }
   #mcp-flow .flow-chat .fc-in { padding: 7px 9px; border-radius: 10px; background: rgba(255,255,255,.12);
-    border: 1px solid rgba(255,255,255,.32); font-size: clamp(10.5px, 1.05vw, 13px); line-height: 1.38; color: #fff; }
+    border: 1px solid rgba(255,255,255,.32); font-size: clamp(10px, 1vw, 12.5px); line-height: 1.38; color: #fff; }
   #paper { --acc: #5aa0ff; position: fixed; right: 4vw; bottom: 6vh; z-index: 17; width: min(430px, 88vw); padding: 20px 24px;
     opacity: 0; transform: translateY(40px); pointer-events: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08);
     background: linear-gradient(140deg, rgba(30,40,80,.64), rgba(10,14,36,.76)); border-color: var(--acc);
@@ -398,7 +403,7 @@
   </div>
 </div>
 <div id="mcp-flow" aria-hidden="true">
-  <svg class="flow-svg" viewBox="0 0 1120 420" preserveAspectRatio="none">
+  <svg class="flow-svg" viewBox="0 0 1180 450" preserveAspectRatio="none">
     <defs>
       <marker id="arr-white" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
         <path d="M1,1 L11,6 L1,11 z" fill="#cfe3ff"/>
@@ -416,36 +421,42 @@
         <path d="M1,1 L11,6 L1,11 z" fill="#ffd27f"/>
       </marker>
     </defs>
-    <!-- 1. Shrunken Chat -> MCP Client -->
-    <path class="flow-line" style="color:#cfe3ff;--d:.45s" stroke="#cfe3ff" marker-end="url(#arr-white)" d="M 220 96 L 284 96"/>
-    <!-- 2. MCP Client -> MCP Server (top) & 5. MCP Server -> MCP Client with 'ผลลัพธ์' (last) -->
-    <path class="flow-line" style="color:#ff9f2e;--d:1.25s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 492 66 L 608 66"/>
-    <text class="flow-lbl" style="--d:4.80s" x="554" y="114" text-anchor="middle">ผลลัพธ์</text>
-    <path class="flow-line" style="color:#8affc8;--d:4.80s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 616 132 L 500 132"/>
-    <!-- 3. MCP Client <-> LLM -->
-    <path class="flow-line" style="color:#ff9f2e;--d:2.05s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 368 166 L 368 252"/>
-    <path class="flow-line" style="color:#7fd8ff;--d:2.85s" stroke="#7fd8ff" marker-end="url(#arr-blue)" d="M 416 260 L 416 174"/>
-    <!-- 4. MCP Server <-> Device -->
-    <path class="flow-line" style="color:#8affc8;--d:3.40s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 816 76 L 900 76"/>
-    <path class="flow-line" style="color:#ffd27f;--d:4.25s" stroke="#ffd27f" marker-end="url(#arr-gold)" d="M 908 116 L 824 116"/>
+    <!-- Stage 1: User -> MCP Client <-> MCP Server (ขอรายการเครื่องมือ / โชว์รายการเครื่องมือ) -->
+    <path class="flow-line st1" style="color:#cfe3ff;--d:.28s" stroke="#cfe3ff" marker-end="url(#arr-white)" d="M 204 118 L 256 118"/>
+    <path class="flow-line st1" style="color:#ff9f2e;--d:.82s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 456 90 L 640 90"/>
+    <text class="flow-lbl orange st1 hide-s3" style="--d:.82s" x="552" y="74" text-anchor="middle">ขอรายการเครื่องมือ</text>
+    <path class="flow-line st1" style="color:#8affc8;--d:1.35s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 648 156 L 464 156"/>
+    <text class="flow-lbl mint st1 hide-s3" style="--d:1.35s" x="552" y="140" text-anchor="middle">โชว์รายการเครื่องมือ</text>
+    <!-- Stage 2: MCP Client <-> LLM (ส่งเครื่องมือ / ผลการตัดสินใจ) -->
+    <path class="flow-line st2" style="color:#ff9f2e;--d:.08s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 332 188 L 332 284"/>
+    <text class="flow-lbl orange st2" style="--d:.08s" x="318" y="242" text-anchor="end">ส่งเครื่องมือ</text>
+    <path class="flow-line st2" style="color:#7fd8ff;--d:.72s" stroke="#7fd8ff" marker-end="url(#arr-blue)" d="M 388 292 L 388 196"/>
+    <text class="flow-lbl blue st2" style="--d:.72s" x="402" y="242" text-anchor="start">ผลการตัดสินใจ</text>
+    <!-- Stage 3: เรียกเครื่องมือ -> MCP Server <-> Device (สั่งการ / สถานะ) -> ผลลัพธ์ -->
+    <text class="flow-lbl orange st3" style="--d:.08s" x="552" y="74" text-anchor="middle">เรียกเครื่องมือ</text>
+    <path class="flow-line st3" style="color:#8affc8;--d:.38s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 840 90 L 968 90"/>
+    <text class="flow-lbl mint st3" style="--d:.38s" x="908" y="74" text-anchor="middle">สั่งการ</text>
+    <path class="flow-line st3" style="color:#ffd27f;--d:1.15s" stroke="#ffd27f" marker-end="url(#arr-gold)" d="M 976 156 L 848 156"/>
+    <text class="flow-lbl gold st3" style="--d:1.15s" x="908" y="140" text-anchor="middle">สถานะ</text>
+    <text class="flow-lbl mint st3" style="--d:1.55s" x="552" y="140" text-anchor="middle">ผลลัพธ์</text>
   </svg>
-  <div class="flow-node flow-chat" style="--acc:#cfe3ff;--d:.05s;left:1.07%;top:6.19%;width:18.57%;height:33.33%">
+  <div class="flow-node flow-chat st1" style="--acc:#cfe3ff;--d:.05s;left:1.02%;top:10.67%;width:16.27%;height:31.11%">
     <div class="fc-who">USER · COMMAND</div>
     <div class="fc-in">ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก</div>
   </div>
-  <div class="flow-node" style="--acc:#ff9f2e;--d:.80s;left:26.07%;top:6.19%;width:17.86%;height:33.33%">
+  <div class="flow-node st1" style="--acc:#ff9f2e;--d:.50s;left:22.37%;top:10.67%;width:16.27%;height:31.11%">
     <b>MCP Client</b>
     <span>รับคำสั่งจากผู้ใช้</span>
   </div>
-  <div class="flow-node" style="--acc:#8affc8;--d:1.60s;left:55.00%;top:6.19%;width:17.86%;height:33.33%">
+  <div class="flow-node st1" style="--acc:#8affc8;--d:1.05s;left:54.92%;top:10.67%;width:16.27%;height:31.11%">
     <b>MCP Server</b>
-    <span>เรียกใช้เครื่องมือ</span>
+    <span>จัดการเครื่องมือ</span>
   </div>
-  <div class="flow-node" style="--acc:#ffd27f;--d:3.75s;left:81.07%;top:6.19%;width:17.86%;height:33.33%">
+  <div class="flow-node st3" style="--acc:#ffd27f;--d:.70s;left:82.71%;top:10.67%;width:16.27%;height:31.11%">
     <b>Device</b>
     <span>X-Plane 12 · ฮาร์ดแวร์</span>
   </div>
-  <div class="flow-node" style="--acc:#7fd8ff;--d:2.40s;left:26.07%;top:61.90%;width:17.86%;height:31.43%">
+  <div class="flow-node st2" style="--acc:#7fd8ff;--d:.38s;left:22.37%;top:64.89%;width:16.27%;height:29.33%">
     <b>LLM</b>
     <span>ประมวลผลและตัดสินใจ</span>
   </div>
@@ -2909,7 +2920,7 @@ function showChapter2() {
   const onGradio = step === MCP_CLIENT_STEP || step === MCP_CHAT_STEP;
   const onAgChat = step === MCP_CHAT_STEP;
   const onRain = step === RAIN_STEP;
-  const onFlow = step === FLOW_STEP;
+  const onFlow = step >= FLOW_STEP && step <= FLOW_LAST;
   if (onMcpLogo && !mcpHero.visible) { gsap.killTweensOf(mcpHero.scale); mcpHero.visible = true; gsap.fromTo(mcpHero.scale, { x: 0.001, y: 0.001, z: 1 }, { x: 1, y: 1, duration: 0.85, delay: 0.45, ease: 'back.out(1.5)' }); }
   else if (!onMcpLogo && mcpHero.visible) { gsap.killTweensOf(mcpHero.scale); gsap.to(mcpHero.scale, { x: 0.001, y: 0.001, duration: 0.4, ease: 'power2.in', onComplete: () => (mcpHero.visible = false) }); }
   if (onGradio) {
@@ -2932,7 +2943,11 @@ function showChapter2() {
   $('chat').classList.toggle('show', onRain);
   $('chat').classList.toggle('shrink', onFlow);
   $('chat').classList.remove('docked');
-  $('mcp-flow').classList.toggle('show', onFlow);
+  const fl = $('mcp-flow');
+  fl.classList.toggle('show', onFlow);
+  fl.classList.toggle('s1', onFlow && step >= FLOW_STEP);
+  fl.classList.toggle('s2', onFlow && step >= FLOW_STEP + 1);
+  fl.classList.toggle('s3', onFlow && step >= FLOW_STEP + 2);
   gsap.to(dusk, { d: onMcp ? 1 : 0, duration: 2.2, ease: 'sine.inOut' });
   showChapter3();
   // cards
@@ -3191,9 +3206,12 @@ addEventListener('mousemove', (e) => {
 // 8 = fly back to current progress (SW -> WP4, HW -> start, legs beyond WP4 cleared)
 // 9 = MCP logo + MCP Server · 10-11 = MCP toolset categories 1-5 & 6-10
 // 12 = Gradio logo + MCP Client · 13 = Gradio shifts left + empty chat frame
-// 14 = User rain command card + live 3D rain outside · 15 = MCP Client / MCP Server / LLM / Result flow diagram
+// 14 = User rain command card (no rain yet)
+// 15 = Flow stage 1 (User -> MCP Client <-> MCP Server: ขอรายการเครื่องมือ / โชว์รายการเครื่องมือ)
+// 16 = Flow stage 2 (+ MCP Client <-> LLM: ส่งเครื่องมือ / ผลการตัดสินใจ)
+// 17 = Flow stage 3 (เรียกเครื่องมือ + MCP Server <-> Device: สั่งการ / สถานะ + ผลลัพธ์ + live rain)
 let step = 0;
-const MCP_STEP = 9, MCP_CLIENT_STEP = 12, MCP_CHAT_STEP = 13, RAIN_STEP = 14, FLOW_STEP = 15, MCP_LAST = 15;
+const MCP_STEP = 9, MCP_CLIENT_STEP = 12, MCP_CHAT_STEP = 13, RAIN_STEP = 14, FLOW_STEP = 15, FLOW_LAST = 17, MCP_LAST = 17;
 const stepCount = () => MCP_LAST + 1;
 const GRADIO_ICON = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 224"><defs><linearGradient id="g1" x1="-6.45%" x2="85.24%" y1="49.78%" y2="49.78%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient><linearGradient id="g2" x1="106.08%" x2="14.27%" y1="49.78%" y2="49.78%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient><linearGradient id="g3" x1="-12.87%" x2="169.8%" y1="75.86%" y2="74.88%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient></defs><path fill="url(#g1)" d="M119.871 64.78a16.346 16.346 0 0 1 16.258 0l111.654 64c10.956 6.28 10.956 22.083 0 28.363l-111.654 64a16.346 16.346 0 0 1-16.258 0l-111.654-64c-10.956-6.28-10.956-22.083 0-28.364l111.654-64Zm8.126 33.014-78.783 45.164 78.783 45.155 78.784-45.155-78.784-45.164Z"/><path fill="url(#g2)" d="M119.871 2.165a16.346 16.346 0 0 1 16.258 0l111.654 64c10.956 6.28 10.956 22.083 0 28.363l-111.654 64a16.346 16.346 0 0 1-16.258 0l-111.654-64c-10.956-6.28-10.956-22.083 0-28.363l111.654-64Zm8.126 33.015L49.214 80.343l78.783 45.156 78.784-45.156-78.784-45.163Z"/><path fill="url(#g3)" d="m120.19 64.755 16.174 28.412-111.93 63.723-16.175-28.412z"/></svg>');
 // MCP mark from the official repo (modelcontextprotocol/modelcontextprotocol docs/logo/dark.svg), cropped to the icon
@@ -3297,17 +3315,18 @@ function goStep(n) {
     const a = aimAt(cockpit.userData.gtn);
     const shift = step === 8 ? 0 : -0.046;                 // center the map on step 8 when no side card is open
     gsap.to(look, { tYaw: a.yaw + shift, tPitch: a.pitch - 0.004, tFov: 8.2, duration: wasFP ? 1.0 : 1.6, ease: 'power3.inOut' });
-  } else if (step === RAIN_STEP) {                         // wide cockpit windscreen view with live rain & rounded command card
+  } else if (step === RAIN_STEP) {                         // wide cockpit windscreen view with rounded command card
     view(0, -0.06, 66, 1.4);
-  } else if (step >= MCP_STEP && step <= MCP_LAST) {       // windscreen dusk view (MCP Server, Toolsets, Gradio Client, Flow diagram)
-    view(0, 0.22, 62, (wasMcp || prevStep === FLOW_STEP) ? 0.8 : 1.6);
+  } else if (step >= MCP_STEP && step <= MCP_LAST) {       // windscreen view (MCP Server, Toolsets, Gradio Client, Flow diagram)
+    const wasFlow = prevStep >= FLOW_STEP && prevStep <= FLOW_LAST;
+    view(0, 0.22, 62, (wasMcp || wasFlow) ? 0.8 : 1.6);
   }
   clearTimeout(rainTimer);
   if (step === RAIN_STEP) {
     setWeather(0, 1.0);
     playChat('rainDemo', prevStep > RAIN_STEP);
-  } else if (step === FLOW_STEP) {
-    rainTimer = setTimeout(() => { if (step === FLOW_STEP) setWeather(1, 2.2); }, 3750);
+  } else if (step === FLOW_LAST) {
+    rainTimer = setTimeout(() => { if (step === FLOW_LAST) setWeather(1, 2.0); }, 700);
   } else {
     playChat(null);
     setWeather(0, 1.2);
