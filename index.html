@@ -145,10 +145,11 @@
   /* the hard-to-use station collapses into one text box */
   #chat { position: fixed; left: 50%; top: 50%; z-index: 18; width: min(500px, 90vw); padding: 18px 20px;
     transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none;
-    transition: transform .8s cubic-bezier(.2,.9,.25,1.05), opacity .5s ease, top .8s cubic-bezier(.2,.9,.25,1);
+    transition: transform .8s cubic-bezier(.2,.9,.25,1.05), opacity .5s ease, top .8s cubic-bezier(.2,.9,.25,1), left .8s cubic-bezier(.2,.9,.25,1);
     background: linear-gradient(140deg, rgba(40,60,95,.6), rgba(12,24,48,.7)); }
   #chat.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
   #chat.docked { top: 17%; transform: translate(-50%, -50%) scale(.82); }
+  #chat.shrink { left: 16%; top: 34%; transform: translate(-50%, -50%) scale(.38); opacity: 0; }
   #chat .who { font-family: 'Rajdhani', sans-serif; font-size: 12px; letter-spacing: .35em; color: var(--gold); margin-bottom: 10px; }
   #chat .input { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px;
     background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); font-size: 17px; min-height: 50px; }
@@ -243,23 +244,30 @@
     border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); font-size: 13.5px; color: rgba(226,232,240,.58); }
   #ag-chat .ag-send { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
     background: linear-gradient(135deg, #f9d100, #f97700); color: #111827; font-weight: 800; font-size: 15px; }
-  /* Step 15: MCP architecture flow diagram (MCP Client <- MCP Server -> LLM -> Result) */
-  #mcp-flow { position: fixed; left: 50%; top: 46%; z-index: 18; width: min(860px, 90vw); aspect-ratio: 900 / 420;
-    transform: translate(-50%, -50%) scale(.92); opacity: 0; pointer-events: none;
+  /* Step 15: MCP architecture flow diagram (Mini Chat -> MCP Client <-> MCP Server <-> Device, MCP Client <-> LLM) */
+  #mcp-flow { position: fixed; left: 50%; top: 48%; z-index: 18; width: min(1060px, 94vw); aspect-ratio: 1120 / 420;
+    transform: translate(-50%, -50%) scale(.93); opacity: 0; pointer-events: none;
     transition: opacity .55s ease, transform .65s cubic-bezier(.2,.9,.25,1.08); }
   #mcp-flow.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   #mcp-flow svg.flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  #mcp-flow .flow-line { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 10 8; animation: flowDash 1.4s linear infinite; filter: drop-shadow(0 0 8px currentColor); }
+  #mcp-flow .flow-line { fill: none; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 10 8; animation: flowDash 1.4s linear infinite; filter: drop-shadow(0 0 7px currentColor); }
+  #mcp-flow .flow-lbl { font-family: 'Prompt', sans-serif; font-size: 20px; font-weight: 600; fill: #d8fff0;
+    paint-order: stroke; stroke: rgba(8,14,32,.9); stroke-width: 6px; stroke-linejoin: round; }
   @keyframes flowDash { to { stroke-dashoffset: -36; } }
   #mcp-flow .flow-node { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 12px 14px; border-radius: 18px;
+    text-align: center; padding: 10px 12px; border-radius: 18px;
     background: linear-gradient(145deg, rgba(24,36,72,.82), rgba(10,16,38,.9));
     -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
     border: 2px solid var(--acc, #8affc8);
-    box-shadow: 0 12px 36px rgba(0,0,0,.42), 0 0 24px color-mix(in srgb, var(--acc, #8affc8) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.45); }
-  #mcp-flow .flow-node b { font-family: 'Rajdhani', 'Prompt', sans-serif; font-size: clamp(18px, 2.2vw, 26px); font-weight: 700; color: #fff; line-height: 1.2; }
-  #mcp-flow .flow-node span { margin-top: 4px; font-size: clamp(12px, 1.3vw, 15px); font-weight: 400; color: rgba(226,238,255,.9); line-height: 1.3; }
+    box-shadow: 0 12px 36px rgba(0,0,0,.42), 0 0 22px color-mix(in srgb, var(--acc, #8affc8) 36%, transparent), inset 0 1px 0 rgba(255,255,255,.45); }
+  #mcp-flow .flow-node b { font-family: 'Rajdhani', 'Prompt', sans-serif; font-size: clamp(16px, 1.9vw, 24px); font-weight: 700; color: #fff; line-height: 1.2; }
+  #mcp-flow .flow-node span { margin-top: 4px; font-size: clamp(11px, 1.15vw, 14px); font-weight: 400; color: rgba(226,238,255,.9); line-height: 1.3; }
+  #mcp-flow .flow-chat { align-items: stretch; justify-content: center; text-align: left; padding: 10px 12px; gap: 6px;
+    background: linear-gradient(140deg, rgba(40,60,95,.74), rgba(12,24,48,.86)); }
+  #mcp-flow .flow-chat .fc-who { font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .24em; color: var(--gold); }
+  #mcp-flow .flow-chat .fc-in { padding: 7px 9px; border-radius: 10px; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.32); font-size: clamp(10.5px, 1.05vw, 13px); line-height: 1.38; color: #fff; }
   #paper { --acc: #5aa0ff; position: fixed; right: 4vw; bottom: 6vh; z-index: 17; width: min(430px, 88vw); padding: 20px 24px;
     opacity: 0; transform: translateY(40px); pointer-events: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08);
     background: linear-gradient(140deg, rgba(30,40,80,.64), rgba(10,14,36,.76)); border-color: var(--acc);
@@ -384,38 +392,54 @@
   </div>
 </div>
 <div id="mcp-flow" aria-hidden="true">
-  <svg class="flow-svg" viewBox="0 0 900 420" preserveAspectRatio="none">
+  <svg class="flow-svg" viewBox="0 0 1120 420" preserveAspectRatio="none">
     <defs>
-      <marker id="arr-orange" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <marker id="arr-white" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+        <path d="M1,1 L11,6 L1,11 z" fill="#cfe3ff"/>
+      </marker>
+      <marker id="arr-orange" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
         <path d="M1,1 L11,6 L1,11 z" fill="#ff9f2e"/>
       </marker>
-      <marker id="arr-mint" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <marker id="arr-mint" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
         <path d="M1,1 L11,6 L1,11 z" fill="#8affc8"/>
       </marker>
-      <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <marker id="arr-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
         <path d="M1,1 L11,6 L1,11 z" fill="#7fd8ff"/>
       </marker>
+      <marker id="arr-gold" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+        <path d="M1,1 L11,6 L1,11 z" fill="#ffd27f"/>
+      </marker>
     </defs>
-    <!-- MCP Client -> MCP Server -->
-    <path class="flow-line" style="color:#ff9f2e" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 250 95 L 327 95"/>
-    <!-- MCP Server -> LLM -->
-    <path class="flow-line" style="color:#8affc8" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 450 160 L 450 252"/>
-    <!-- LLM -> Result -->
-    <path class="flow-line" style="color:#7fd8ff" stroke="#7fd8ff" marker-end="url(#arr-blue)" d="M 565 325 L 735 325 Q 765 325 765 295 L 765 168"/>
+    <!-- Shrunken Chat -> MCP Client -->
+    <path class="flow-line" style="color:#cfe3ff" stroke="#cfe3ff" marker-end="url(#arr-white)" d="M 220 96 L 284 96"/>
+    <!-- MCP Client <-> MCP Server (with 'ผลลัพธ์' above bottom return arrow) -->
+    <path class="flow-line" style="color:#ff9f2e" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 492 66 L 608 66"/>
+    <text class="flow-lbl" x="554" y="114" text-anchor="middle">ผลลัพธ์</text>
+    <path class="flow-line" style="color:#8affc8" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 616 132 L 500 132"/>
+    <!-- MCP Client <-> LLM -->
+    <path class="flow-line" style="color:#ff9f2e" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 368 166 L 368 252"/>
+    <path class="flow-line" style="color:#7fd8ff" stroke="#7fd8ff" marker-end="url(#arr-blue)" d="M 416 260 L 416 174"/>
+    <!-- MCP Server <-> Device -->
+    <path class="flow-line" style="color:#8affc8" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 816 76 L 900 76"/>
+    <path class="flow-line" style="color:#ffd27f" stroke="#ffd27f" marker-end="url(#arr-gold)" d="M 908 116 L 824 116"/>
   </svg>
-  <div class="flow-node" style="--acc:#ff9f2e;left:2.22%;top:7.14%;width:25.56%;height:30.95%">
+  <div class="flow-node flow-chat" style="--acc:#cfe3ff;left:1.07%;top:6.19%;width:18.57%;height:33.33%">
+    <div class="fc-who">USER · COMMAND</div>
+    <div class="fc-in">ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก</div>
+  </div>
+  <div class="flow-node" style="--acc:#ff9f2e;left:26.07%;top:6.19%;width:17.86%;height:33.33%">
     <b>MCP Client</b>
     <span>รับคำสั่งจากผู้ใช้</span>
   </div>
-  <div class="flow-node" style="--acc:#8affc8;left:37.22%;top:7.14%;width:25.56%;height:30.95%">
+  <div class="flow-node" style="--acc:#8affc8;left:55.00%;top:6.19%;width:17.86%;height:33.33%">
     <b>MCP Server</b>
     <span>เรียกใช้เครื่องมือ</span>
   </div>
-  <div class="flow-node" style="--acc:#ffd27f;left:72.22%;top:7.14%;width:25.56%;height:30.95%">
-    <b>Result</b>
-    <span>ผลลัพธ์การทำงาน</span>
+  <div class="flow-node" style="--acc:#ffd27f;left:81.07%;top:6.19%;width:17.86%;height:33.33%">
+    <b>Device</b>
+    <span>X-Plane 12 · ฮาร์ดแวร์</span>
   </div>
-  <div class="flow-node" style="--acc:#7fd8ff;left:37.22%;top:61.90%;width:25.56%;height:30.95%">
+  <div class="flow-node" style="--acc:#7fd8ff;left:26.07%;top:61.90%;width:17.86%;height:31.43%">
     <b>LLM</b>
     <span>ประมวลผลและตัดสินใจ</span>
   </div>
@@ -2900,9 +2924,10 @@ function showChapter2() {
   $('mcp-board').classList.toggle('show', onMcpTools);
   $('ag-chat').classList.toggle('show', onAgChat);
   $('chat').classList.toggle('show', onRain);
+  $('chat').classList.toggle('shrink', onFlow);
   $('chat').classList.remove('docked');
   $('mcp-flow').classList.toggle('show', onFlow);
-  gsap.to(dusk, { d: (onMcp || onFlow) ? 1 : 0, duration: 2.2, ease: 'sine.inOut' });
+  gsap.to(dusk, { d: onMcp ? 1 : 0, duration: 2.2, ease: 'sine.inOut' });
   showChapter3();
   // cards
   const mcpCards = {
@@ -3114,7 +3139,7 @@ function startOutro() {
       camera.fov = f0 + (66 - f0) * k; camera.updateProjectionMatrix();
     },
     onComplete: pullOut });
-  step = 0; showChapter2();                                                     // clears the diagrams and brings the midday sky back
+  step = 0; clearTimeout(rainTimer); $('chat').classList.remove('shrink'); showChapter2();                                                     // clears the diagrams and brings the midday sky back
   aspenDemo = false; setAspenBright(ASPEN_DIM, 0.1); playChat(null); setWeather(0, 1.2);
 }
 function pullOut() {
@@ -3192,7 +3217,7 @@ const PAPERS = [
     near: 'ที่มาของมาตรการจำกัดขอบเขตการสั่งงาน (วัตถุประสงค์ข้อ 5)', diff: 'เป็นงานวิเคราะห์ ไม่ได้สร้างระบบ' },
 ];
 const CHATS = {
-  rainDemo: { cmd: 'ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก', reply: 'ปรับสภาพอากาศให้ด้านนอกมีฝนตกหนักเรียบร้อยครับ', wx: 1 },
+  rainDemo: { cmd: 'ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก', reply: '', wx: 0 },
   rain:  { cmd: 'ขอฝนตกหนัก ทัศนวิสัยต่ำ แล้วให้ระบบสุญญากาศเสีย', reply: 'ตั้งฝนตกหนัก ลดทัศนวิสัย และจำลองระบบสุญญากาศเสียเรียบร้อยครับ', wx: 1, bright: 0.38 },   // storm: the display looks dim
   // device control: maps to the set_mfd_brightness tool (display.py), which runs set_brightness.sh on the display computer over SSH
   bright: { cmd: 'ห้องนักบินมืดมาก ขอปรับความสว่างจอ Aspen เป็น 100%', reply: 'ตั้งความสว่างจอ Aspen EFD1000 เป็น 100% แล้วครับ', wx: 1, bright: 1 },
@@ -3221,22 +3246,22 @@ function playChat(key, instant = false) {
   clearInterval(typeTimer); clearTimeout(typeDelay); $('chat-reply').classList.remove('show');   // cancel any command still waiting to type
   if (!key) { chatKey = null; $('chat-text').textContent = ''; return; }
   const c = CHATS[key];
-  if (key === chatKey) { $('chat-reply').classList.add('show'); return; }
+  if (key === chatKey) { if (c.reply) $('chat-reply').classList.add('show'); return; }
   chatKey = key;
   $('chat-reply').textContent = c.reply;
-  if (instant) { $('chat-text').textContent = c.cmd; $('chat-reply').classList.add('show'); setWeather(c.wx, 1.2); if ('bright' in c) setAspenBright(c.bright, 0.4); return; }
+  if (instant) { $('chat-text').textContent = c.cmd; if (c.reply) $('chat-reply').classList.add('show'); setWeather(c.wx, 1.2); if ('bright' in c) setAspenBright(c.bright, 0.4); return; }
   const chars = [...c.cmd]; let i = 0; $('chat-text').textContent = '';
   typeDelay = setTimeout(() => { const me = typeTimer = setInterval(() => {
     if (chatKey !== key) { clearInterval(me); return; }
     $('chat-text').textContent += chars[i++] || '';
     if (i >= chars.length) {
       clearInterval(me);
-      setTimeout(() => { if (chatKey !== key) return; $('chat-reply').classList.add('show'); setWeather(c.wx); if ('bright' in c) setAspenBright(c.bright); }, 450);
+      setTimeout(() => { if (chatKey !== key) return; if (c.reply) $('chat-reply').classList.add('show'); setWeather(c.wx); if ('bright' in c) setAspenBright(c.bright); }, 450);
     }
   }, 45); }, 700);
 }
 const aimAt = (obj) => { const p = lead.worldToLocal(obj.getWorldPosition(new V3())).sub(EYE); return { yaw: Math.atan2(-p.x, -p.z), pitch: Math.atan2(p.y, Math.hypot(p.x, p.z)) }; };
-let thHold = 0, thTimer = null, aspenDemo = false;
+let thHold = 0, thTimer = null, rainTimer = null, aspenDemo = false;
 function aspenBeat(on) {                                  // frame the Aspen and move the chat aside so the display change is seen
   gsap.killTweensOf(look); look.locked = true;
   const a = aimAt(hotspots.find((o) => o.name === 'aspen'));
@@ -3271,8 +3296,12 @@ function goStep(n) {
   } else if (step >= MCP_STEP && step <= MCP_LAST) {       // windscreen dusk view (MCP Server, Toolsets, Gradio Client, Flow diagram)
     view(0, 0.22, 62, (wasMcp || prevStep === FLOW_STEP) ? 0.8 : 1.6);
   }
+  clearTimeout(rainTimer);
   if (step === RAIN_STEP) {
+    setWeather(0, 1.0);
     playChat('rainDemo', prevStep > RAIN_STEP);
+  } else if (step === FLOW_STEP) {
+    rainTimer = setTimeout(() => { if (step === FLOW_STEP) setWeather(1, 2.2); }, 900);
   } else {
     playChat(null);
     setWeather(0, 1.2);
