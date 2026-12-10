@@ -418,16 +418,16 @@
     </defs>
     <!-- 1. Shrunken Chat -> MCP Client -->
     <path class="flow-line" style="color:#cfe3ff;--d:.45s" stroke="#cfe3ff" marker-end="url(#arr-white)" d="M 220 96 L 284 96"/>
-    <!-- 2. MCP Client <-> MCP Server (with 'ผลลัพธ์' above bottom return arrow) -->
+    <!-- 2. MCP Client -> MCP Server (top) & 5. MCP Server -> MCP Client with 'ผลลัพธ์' (last) -->
     <path class="flow-line" style="color:#ff9f2e;--d:1.25s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 492 66 L 608 66"/>
-    <text class="flow-lbl" style="--d:2.05s" x="554" y="114" text-anchor="middle">ผลลัพธ์</text>
-    <path class="flow-line" style="color:#8affc8;--d:2.05s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 616 132 L 500 132"/>
+    <text class="flow-lbl" style="--d:4.80s" x="554" y="114" text-anchor="middle">ผลลัพธ์</text>
+    <path class="flow-line" style="color:#8affc8;--d:4.80s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 616 132 L 500 132"/>
     <!-- 3. MCP Client <-> LLM -->
-    <path class="flow-line" style="color:#ff9f2e;--d:2.60s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 368 166 L 368 252"/>
-    <path class="flow-line" style="color:#7fd8ff;--d:3.40s" stroke="#7fd8ff" marker-end="url(#arr-blue)" d="M 416 260 L 416 174"/>
+    <path class="flow-line" style="color:#ff9f2e;--d:2.05s" stroke="#ff9f2e" marker-end="url(#arr-orange)" d="M 368 166 L 368 252"/>
+    <path class="flow-line" style="color:#7fd8ff;--d:2.85s" stroke="#7fd8ff" marker-end="url(#arr-blue)" d="M 416 260 L 416 174"/>
     <!-- 4. MCP Server <-> Device -->
-    <path class="flow-line" style="color:#8affc8;--d:3.95s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 816 76 L 900 76"/>
-    <path class="flow-line" style="color:#ffd27f;--d:4.80s" stroke="#ffd27f" marker-end="url(#arr-gold)" d="M 908 116 L 824 116"/>
+    <path class="flow-line" style="color:#8affc8;--d:3.40s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 816 76 L 900 76"/>
+    <path class="flow-line" style="color:#ffd27f;--d:4.25s" stroke="#ffd27f" marker-end="url(#arr-gold)" d="M 908 116 L 824 116"/>
   </svg>
   <div class="flow-node flow-chat" style="--acc:#cfe3ff;--d:.05s;left:1.07%;top:6.19%;width:18.57%;height:33.33%">
     <div class="fc-who">USER · COMMAND</div>
@@ -441,11 +441,11 @@
     <b>MCP Server</b>
     <span>เรียกใช้เครื่องมือ</span>
   </div>
-  <div class="flow-node" style="--acc:#ffd27f;--d:4.30s;left:81.07%;top:6.19%;width:17.86%;height:33.33%">
+  <div class="flow-node" style="--acc:#ffd27f;--d:3.75s;left:81.07%;top:6.19%;width:17.86%;height:33.33%">
     <b>Device</b>
     <span>X-Plane 12 · ฮาร์ดแวร์</span>
   </div>
-  <div class="flow-node" style="--acc:#7fd8ff;--d:2.95s;left:26.07%;top:61.90%;width:17.86%;height:31.43%">
+  <div class="flow-node" style="--acc:#7fd8ff;--d:2.40s;left:26.07%;top:61.90%;width:17.86%;height:31.43%">
     <b>LLM</b>
     <span>ประมวลผลและตัดสินใจ</span>
   </div>
@@ -3307,7 +3307,7 @@ function goStep(n) {
     setWeather(0, 1.0);
     playChat('rainDemo', prevStep > RAIN_STEP);
   } else if (step === FLOW_STEP) {
-    rainTimer = setTimeout(() => { if (step === FLOW_STEP) setWeather(1, 2.2); }, 4300);
+    rainTimer = setTimeout(() => { if (step === FLOW_STEP) setWeather(1, 2.2); }, 3750);
   } else {
     playChat(null);
     setWeather(0, 1.2);
