@@ -2607,7 +2607,8 @@ function animateNav(dt, t) {
     if (!inCh3) { nav.sw = nav.hw = null; nav.swRoute = []; nav.hwRoute = []; nav.legs.fill(0); } }
   cockpit.userData.yokeR.visible = !(inCh3 && look.fov < 45);   // the right yoke sits between the eye and the navigator
   if (!inCh3) return;
-  NAV_LEGS.forEach(([, , st], i) => { nav.legs[i] = step >= st ? Math.min(1, nav.legs[i] + dt * 1.1) : 0; });
+  const legStep = step === 8 ? 4 : step;
+  NAV_LEGS.forEach(([, , st], i) => { nav.legs[i] = legStep >= st ? Math.min(1, nav.legs[i] + dt * 1.1) : 0; });
   const swT = navPt(SW_TGT[step]), hwT = navPt(HW_TGT(step));
   if (!nav.sw) nav.sw = [swT[0], swT[1]];
   if (!nav.hw) { const h = navPt('h0'); nav.hw = [h[0], h[1]]; nav.hwHdg = Math.atan2(navPt(5)[0] - h[0], -(navPt(5)[1] - h[1])) * 180 / Math.PI; }
