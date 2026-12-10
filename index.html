@@ -2704,7 +2704,7 @@ function showChapter2() {
   // cards
   const th = onMcp
     ? ['MODEL CONTEXT PROTOCOL · MCP SERVER', 'MCP Server คืออะไร?',
-       '<b>MCP Server</b> คือโปรแกรมตัวกลางที่รวบรวมและเปิดให้บริการเครื่องมือ (<b>Tools</b>) และคำสั่งของระบบต่างๆ ตามมาตรฐาน <b>Model Context Protocol</b><br>ทำหน้าที่รับคำสั่งจาก <b>AI (LLM)</b> ผ่าน <b>JSON-RPC</b> ไปควบคุมระบบปลายทางอย่าง <b>X-Plane 12</b> และ<b>ฮาร์ดแวร์จริง</b> พร้อมส่งผลลัพธ์กลับให้โมเดลอย่างปลอดภัยและเป็นระบบ',
+       'ตัวกลางที่รวมชุดคำสั่ง (<b>Tools</b>) ให้ <b>AI</b> เรียกใช้งานได้ตามมาตรฐาน <b>MCP</b><br>ทำหน้าที่รับคำสั่งจากโมเดล ไปควบคุม <b>X-Plane 12</b> และ<b>ฮาร์ดแวร์จริง</b> แล้วส่งผลลัพธ์กลับอย่างปลอดภัย',
        MCP_ICON]
     : THEORY[step];
   clearTimeout(thTimer);
