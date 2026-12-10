@@ -448,7 +448,7 @@
   </svg>
   <div class="flow-node flow-chat st1" style="--acc:#cfe3ff;--d:.05s;left:1.02%;top:10.67%;width:16.27%;height:31.11%">
     <div class="fc-who">USER · COMMAND</div>
-    <div class="fc-in">ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก</div>
+    <div class="fc-in" id="fc-in">ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก</div>
   </div>
   <div class="flow-node st1" style="--acc:#ff9f2e;--d:.45s;left:22.37%;top:10.67%;width:16.27%;height:31.11%">
     <b>MCP Client</b>
@@ -2925,8 +2925,11 @@ function showChapter2() {
   const onMcpTools = step === MCP_STEP + 1 || step === MCP_STEP + 2;
   const onGradio = step === MCP_CLIENT_STEP || step === MCP_CHAT_STEP;
   const onAgChat = step === MCP_CHAT_STEP;
-  const onRain = step === RAIN_STEP;
-  const onFlow = step >= FLOW_STEP && step <= FLOW_LAST;
+  const onRainCmd = step === RAIN_STEP || step === CLEAR_STEP;
+  const inFlow1 = step >= FLOW_STEP && step <= FLOW_LAST;
+  const inFlow2 = step >= FLOW2_STEP && step <= FLOW2_LAST;
+  const onFlow = inFlow1 || inFlow2;
+  const flowStage = inFlow1 ? (step - FLOW_STEP + 1) : inFlow2 ? (step - FLOW2_STEP + 1) : 0;
   if (onMcpLogo && !mcpHero.visible) { gsap.killTweensOf(mcpHero.scale); mcpHero.visible = true; gsap.fromTo(mcpHero.scale, { x: 0.001, y: 0.001, z: 1 }, { x: 1, y: 1, duration: 0.85, delay: 0.45, ease: 'back.out(1.5)' }); }
   else if (!onMcpLogo && mcpHero.visible) { gsap.killTweensOf(mcpHero.scale); gsap.to(mcpHero.scale, { x: 0.001, y: 0.001, duration: 0.4, ease: 'power2.in', onComplete: () => (mcpHero.visible = false) }); }
   if (onGradio) {
@@ -2946,12 +2949,13 @@ function showChapter2() {
   if (onMcpTools) $('mcp-board').innerHTML = renderMcpTools(MCP_TOOL_PAGES[step - MCP_STEP - 1]);
   $('mcp-board').classList.toggle('show', onMcpTools);
   $('ag-chat').classList.toggle('show', onAgChat);
-  $('chat').classList.toggle('show', onRain);
+  $('chat').classList.toggle('show', onRainCmd);
   $('chat').classList.toggle('shrink', onFlow);
   $('chat').classList.remove('docked');
+  if (onFlow) $('fc-in').textContent = inFlow2 ? CHATS.clearDemo.cmd : CHATS.rainDemo.cmd;
   const fl = $('mcp-flow');
   fl.classList.toggle('show', onFlow);
-  for (let k = 1; k <= 9; k++) fl.classList.toggle('s' + k, onFlow && step >= FLOW_STEP + k - 1);
+  for (let k = 1; k <= 9; k++) fl.classList.toggle('s' + k, onFlow && flowStage >= k);
   gsap.to(dusk, { d: onMcp ? 1 : 0, duration: 2.2, ease: 'sine.inOut' });
   showChapter3();
   // cards
@@ -3210,10 +3214,12 @@ addEventListener('mousemove', (e) => {
 // 8 = fly back to current progress (SW -> WP4, HW -> start, legs beyond WP4 cleared)
 // 9 = MCP logo + MCP Server · 10-11 = MCP toolset categories 1-5 & 6-10
 // 12 = Gradio logo + MCP Client · 13 = Gradio shifts left + empty chat frame
-// 14 = User rain command card (no rain yet)
-// 15-23 = Flow diagram, one arrow per mouse scroll (15 auto: User -> MCP Client; 16-23 each scroll adds next arrow/label)
+// 14 = User rain command card (no rain yet) · 15-23 = Flow round 1 (rain starts at 21 on 'สั่งการ')
+// 24 = User clear-weather command card (rain still on) · 25-33 = Flow round 2 (rain clears at 31 on 'สั่งการ')
 let step = 0;
-const MCP_STEP = 9, MCP_CLIENT_STEP = 12, MCP_CHAT_STEP = 13, RAIN_STEP = 14, FLOW_STEP = 15, FLOW_RAIN_STEP = 21, FLOW_LAST = 23, MCP_LAST = 23;
+const MCP_STEP = 9, MCP_CLIENT_STEP = 12, MCP_CHAT_STEP = 13;
+const RAIN_STEP = 14, FLOW_STEP = 15, FLOW_RAIN_STEP = 21, FLOW_LAST = 23;
+const CLEAR_STEP = 24, FLOW2_STEP = 25, FLOW2_CLEAR_STEP = 31, FLOW2_LAST = 33, MCP_LAST = 33;
 const stepCount = () => MCP_LAST + 1;
 const GRADIO_ICON = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 224"><defs><linearGradient id="g1" x1="-6.45%" x2="85.24%" y1="49.78%" y2="49.78%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient><linearGradient id="g2" x1="106.08%" x2="14.27%" y1="49.78%" y2="49.78%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient><linearGradient id="g3" x1="-12.87%" x2="169.8%" y1="75.86%" y2="74.88%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient></defs><path fill="url(#g1)" d="M119.871 64.78a16.346 16.346 0 0 1 16.258 0l111.654 64c10.956 6.28 10.956 22.083 0 28.363l-111.654 64a16.346 16.346 0 0 1-16.258 0l-111.654-64c-10.956-6.28-10.956-22.083 0-28.364l111.654-64Zm8.126 33.014-78.783 45.164 78.783 45.155 78.784-45.155-78.784-45.164Z"/><path fill="url(#g2)" d="M119.871 2.165a16.346 16.346 0 0 1 16.258 0l111.654 64c10.956 6.28 10.956 22.083 0 28.363l-111.654 64a16.346 16.346 0 0 1-16.258 0l-111.654-64c-10.956-6.28-10.956-22.083 0-28.363l111.654-64Zm8.126 33.015L49.214 80.343l78.783 45.156 78.784-45.156-78.784-45.163Z"/><path fill="url(#g3)" d="m120.19 64.755 16.174 28.412-111.93 63.723-16.175-28.412z"/></svg>');
 // MCP mark from the official repo (modelcontextprotocol/modelcontextprotocol docs/logo/dark.svg), cropped to the icon
@@ -3244,6 +3250,7 @@ const PAPERS = [
 ];
 const CHATS = {
   rainDemo: { cmd: 'ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก', reply: '', wx: 0 },
+  clearDemo: { cmd: 'ช่วยปรับสภาพอากาศให้เป็นปกติ', reply: '', wx: 1 },
   rain:  { cmd: 'ขอฝนตกหนัก ทัศนวิสัยต่ำ แล้วให้ระบบสุญญากาศเสีย', reply: 'ตั้งฝนตกหนัก ลดทัศนวิสัย และจำลองระบบสุญญากาศเสียเรียบร้อยครับ', wx: 1, bright: 0.38 },   // storm: the display looks dim
   // device control: maps to the set_mfd_brightness tool (display.py), which runs set_brightness.sh on the display computer over SSH
   bright: { cmd: 'ห้องนักบินมืดมาก ขอปรับความสว่างจอ Aspen เป็น 100%', reply: 'ตั้งความสว่างจอ Aspen EFD1000 เป็น 100% แล้วครับ', wx: 1, bright: 1 },
@@ -3317,21 +3324,30 @@ function goStep(n) {
     const a = aimAt(cockpit.userData.gtn);
     const shift = step === 8 ? 0 : -0.046;                 // center the map on step 8 when no side card is open
     gsap.to(look, { tYaw: a.yaw + shift, tPitch: a.pitch - 0.004, tFov: 8.2, duration: wasFP ? 1.0 : 1.6, ease: 'power3.inOut' });
-  } else if (step === RAIN_STEP) {                         // wide cockpit windscreen view with rounded command card
+  } else if (step === RAIN_STEP || step === CLEAR_STEP) {  // wide cockpit windscreen view with rounded command card
     view(0, -0.06, 66, 1.4);
-  } else if (step >= MCP_STEP && step <= MCP_LAST) {       // windscreen view (MCP Server, Toolsets, Gradio Client, Flow diagram)
-    const wasFlow = prevStep >= FLOW_STEP && prevStep <= FLOW_LAST;
+  } else if (step >= MCP_STEP && step <= MCP_LAST) {       // windscreen view (MCP Server, Toolsets, Gradio Client, Flow diagrams)
+    const wasFlow = (prevStep >= FLOW_STEP && prevStep <= FLOW_LAST) || (prevStep >= FLOW2_STEP && prevStep <= FLOW2_LAST);
     view(0, 0.22, 62, (wasMcp || wasFlow) ? 0.8 : 1.6);
   }
   clearTimeout(rainTimer);
   if (step === RAIN_STEP) {
     setWeather(0, 1.0);
     playChat('rainDemo', prevStep > RAIN_STEP);
-  } else if (step >= FLOW_RAIN_STEP && step <= FLOW_LAST) {
-    if (prevStep < FLOW_RAIN_STEP) rainTimer = setTimeout(() => { if (step >= FLOW_RAIN_STEP) setWeather(1, 2.0); }, 350);
+  } else if (step === CLEAR_STEP) {
+    setWeather(1, 1.0);
+    playChat('clearDemo', prevStep > CLEAR_STEP);
   } else {
     playChat(null);
-    setWeather(0, 1.2);
+    if (step >= FLOW_RAIN_STEP && step < FLOW2_CLEAR_STEP) {
+      if (prevStep < FLOW_RAIN_STEP) rainTimer = setTimeout(() => { if (step >= FLOW_RAIN_STEP && step < FLOW2_CLEAR_STEP) setWeather(1, 2.0); }, 350);
+      else setWeather(1, 1.2);
+    } else if (step >= FLOW2_CLEAR_STEP && step <= FLOW2_LAST) {
+      if (prevStep < FLOW2_CLEAR_STEP) rainTimer = setTimeout(() => { if (step >= FLOW2_CLEAR_STEP) setWeather(0, 2.2); }, 350);
+      else setWeather(0, 1.2);
+    } else {
+      setWeather(0, 1.2);
+    }
   }
   showChapter2();
 }
