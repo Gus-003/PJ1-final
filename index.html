@@ -263,6 +263,49 @@
   #mcp-board .mcp-num { flex: none; min-width: 32px; height: 28px; display: grid; place-items: center; border-radius: 8px;
     background: rgba(138,255,200,.18); border: 1px solid rgba(138,255,200,.6); color: #8affc8;
     font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .04em; }
+  /* MCP Server directory-tree card */
+  #mcp-dir { position: fixed; left: 50%; top: 41%; z-index: 17; width: min(860px, 90vw); padding: 18px 22px 20px;
+    transform: translate(-50%, -50%) scale(.92); opacity: 0; pointer-events: none;
+    transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08);
+    background: linear-gradient(140deg, rgba(20,34,70,.72), rgba(10,16,38,.86));
+    border-color: rgba(138,255,200,.58);
+    box-shadow: 0 14px 48px rgba(0,0,0,.44), 0 0 28px rgba(138,255,200,.22), inset 0 1px 0 rgba(255,255,255,.5); }
+  #mcp-dir.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  #mcp-dir .dir-root { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
+    padding: 10px 14px; border-radius: 12px;
+    background: rgba(138,255,200,.14); border: 1px solid rgba(138,255,200,.52); }
+  #mcp-dir .dir-ico { width: 22px; height: 22px; flex: none; stroke: #8affc8; fill: rgba(138,255,200,.16);
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #mcp-dir .dir-root-name { font-family: 'Rajdhani', monospace; font-size: 22px; font-weight: 700;
+    letter-spacing: .04em; color: #8affc8; }
+  #mcp-dir .dir-root-sub { font-size: 14px; font-weight: 400; color: #eef7ff;
+    padding: 3px 11px; border-radius: 999px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); }
+  #mcp-dir .dir-tree { margin: 10px 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; position: relative; }
+  #mcp-dir .dir-row { position: relative; display: grid; grid-template-columns: 158px 1fr; align-items: center; gap: 14px;
+    padding: 10px 14px; border-radius: 11px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(138,255,200,.26);
+    opacity: 0; transform: translateX(-10px); transition: opacity .42s ease, transform .48s cubic-bezier(.2,.9,.25,1.08); }
+  #mcp-dir.show .dir-row { opacity: 1; transform: none; }
+  #mcp-dir.show .dir-row:nth-child(1) { transition-delay: .12s; }
+  #mcp-dir.show .dir-row:nth-child(2) { transition-delay: .22s; }
+  #mcp-dir.show .dir-row:nth-child(3) { transition-delay: .32s; }
+  #mcp-dir.show .dir-row:nth-child(4) { transition-delay: .42s; }
+  #mcp-dir .dir-row::before { content: ""; position: absolute; left: -22px; top: 50%; width: 22px; height: 2px;
+    background: rgba(138,255,200,.55); }
+  #mcp-dir .dir-row::after { content: ""; position: absolute; left: -22px; top: -11px; bottom: -11px; width: 2px;
+    background: rgba(138,255,200,.55); }
+  #mcp-dir .dir-row:first-child::after { top: -10px; }
+  #mcp-dir .dir-row:last-child::after { bottom: 50%; }
+  #mcp-dir .dir-folder { display: flex; align-items: center; gap: 8px; font-family: 'Rajdhani', monospace;
+    font-size: 18px; font-weight: 700; letter-spacing: .03em; color: #b8ffe0; white-space: nowrap; }
+  #mcp-dir .dir-folder svg { width: 17px; height: 17px; flex: none; stroke: #8affc8; fill: rgba(138,255,200,.14);
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #mcp-dir .dir-desc { font-size: 14px; font-weight: 300; line-height: 1.48; color: rgba(235,244,255,.94); }
+  #mcp-dir .dir-desc code { font-family: 'Rajdhani', monospace; font-size: 14.5px; font-weight: 600; color: #8affc8;
+    padding: 1px 6px; border-radius: 5px; background: rgba(138,255,200,.12); }
+  @media (max-width: 680px) {
+    #mcp-dir .dir-row { grid-template-columns: 1fr; gap: 4px; }
+  }
   /* Antigravity-style AI agent chat preview next to the shifted Gradio logo */
   #ag-chat { position: fixed; right: 4vw; top: 39%; z-index: 18; width: min(560px, 55vw); padding: 0; overflow: hidden;
     transform: translate(44px, -50%) scale(.95); opacity: 0; pointer-events: none;
@@ -592,6 +635,31 @@
   <div class="sc-no">✕ ใช้ได้เฉพาะฟังก์ชันที่กำหนด และออกแบบสำหรับเครื่องฝึกจำลองการบินเท่านั้น ไม่ใช้กับอากาศยานจริง</div>
 </div>
 <div id="eq" class="glass" aria-hidden="true"><div class="tag" id="eq-tag"></div><h2 id="eq-title"></h2><p id="eq-body"></p><div class="var" id="eq-var"></div></div>
+<div id="mcp-dir" class="glass" aria-hidden="true">
+  <div class="dir-root">
+    <svg class="dir-ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="dir-root-name">mcp_server/</span>
+    <span class="dir-root-sub">ฝั่งรับคำสั่งและคุม X-Plane / ฮาร์ดแวร์</span>
+  </div>
+  <div class="dir-tree">
+    <div class="dir-row">
+      <div class="dir-folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>tools/</div>
+      <div class="dir-desc">รวมชุดคำสั่ง (MCP Tools) ทั้งหมดที่เปิดให้ AI เรียกใช้งาน เช่น อ่านค่า/คุมเครื่องบิน, ค้นหาสนามบิน, และคุมจอ</div>
+    </div>
+    <div class="dir-row">
+      <div class="dir-folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>xplane/</div>
+      <div class="dir-desc">ชั้นเชื่อมต่อกับเกม X-Plane 12 โดยตรง (รวมไลบรารีเสริมใน <code>xplane/vendor/</code>)</div>
+    </div>
+    <div class="dir-row">
+      <div class="dir-folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>hardware/</div>
+      <div class="dir-desc">ส่วนเชื่อมต่อและสั่งงานอุปกรณ์ฮาร์ดแวร์ภายนอก (เช่น จอแยกบน Raspberry Pi ผ่าน SSH / Serial)</div>
+    </div>
+    <div class="dir-row">
+      <div class="dir-folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>data-plane/</div>
+      <div class="dir-desc">เก็บเอกสารคู่มือและไฟล์ตัวอย่างอ้างอิง</div>
+    </div>
+  </div>
+</div>
 <div id="mcp-board" class="glass" aria-hidden="true"></div>
 <div id="ag-chat" class="glass" aria-hidden="true">
   <div class="ag-top">
@@ -3186,7 +3254,8 @@ function showChapter2() {
   if (r && !react.visible) { gsap.killTweensOf(react.scale); react.visible = true; gsap.fromTo(react.scale, { x: 0.001, y: 0.001, z: 1 }, { x: 1, y: 1, duration: 0.8, ease: 'back.out(1.4)' }); }
   else if (!r && react.visible) gsap.killTweensOf(react.scale), gsap.to(react.scale, { x: 0.001, y: 0.001, duration: 0.4, onComplete: () => (react.visible = false) });
   const onMcp = step >= MCP_STEP && step <= MCP_CHAT_STEP;
-  const onMcpLogo = step === MCP_STEP;
+  const onMcpLogo = false;
+  const onMcpDir = step === MCP_STEP;
   const onMcpTools = step === MCP_STEP + 1 || step === MCP_STEP + 2;
   const onGradio = step === MCP_CLIENT_STEP || step === MCP_CHAT_STEP;
   const onAgChat = step === MCP_CHAT_STEP;
@@ -3212,6 +3281,7 @@ function showChapter2() {
     gsap.to(gradioHero.scale, { x: 0.001, y: 0.001, duration: 0.4, ease: 'power2.in', onComplete: () => { gradioHero.visible = false; gradioHero.position.x = -0.3; } });
   }
   if (onMcpTools) $('mcp-board').innerHTML = renderMcpTools(MCP_TOOL_PAGES[step - MCP_STEP - 1]);
+  $('mcp-dir').classList.toggle('show', onMcpDir);
   $('mcp-board').classList.toggle('show', onMcpTools);
   $('ag-chat').classList.toggle('show', onAgChat);
   $('chat').querySelector('.who').textContent = (step >= RAIN_STEP && step <= MCP_LAST) ? 'USER · COMMAND' : 'INSTRUCTOR';
@@ -3478,7 +3548,7 @@ function startOutro() {
   if (state !== 'cockpit') return;
   state = 'outro';
   scopeBeat = 0; clearTimeout(ppTimer); clearTimeout(rainTimer); ppActive = false;
-  for (const id of ['eq', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'hsicard', 'ios', 'badge-bg', 'badge-obj', 'badge-scope', 'badge-theory', 'badge-related', 'badge-plan', 'badge-progress', 'badge-arch', 'badge-eq', 'scope-hw', 'scope-sw', 'scope-fn', 'chat', 'benL', 'benR', 'paper', 'pp-note', 'pp-hud', 'compare', 'hint', 'info', 'page-num']) $(id).classList.remove('show');
+  for (const id of ['eq', 'th', 'mcp-dir', 'mcp-board', 'ag-chat', 'mcp-flow', 'hsicard', 'ios', 'badge-bg', 'badge-obj', 'badge-scope', 'badge-theory', 'badge-related', 'badge-plan', 'badge-progress', 'badge-arch', 'badge-eq', 'scope-hw', 'scope-sw', 'scope-fn', 'chat', 'benL', 'benR', 'paper', 'pp-note', 'pp-hud', 'compare', 'hint', 'info', 'page-num']) $(id).classList.remove('show');
   setSlideNav(false);
   $('chat').classList.remove('shrink');
   gsap.killTweensOf(look); gsap.killTweensOf(eyeOffT);
@@ -4017,7 +4087,7 @@ function frame() {
       camera.position.addScaledVector(new V3(0, 1, 0).applyQuaternion(camera.quaternion), sway.y * 0.008);
       $('ios').style.translate = `${-sway.x * 14}px ${sway.y * 8}px`;
       $('hsicard').style.translate = `${-sway.x * 12}px ${sway.y * 7}px`;
-      for (const id of ['chat', 'benL', 'benR', 'scope-hw', 'scope-sw', 'scope-fn', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'paper', 'compare', 'eq']) $(id).style.translate = `${-sway.x * 12}px ${sway.y * 7}px`;
+      for (const id of ['chat', 'benL', 'benR', 'scope-hw', 'scope-sw', 'scope-fn', 'th', 'mcp-dir', 'mcp-board', 'ag-chat', 'mcp-flow', 'paper', 'compare', 'eq']) $(id).style.translate = `${-sway.x * 12}px ${sway.y * 7}px`;
     }
     if (Math.abs(camera.fov - look.fov) > 0.01) { camera.fov = look.fov; camera.updateProjectionMatrix(); }
     for (const s of shafts) s.children[0].material.opacity = 0.045 + Math.sin(t * 0.8 + s.userData.phase) * 0.015;
