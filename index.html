@@ -3253,12 +3253,12 @@ function showChapter2() {
   const r = showNodes && step >= 10;
   if (r && !react.visible) { gsap.killTweensOf(react.scale); react.visible = true; gsap.fromTo(react.scale, { x: 0.001, y: 0.001, z: 1 }, { x: 1, y: 1, duration: 0.8, ease: 'back.out(1.4)' }); }
   else if (!r && react.visible) gsap.killTweensOf(react.scale), gsap.to(react.scale, { x: 0.001, y: 0.001, duration: 0.4, onComplete: () => (react.visible = false) });
-  const onMcp = step >= MCP_STEP && step <= MCP_CHAT_STEP;
+  const onMcp = step >= MCP_STEP && step <= MCP_CLIENT_STEP;
   const onMcpLogo = false;
   const onMcpDir = step === MCP_STEP || step === MCP_CLIENT_STEP;
   const onMcpTools = step === MCP_STEP + 1 || step === MCP_STEP + 2;
-  const onGradio = step === MCP_CHAT_STEP;
-  const onAgChat = step === MCP_CHAT_STEP;
+  const onGradio = false;
+  const onAgChat = false;
   const onRainCmd = step === RAIN_STEP || step === CLEAR_STEP;
   const inFlow1 = step >= FLOW_STEP && step <= FLOW_LAST;
   const inFlow2 = step >= FLOW2_STEP && step <= FLOW2_LAST;
@@ -3293,7 +3293,7 @@ function showChapter2() {
   fl.classList.toggle('show', onFlow);
   for (let k = 1; k <= 9; k++) fl.classList.toggle('s' + k, onFlow && flowStage >= k);
   moveResearch();
-  const wantDusk = (step >= 8 && step <= MCP_CHAT_STEP) || step >= EQ_FIRST;
+  const wantDusk = (step >= 8 && step <= MCP_CLIENT_STEP) || step >= EQ_FIRST;
   gsap.to(dusk, { d: wantDusk ? 1 : 0, duration: 2.2, ease: 'sine.inOut' });
   showChapter3();
   // cards
@@ -3305,14 +3305,11 @@ function showChapter2() {
     [MCP_STEP + 2]: ['MCP TOOLSETS · 2 / 2', 'ชุดเครื่องมือใน MCP', 'หมวด 6–10 จากทั้งหมด 10 หมวด', MCP_ICON],
     [MCP_CLIENT_STEP]: ['MCP CLIENT · GRADIO', 'MCP Client',
       'ส่วนหน้าฝั่งผู้ใช้ที่เชื่อม <b>LLM</b> เข้ากับ <b>MCP Server</b> ผ่าน <b>JSON-RPC</b><br>รับคำสั่งภาษาธรรมชาติผ่านเว็บอินเทอร์เฟซ <b>Gradio</b> แล้ววนรอบคิด-เรียกเครื่องมือ-แสดงผลตอบกลับทันที'],
-    [MCP_CHAT_STEP]: ['MCP CLIENT · GRADIO', 'MCP Client คืออะไร?',
-      'ส่วนหน้าฝั่งผู้ใช้ที่เชื่อม <b>LLM</b> เข้ากับ <b>MCP Server</b> ผ่าน <b>JSON-RPC</b><br>รับคำสั่งภาษาธรรมชาติผ่านเว็บอินเทอร์เฟซ <b>Gradio</b> แล้ววนรอบคิด-เรียกเครื่องมือ-แสดงผลตอบกลับทันที',
-      GRADIO_ICON],
   };
   const th = onMcp ? mcpCards[step] : (step <= 23 ? THEORY[step] : null);
   clearTimeout(thTimer);
   const wait = thHold - performance.now();
-  if (th && wait > 0) { $('th').classList.remove('show'); thTimer = setTimeout(() => { if ((step <= 23 && THEORY[step]) || (step >= MCP_STEP && step <= MCP_CHAT_STEP)) $('th').classList.add('show'); }, wait); }
+  if (th && wait > 0) { $('th').classList.remove('show'); thTimer = setTimeout(() => { if ((step <= 23 && THEORY[step]) || (step >= MCP_STEP && step <= MCP_CLIENT_STEP)) $('th').classList.add('show'); }, wait); }
   else $('th').classList.toggle('show', !!th);
   $('th').classList.toggle('side', step >= 17 && step <= 23);
   $('th').classList.toggle('hero', onMcpTools);
@@ -3607,9 +3604,9 @@ addEventListener('mousemove', (e) => {
 // 4 = it collapses into one text box (camera pulls back) · 5 = second command clears the weather
 // 6 = customer benefits · 7 = manufacturer benefits
 let step = 0;
-const MCP_STEP = 25, MCP_CLIENT_STEP = 28, MCP_CHAT_STEP = 29;
-const RAIN_STEP = 30, FLOW_STEP = 31, FLOW_RAIN_STEP = 37, FLOW_LAST = 39;
-const CLEAR_STEP = 40, FLOW2_STEP = 41, FLOW2_CLEAR_STEP = 47, FLOW2_LAST = 49, MCP_LAST = 49;
+const MCP_STEP = 25, MCP_CLIENT_STEP = 28;
+const RAIN_STEP = 29, FLOW_STEP = 30, FLOW_RAIN_STEP = 36, FLOW_LAST = 38;
+const CLEAR_STEP = 39, FLOW2_STEP = 40, FLOW2_CLEAR_STEP = 46, FLOW2_LAST = 48, MCP_LAST = 48;
 const stepCount = () => EQ_FIRST + 1 + eqItems().length;   // the equipment list is one shorter in variant B
 const GRADIO_ICON = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 224"><defs><linearGradient id="g1" x1="-6.45%" x2="85.24%" y1="49.78%" y2="49.78%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient><linearGradient id="g2" x1="106.08%" x2="14.27%" y1="49.78%" y2="49.78%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient><linearGradient id="g3" x1="-12.87%" x2="169.8%" y1="75.86%" y2="74.88%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient></defs><path fill="url(#g1)" d="M119.871 64.78a16.346 16.346 0 0 1 16.258 0l111.654 64c10.956 6.28 10.956 22.083 0 28.363l-111.654 64a16.346 16.346 0 0 1-16.258 0l-111.654-64c-10.956-6.28-10.956-22.083 0-28.364l111.654-64Zm8.126 33.014-78.783 45.164 78.783 45.155 78.784-45.155-78.784-45.164Z"/><path fill="url(#g2)" d="M119.871 2.165a16.346 16.346 0 0 1 16.258 0l111.654 64c10.956 6.28 10.956 22.083 0 28.363l-111.654 64a16.346 16.346 0 0 1-16.258 0l-111.654-64c-10.956-6.28-10.956-22.083 0-28.363l111.654-64Zm8.126 33.015L49.214 80.343l78.783 45.156 78.784-45.156-78.784-45.163Z"/><path fill="url(#g3)" d="m120.19 64.755 16.174 28.412-111.93 63.723-16.175-28.412z"/></svg>');
 // chapter 3 · 17-23 = work-plan steps 1-7 · 24 = return to WP4 & h0 · 25-29 = MCP Server / Toolsets / Gradio Client & Chat · 30-49 = 2-round live MCP flow · 50+ = equipment
@@ -3745,7 +3742,7 @@ function goStep(n, direct = false) {
   n = Math.max(0, Math.min(stepCount() - 1, n));
   if (!direct && n === step) return;
   const prevStep = step;
-  const wasFP = step >= 17 && step <= 24, wasMcp = step >= MCP_STEP && step <= MCP_CHAT_STEP, isMcp = n >= MCP_STEP && n <= MCP_CHAT_STEP;
+  const wasFP = step >= 17 && step <= 24, wasMcp = step >= MCP_STEP && step <= MCP_CLIENT_STEP, isMcp = n >= MCP_STEP && n <= MCP_CLIENT_STEP;
   thHold = !wasFP && (n >= 17 && n <= 23) ? performance.now() + 1700 : (!wasMcp && isMcp) ? performance.now() + 900 : 0;   // entering chapter 3: zoom onto the navigator first, card after
   if (step === 23 && n === 24) { nav.swRoute = [6, 4]; nav.hwRoute = [6, 5, 'h0']; }
   else if (n !== 24) { nav.swRoute = []; nav.hwRoute = []; }
@@ -3785,7 +3782,7 @@ function goStep(n, direct = false) {
   $('badge-theory').classList.toggle('show', step >= 8 && step <= 12);
   $('badge-related').classList.toggle('show', step >= 13 && step <= 16);
   $('badge-plan').classList.toggle('show', step >= 17 && step <= 24);
-  $('badge-progress').classList.toggle('show', step >= MCP_STEP && step <= MCP_CHAT_STEP);
+  $('badge-progress').classList.toggle('show', step >= MCP_STEP && step <= MCP_CLIENT_STEP);
   $('badge-arch').classList.toggle('show', step >= RAIN_STEP && step <= MCP_LAST);
   $('badge-eq').classList.toggle('show', step >= EQ_FIRST);
   $('ios').classList.toggle('collapse', step >= 4);
@@ -3892,22 +3889,21 @@ const NAV_GROUPS = [
     { code: '7.1', label: 'Flight Plan (WP1–WP7)', step: 17, match: () => step >= 17 && step <= 23 },
     { code: '7.2', label: 'สถานะปัจจุบัน (กลับ WP4)', step: 24, match: () => step === 24 },
   ] },
-  { ch: 8, title: 'ความคืบหน้าของโครงงาน', step: 25, match: () => step >= MCP_STEP && step <= MCP_CHAT_STEP, items: [
+  { ch: 8, title: 'ความคืบหน้าของโครงงาน', step: 25, match: () => step >= MCP_STEP && step <= MCP_CLIENT_STEP, items: [
     { code: '8.1', label: 'MCP Server', step: 25, match: () => step === 25 },
     { code: '8.2', label: 'ชุดเครื่องมือใน MCP (1–5)', step: 26, match: () => step === 26 },
     { code: '8.3', label: 'ชุดเครื่องมือใน MCP (6–10)', step: 27, match: () => step === 27 },
-    { code: '8.4', label: 'MCP Client (Gradio)', step: 28, match: () => step === 28 },
-    { code: '8.5', label: 'ตัวอย่างหน้าจอ Gradio Chat', step: 29, match: () => step === 29 },
+    { code: '8.4', label: 'MCP Client', step: 28, match: () => step === 28 },
   ] },
-  { ch: 9, title: 'โครงสร้างการทำงานของระบบ', step: 30, match: () => step >= RAIN_STEP && step <= MCP_LAST, items: [
-    { code: '9.1', label: 'รอบ 1 · พิมพ์คำสั่งฝนตก', step: 30, match: () => step === 30 },
-    { code: '9.2', label: 'รอบ 1 · Flow การทำงาน', step: 31, match: () => step >= FLOW_STEP && step <= FLOW_LAST },
-    { code: '9.3', label: 'รอบ 2 · ปรับอากาศปกติ', step: 40, match: () => step === 40 },
-    { code: '9.4', label: 'รอบ 2 · Flow การทำงาน', step: 41, match: () => step >= FLOW2_STEP && step <= FLOW2_LAST },
+  { ch: 9, title: 'โครงสร้างการทำงานของระบบ', step: RAIN_STEP, match: () => step >= RAIN_STEP && step <= MCP_LAST, items: [
+    { code: '9.1', label: 'รอบ 1 · พิมพ์คำสั่งฝนตก', step: RAIN_STEP, match: () => step === RAIN_STEP },
+    { code: '9.2', label: 'รอบ 1 · Flow การทำงาน', step: FLOW_STEP, match: () => step >= FLOW_STEP && step <= FLOW_LAST },
+    { code: '9.3', label: 'รอบ 2 · ปรับอากาศปกติ', step: CLEAR_STEP, match: () => step === CLEAR_STEP },
+    { code: '9.4', label: 'รอบ 2 · Flow การทำงาน', step: FLOW2_STEP, match: () => step >= FLOW2_STEP && step <= FLOW2_LAST },
   ] },
-  { ch: 10, title: 'อุปกรณ์ที่ใช้ในโครงงาน', step: 50, match: () => step >= EQ_FIRST, items: [
-    { code: '10.1', label: 'ภาพรวมอุปกรณ์บนเบาะหลัง', step: 50, match: () => step === EQ_FIRST },
-    { code: '10.2', label: 'ดูอุปกรณ์ทีละชิ้น', step: 51, match: () => step > EQ_FIRST },
+  { ch: 10, title: 'อุปกรณ์ที่ใช้ในโครงงาน', step: 49, match: () => step >= EQ_FIRST, items: [
+    { code: '10.1', label: 'ภาพรวมอุปกรณ์บนเบาะหลัง', step: 49, match: () => step === EQ_FIRST },
+    { code: '10.2', label: 'ดูอุปกรณ์ทีละชิ้น', step: 50, match: () => step > EQ_FIRST },
   ] },
 ];
 const navChBtns = [], navSubBtns = [];
@@ -4126,7 +4122,7 @@ function frame() {
 }
 
 // ======================= equipment on the rear bench: lifted one at a time, like picking an item in a game =======================
-const EQ_FIRST = 50;                                        // overview step; items follow at 51..55 (variant A) or 51..54 (variant B)
+const EQ_FIRST = 49;                                        // overview step; items follow at 50..54 (variant A) or 50..53 (variant B)
 let eqVariant = 'A';                                        // A (default): second notebook runs the Aspen screen, B: LCD + Raspberry Pi 3 Model A+
 const EQ = (() => {
   const root = new THREE.Group(); cockpit.add(root);
