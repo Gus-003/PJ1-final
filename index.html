@@ -444,6 +444,9 @@
     font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .04em;
     background: rgba(214,232,255,.14); color: var(--gold); }
   .sn-ch.active .sn-no { background: rgba(150,205,255,.35); color: #fff; }
+  .sn-ch .sn-rng { margin-left: auto; flex: none; font-family: 'Rajdhani', sans-serif; font-size: 12px;
+    font-weight: 600; letter-spacing: .06em; color: var(--gold); opacity: .72; }
+  .sn-ch.active .sn-rng { color: #fff; opacity: .95; }
   .sn-subs { display: flex; flex-direction: column; gap: 2px; margin-left: 14px; padding-left: 10px;
     border-left: 1px solid rgba(200,225,255,.18); }
   .sn-sub { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer;
@@ -721,7 +724,7 @@
     <div id="slide-body"></div>
   </div>
 </aside>
-<button id="page-num" class="glass" type="button" aria-label="เลขหน้า · คลิกเพื่อเปิดแถบเลือกหน้า"><span class="pn-lbl">PAGE</span><span id="page-cur">1</span><span class="pn-sep">/</span><span class="pn-tot">10</span></button>
+<button id="page-num" class="glass" type="button" aria-label="เลขหน้า · คลิกเพื่อเปิดแถบเลือกหน้า"><span class="pn-lbl">PAGE</span><span id="page-cur">1</span><span class="pn-sep">/</span><span id="page-tot" class="pn-tot">32</span></button>
 <div id="err"></div>
 
 <script type="module">
@@ -3857,39 +3860,50 @@ function jumpTo(target) {
 (() => {
   const body = $('slide-body');
   body.innerHTML = '';
+  let seq = 0;
   for (const g of NAV_GROUPS) {
     const wrap = document.createElement('div'); wrap.className = 'sn-group';
     const chBtn = document.createElement('button'); chBtn.type = 'button'; chBtn.className = 'sn-ch';
-    chBtn.innerHTML = `<span class="sn-no">${String(g.ch).padStart(2, '0')}</span><span>${g.title}</span>`;
-    chBtn.addEventListener('click', () => jumpTo(g));
-    wrap.appendChild(chBtn); navChBtns.push({ el: chBtn, g });
     if (g.items.length) {
+      const start = seq + 1;
       const subs = document.createElement('div'); subs.className = 'sn-subs';
       for (const it of g.items) {
+        it.page = ++seq;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'sn-sub';
-        b.innerHTML = `<span class="sn-code">${it.code}</span><span>${it.label}</span>`;
+        b.innerHTML = `<span class="sn-code">${String(it.page).padStart(2, '0')}</span><span>${it.label}</span>`;
         b.addEventListener('click', () => jumpTo(it));
         subs.appendChild(b); navSubBtns.push({ el: b, it });
       }
+      g.page = start;
+      chBtn.innerHTML = `<span>${g.title}</span><span class="sn-rng">${start}–${seq}</span>`;
+      chBtn.addEventListener('click', () => jumpTo(g));
+      wrap.appendChild(chBtn); navChBtns.push({ el: chBtn, g });
       wrap.appendChild(subs);
+    } else {
+      g.page = ++seq;
+      chBtn.innerHTML = `<span class="sn-no">${String(g.page).padStart(2, '0')}</span><span>${g.title}</span>`;
+      chBtn.addEventListener('click', () => jumpTo(g));
+      wrap.appendChild(chBtn); navChBtns.push({ el: chBtn, g });
     }
     body.appendChild(wrap);
   }
+  const tot = $('page-tot');
+  if (tot) tot.textContent = String(seq);
 })();
 function updateSlideNav() {
-  let code = '1';
+  let page = 1;
   for (const { el, g } of navChBtns) {
     const on = g.match();
     el.classList.toggle('active', on);
-    if (on) code = String(g.ch);
+    if (on) page = g.page;
   }
   for (const { el, it } of navSubBtns) {
     const on = it.match();
     el.classList.toggle('active', on);
-    if (on) code = it.code;
+    if (on) page = it.page;
   }
   const cur = $('page-cur');
-  if (cur) cur.textContent = code;
+  if (cur) cur.textContent = String(page);
 }
 const setSlideNav = (open) => {
   $('slide-nav').classList.toggle('open', open);
