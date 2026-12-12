@@ -464,6 +464,7 @@
   #page-num.show { opacity: .86; pointer-events: auto; }
   #page-num:hover { opacity: 1; transform: translateY(-1px);
     box-shadow: 0 0 22px rgba(150,200,255,.5), inset 0 1px 0 rgba(255,255,255,.75); }
+  #page-num .pn-lbl { font-size: 11px; letter-spacing: .24em; color: var(--gold); opacity: .82; margin-right: 6px; font-weight: 600; }
   #page-num .pn-sep, #page-num .pn-tot { opacity: .6; font-weight: 600; margin-left: 3px; }
   #err { position: fixed; inset: auto 20px 20px 20px; z-index: 40; padding: 14px; display: none;
     background: rgba(120, 0, 0, .8); border-radius: 10px; font: 13px monospace; white-space: pre-wrap; }
@@ -720,7 +721,7 @@
     <div id="slide-body"></div>
   </div>
 </aside>
-<button id="page-num" class="glass" type="button" aria-label="เลขหน้า · คลิกเพื่อเปิดแถบเลือกหน้า"><span id="page-cur">1</span><span class="pn-sep">/</span><span class="pn-tot">10</span></button>
+<button id="page-num" class="glass" type="button" aria-label="เลขหน้า · คลิกเพื่อเปิดแถบเลือกหน้า"><span class="pn-lbl">PAGE</span><span id="page-cur">1</span><span class="pn-sep">/</span><span class="pn-tot">10</span></button>
 <div id="err"></div>
 
 <script type="module">
