@@ -671,6 +671,9 @@
 <div id="badge-scope" class="sec-badge glass" aria-hidden="true">ขอบเขตของการศึกษา</div>
 <div id="badge-theory" class="sec-badge glass" aria-hidden="true">ทฤษฎีที่เกี่ยวข้อง</div>
 <div id="badge-related" class="sec-badge glass" aria-hidden="true">ผลงานที่เกี่ยวข้อง</div>
+<div id="badge-plan" class="sec-badge glass" aria-hidden="true">แผนการดำเนินงาน</div>
+<div id="badge-progress" class="sec-badge glass" aria-hidden="true">ความคืบหน้าของโครงงาน</div>
+<div id="badge-arch" class="sec-badge glass" aria-hidden="true">โครงสร้างการทำงานของระบบ</div>
 <div id="badge-eq" class="sec-badge glass" aria-hidden="true">อุปกรณ์ที่ใช้ในโครงงาน</div>
 <aside id="slide-nav" aria-label="เลือกหน้า">
   <button id="slide-tab" type="button" aria-label="เปิด/ปิดแถบเลือกหน้า" aria-expanded="false">
@@ -3439,7 +3442,7 @@ function startOutro() {
   if (state !== 'cockpit') return;
   state = 'outro';
   scopeBeat = 0; clearTimeout(ppTimer); clearTimeout(rainTimer); ppActive = false;
-  for (const id of ['eq', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'hsicard', 'ios', 'badge-bg', 'badge-obj', 'badge-scope', 'badge-theory', 'badge-related', 'badge-eq', 'scope-hw', 'scope-sw', 'scope-fn', 'chat', 'benL', 'benR', 'paper', 'pp-note', 'pp-hud', 'compare', 'hint', 'info']) $(id).classList.remove('show');
+  for (const id of ['eq', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'hsicard', 'ios', 'badge-bg', 'badge-obj', 'badge-scope', 'badge-theory', 'badge-related', 'badge-plan', 'badge-progress', 'badge-arch', 'badge-eq', 'scope-hw', 'scope-sw', 'scope-fn', 'chat', 'benL', 'benR', 'paper', 'pp-note', 'pp-hud', 'compare', 'hint', 'info']) $(id).classList.remove('show');
   $('chat').classList.remove('shrink');
   gsap.killTweensOf(look); gsap.killTweensOf(eyeOffT);
   const turn = { k: 0 }, y0 = look.yaw, p0 = look.pitch, f0 = look.fov, e0 = eyeOff.clone();
@@ -3668,6 +3671,9 @@ function goStep(n) {
   $('badge-bg').classList.toggle('show', step >= 3 && step <= 5);
   $('badge-theory').classList.toggle('show', step >= 8 && step <= 12);
   $('badge-related').classList.toggle('show', step >= 13 && step <= 16);
+  $('badge-plan').classList.toggle('show', step >= 17 && step <= 24);
+  $('badge-progress').classList.toggle('show', step >= MCP_STEP && step <= MCP_CHAT_STEP);
+  $('badge-arch').classList.toggle('show', step >= RAIN_STEP && step <= MCP_LAST);
   $('badge-eq').classList.toggle('show', step >= EQ_FIRST);
   $('ios').classList.toggle('collapse', step >= 4);
   if (step <= 7) {
