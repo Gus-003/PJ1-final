@@ -60,8 +60,21 @@
   #intro h1 { font-weight: 600; font-size: clamp(24px, 3.3vw, 40px); line-height: 1.25;
     text-shadow: 0 2px 18px rgba(10, 30, 90, .45); }
   #intro h1 span { display: inline-block; }   /* only break between the two halves, never mid-phrase */
-  #intro .sub { margin-top: 12px; font-family: 'Rajdhani', sans-serif; font-weight: 500;
-    font-size: 16px; letter-spacing: .12em; color: rgba(255,255,255,.9); }
+  #intro .authors { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.22);
+    display: flex; justify-content: center; align-items: center; }
+  #intro .author { padding: 2px 22px; text-align: center; }
+  #intro .author + .author { border-left: 1px solid rgba(255,255,255,.24); }
+  #intro .author .name { font-size: 15px; font-weight: 400; line-height: 1.4; color: #fff;
+    white-space: nowrap; text-shadow: 0 1px 10px rgba(10, 30, 90, .4); }
+  #intro .author .id { margin-top: 3px; font-family: 'Rajdhani', sans-serif; font-weight: 600;
+    font-size: 14px; letter-spacing: .18em; color: #fff;
+    text-shadow: 0 1px 6px rgba(15, 45, 110, .65), 0 0 14px rgba(15, 45, 110, .35); }
+  @media (max-width: 680px) {
+    #intro .card { padding: 22px 24px 24px; }
+    #intro .authors { flex-direction: column; gap: 10px; }
+    #intro .author { padding: 0; }
+    #intro .author + .author { border-left: 0; border-top: 1px solid rgba(255,255,255,.18); padding-top: 10px; }
+  }
   #go { margin-top: 22px; padding: 14px 34px; border-radius: 999px; cursor: pointer; color: #fff;
     font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .32em;
     position: relative; overflow: hidden; }
@@ -159,17 +172,56 @@
     border: 1px solid rgba(190,225,255,.4); font-size: 15px; line-height: 1.6; opacity: 0; transform: translateY(8px); transition: all .5s ease; }
   #chat .reply.show { opacity: 1; transform: none; }
   @keyframes blink { 50% { opacity: 0; } }
-  .benefit { position: fixed; top: 60%; z-index: 17; width: min(370px, 44vw); padding: 20px 22px;
+  .benefit { position: fixed; top: 58%; z-index: 17; width: min(380px, 44vw); min-height: 252px; padding: 24px 26px;
+    display: flex; flex-direction: column;
     opacity: 0; pointer-events: none; transition: opacity .55s ease, transform .7s cubic-bezier(.2,.9,.25,1.08);
     background: linear-gradient(140deg, rgba(40,60,95,.6), rgba(12,24,48,.72)); }
-  #benL { left: 4vw; transform: translate(-60px, -50%); } #benR { right: 4vw; transform: translate(60px, -50%); }
+  #benL { left: max(4vw, min(11vw, calc(50% - 410px))); transform: translate(-60px, -50%); }
+  #benR { right: max(4vw, min(11vw, calc(50% - 410px))); transform: translate(60px, -50%); }
   .benefit.show { opacity: 1; transform: translate(0, -50%); }
   .benefit .tag { font-family: 'Rajdhani', sans-serif; font-size: 12px; letter-spacing: .4em; color: var(--gold); }
-  .benefit h3 { font-size: 22px; font-weight: 600; margin: 4px 0 12px; }
-  .benefit li { list-style: none; display: grid; grid-template-columns: 34px 1fr; gap: 10px; margin: 11px 0; align-items: start; }
-  .benefit li svg { width: 30px; height: 30px; stroke: #cfe3ff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .benefit b { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
-  .benefit span { display: block; font-size: 13px; font-weight: 300; opacity: .85; line-height: 1.5; margin-top: 2px; }
+  .benefit h3 { font-size: 23px; font-weight: 600; margin: 4px 0 16px; }
+  .benefit ul { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .benefit li { list-style: none; display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: center; }
+  .benefit li + li { padding-top: 16px; border-top: 1px solid rgba(255,255,255,.14); }
+  .benefit li svg { width: 32px; height: 32px; justify-self: center; stroke: #cfe3ff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .benefit b { display: block; font-size: 16.5px; font-weight: 600; line-height: 1.4; }
+  .benefit span { display: block; font-size: 13.5px; font-weight: 300; opacity: .85; line-height: 1.55; margin-top: 3px; }
+  .scope-card { position: fixed; z-index: 18; padding: 24px 28px 22px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .5s ease, transform .65s cubic-bezier(.2,.9,.25,1.08);
+    background: linear-gradient(140deg, rgba(32,48,86,.68), rgba(10,20,44,.78)); }
+  .scope-card .tag { font-family: 'Rajdhani', sans-serif; font-size: 12px; letter-spacing: .4em; color: var(--gold); }
+  .scope-card h2 { font-size: 24px; font-weight: 600; margin: 4px 0 16px; }
+  .scope-card .sc-list { display: flex; flex-direction: column; gap: 14px; }
+  .scope-card .sc-item { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: center; }
+  .scope-card .sc-item + .sc-item { padding-top: 14px; border-top: 1px solid rgba(255,255,255,.14); }
+  .scope-card .sc-item svg { width: 28px; height: 28px; justify-self: center; stroke: #cfe3ff; fill: none;
+    stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .scope-card .sc-item b { display: block; font-size: 16px; font-weight: 600; color: #fff; line-height: 1.35; }
+  .scope-card .sc-item span { display: block; font-size: 13.5px; font-weight: 300; color: rgba(255,255,255,.85); line-height: 1.5; margin-top: 2px; }
+  .scope-card .sc-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .scope-card .sc-tile { padding: 11px 14px; border-radius: 10px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); }
+  .scope-card .sc-tile.wide { grid-column: 1 / -1; }
+  .scope-card .sc-tile b { display: block; font-size: 15px; font-weight: 600; color: #fff; }
+  .scope-card .sc-tile span { display: block; font-size: 13px; font-weight: 300; color: rgba(255,255,255,.82); margin-top: 2px; }
+  .scope-card .sc-sub { font-size: 13px; font-weight: 600; color: var(--gold); margin: 14px 0 8px; }
+  .scope-card .sc-sub:first-of-type { margin-top: 0; }
+  .scope-card .sc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .scope-card .sc-chips span { font-size: 13.5px; font-weight: 400; padding: 5px 13px; border-radius: 999px;
+    background: rgba(130,190,255,.16); border: 1px solid rgba(190,220,255,.3); color: #eef5ff; }
+  .scope-card .sc-no { margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,.18);
+    font-size: 13px; line-height: 1.5; color: #ffc8c8; font-weight: 300; }
+  #scope-hw { right: 5vw; top: 52%; width: min(430px, 88vw); transform: translate(40px, -50%); }
+  #scope-hw.show { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+  #scope-sw { left: 50%; top: 53%; width: min(640px, 90vw); transform: translate(-50%, -44%) scale(.95); }
+  #scope-sw.show { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+  #scope-fn { left: 50%; top: 53%; width: min(720px, 90vw); transform: translate(-50%, -44%) scale(.95); }
+  #scope-fn.show { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+  @media (max-width: 680px) {
+    .scope-card .sc-tiles { grid-template-columns: 1fr; }
+  }
   /* ---------- chapter 2 cards ---------- */
   #th { position: fixed; left: 50%; bottom: 5vh; z-index: 17; width: min(720px, 90vw); padding: 18px 24px;
     transform: translate(-50%, 40px); opacity: 0; pointer-events: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08);
@@ -244,7 +296,7 @@
     border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); font-size: 13.5px; color: rgba(226,232,240,.58); }
   #ag-chat .ag-send { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
     background: linear-gradient(135deg, #f9d100, #f97700); color: #111827; font-weight: 800; font-size: 15px; }
-  /* Steps 15-17: Scroll-stepped MCP architecture flow diagram */
+  /* Scroll-stepped MCP architecture flow diagram */
   #mcp-flow { position: fixed; left: 50%; top: 48%; z-index: 18; width: min(1100px, 95vw); aspect-ratio: 1180 / 450;
     transform: translate(-50%, -50%) scale(.94); opacity: 0; pointer-events: none;
     transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08); }
@@ -280,15 +332,41 @@
   #mcp-flow .flow-chat .fc-in { padding: 7px 9px; border-radius: 10px; background: rgba(255,255,255,.12);
     border: 1px solid rgba(255,255,255,.32); font-size: clamp(10px, 1vw, 12.5px); line-height: 1.38; color: #fff; }
   #paper { --acc: #5aa0ff; position: fixed; right: 4vw; bottom: 6vh; z-index: 17; width: min(430px, 88vw); padding: 20px 24px;
-    opacity: 0; transform: translateY(40px); pointer-events: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08);
+    opacity: 0; transform: translateY(34px); pointer-events: none; transition: opacity .45s ease .26s, transform .58s cubic-bezier(.2,.9,.25,1.08) .26s;
     background: linear-gradient(140deg, rgba(30,40,80,.64), rgba(10,14,36,.76)); border-color: var(--acc);
     box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 22px color-mix(in srgb, var(--acc) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.5); }
   #paper.show { opacity: 1; transform: none; }
+  #paper:not(.show) { transition: opacity .22s ease, transform .25s ease; }
   #paper h2 { font-size: 23px; font-weight: 600; margin: 4px 0 2px; color: #fff; }
-  #paper .by { font-family: 'Rajdhani', sans-serif; font-size: 14px; letter-spacing: .05em; opacity: .85; margin-bottom: 10px; }
+  #paper .by { font-family: 'Rajdhani', sans-serif; font-size: 13.5px; line-height: 1.45; letter-spacing: .04em; opacity: .82; margin-bottom: 10px; }
   #paper .what { font-size: 15px; line-height: 1.6; font-weight: 300; margin-bottom: 10px; }
   #paper .row { display: grid; grid-template-columns: 70px 1fr; gap: 8px; font-size: 14px; line-height: 1.55; margin: 6px 0; }
   #paper .row b { color: var(--acc); font-weight: 600; }
+  /* HUD Tracker Callout (real-time 3D Leader Line from research aircraft to detail card) */
+  #pp-hud { --acc: #5aa0ff; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 16;
+    pointer-events: none; opacity: 0; transition: opacity .45s ease; }
+  #pp-hud.show { opacity: 1; }
+  #pp-hud path { fill: none; stroke: var(--acc); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--acc) 80%, transparent)); }
+  #pp-hud .dot { fill: var(--acc); filter: drop-shadow(0 0 6px var(--acc)); }
+  #pp-hud .ring { fill: none; stroke: var(--acc); stroke-width: 1.3; opacity: .65; }
+  #pp-note { --acc: #5aa0ff; position: fixed; left: 4vw; top: max(102px, 12vh); z-index: 17; width: min(355px, 88vw);
+    padding: 16px 20px; border-radius: 15px;
+    background: linear-gradient(140deg, rgba(24,36,72,.74), rgba(10,16,38,.84));
+    border: 1px solid color-mix(in srgb, var(--acc) 78%, rgba(255,255,255,.35));
+    box-shadow: 0 8px 32px rgba(0,0,0,.34), 0 0 20px color-mix(in srgb, var(--acc) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.45);
+    -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+    opacity: 0; transform: translateY(-16px) scale(.97); pointer-events: none;
+    transition: opacity .45s ease .28s, transform .55s cubic-bezier(.2,.9,.25,1.08) .28s; }
+  #pp-note.show { opacity: 1; transform: translateY(0) scale(1); }
+  #pp-note:not(.show) { transition: opacity .22s ease, transform .25s ease; }
+  #pp-note .ctag { font-family: 'Rajdhani', 'Prompt', sans-serif; font-size: 11.5px; font-weight: 600;
+    letter-spacing: .12em; color: var(--acc); margin-bottom: 8px;
+    padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  #pp-note .cbody ul { margin: 0 0 0 16px; font-size: 13.5px; line-height: 1.6; font-weight: 300; color: rgba(255,255,255,.92); }
+  #pp-note .cbody li { margin-bottom: 6px; }
+  #pp-note .cbody li:last-child { margin-bottom: 0; }
+  #pp-note .cbody b { font-weight: 600; color: #fff; }
   #compare { position: fixed; left: 50%; bottom: 5vh; z-index: 17; width: min(760px, 92vw); padding: 18px 22px;
     transform: translate(-50%, 40px); opacity: 0; pointer-events: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08);
     background: linear-gradient(140deg, rgba(30,40,80,.66), rgba(10,14,36,.78)); }
@@ -305,6 +383,55 @@
     background: radial-gradient(circle at 40% 35%, #ffffff 0%, #e6f0ff 45%, rgba(200,222,255,.85) 100%); }
   #fx { position: fixed; top: 16px; right: 18px; z-index: 15; padding: 6px 14px; font-size: 12px;
     font-family: 'Rajdhani', sans-serif; letter-spacing: .2em; opacity: .75; }
+  .sec-badge { position: fixed; top: 22px; left: 26px; z-index: 18; padding: 12px 26px;
+    font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: .03em; color: #fff;
+    text-shadow: 0 2px 12px rgba(10, 30, 90, .55);
+    opacity: 0; transform: translateY(-10px) scale(.96); pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease; }
+  .sec-badge.show { opacity: 1; transform: translateY(0) scale(1);
+    transition: opacity .45s ease .18s, transform .5s cubic-bezier(.2,.9,.25,1.08) .18s; }
+  /* ---------- iPad-style Slide Over page navigator ---------- */
+  #slide-nav { --nav-w: 280px; position: fixed; top: 50%; right: 0; z-index: 22;
+    display: flex; align-items: center; pointer-events: none;
+    transform: translate(var(--nav-w), -50%);
+    transition: transform .48s cubic-bezier(.22, 1, .36, 1); }
+  #slide-nav.open { transform: translate(0, -50%); }
+  #slide-tab { pointer-events: auto; cursor: pointer; display: grid; place-items: center;
+    width: 16px; height: 74px; padding: 0; border-radius: 12px 0 0 12px;
+    background: linear-gradient(150deg, rgba(255,255,255,.32), rgba(40,65,110,.36));
+    -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(230,240,255,.55); border-right: 0;
+    box-shadow: -4px 0 18px rgba(10,30,80,.28), inset 0 1px 0 rgba(255,255,255,.65);
+    color: #fff;
+    transition: width .32s cubic-bezier(.2,.9,.25,1.18), height .32s cubic-bezier(.2,.9,.25,1.18),
+                border-radius .3s ease, background .25s ease, box-shadow .25s ease; }
+  #slide-tab svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 2.3;
+    stroke-linecap: round; stroke-linejoin: round; opacity: .72;
+    transition: transform .34s cubic-bezier(.2,.9,.25,1.18), opacity .25s ease; }
+  #slide-tab:hover, #slide-nav.open #slide-tab {
+    width: 36px; height: 100px; border-radius: 16px 0 0 16px;
+    background: linear-gradient(150deg, rgba(60,95,155,.68), rgba(16,32,64,.78));
+    box-shadow: -6px 0 28px rgba(120,180,255,.45), inset 0 1px 0 rgba(255,255,255,.75); }
+  #slide-tab:hover svg { transform: scale(1.45) translateX(-1px); opacity: 1; }
+  #slide-nav.open #slide-tab svg { transform: rotate(180deg) scale(1.25); opacity: .95; }
+  #slide-nav.open #slide-tab:hover svg { transform: rotate(180deg) scale(1.45) translateX(-1px); opacity: 1; }
+  #slide-panel { width: var(--nav-w); height: min(520px, 76vh); padding: 20px 18px;
+    border-radius: 20px 0 0 20px; border-right: 0;
+    background: linear-gradient(145deg, rgba(32,48,86,.74), rgba(10,20,44,.86));
+    display: flex; flex-direction: column; opacity: 0; pointer-events: none;
+    transition: opacity .35s ease; }
+  #slide-nav.open #slide-panel { opacity: 1; pointer-events: auto; }
+  #slide-panel .sn-head { display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.15); }
+  #slide-panel .sn-tag { font-family: 'Rajdhani', sans-serif; font-size: 11px; letter-spacing: .38em; color: var(--gold); }
+  #slide-panel h3 { font-size: 18px; font-weight: 600; margin-top: 2px; color: #fff; }
+  #slide-close { background: none; border: 0; color: rgba(255,255,255,.75); font-size: 22px; line-height: 1;
+    cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background .2s, color .2s; }
+  #slide-close:hover { background: rgba(255,255,255,.12); color: #fff; }
+  #slide-body { flex: 1; margin-top: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  #slide-body .sn-empty { margin: auto; text-align: center; padding: 18px 14px; border-radius: 12px;
+    border: 1px dashed rgba(255,255,255,.22); background: rgba(255,255,255,.04);
+    font-size: 13px; line-height: 1.65; color: rgba(255,255,255,.68); font-weight: 300; }
   #err { position: fixed; inset: auto 20px 20px 20px; z-index: 40; padding: 14px; display: none;
     background: rgba(120, 0, 0, .8); border-radius: 10px; font: 13px monospace; white-space: pre-wrap; }
 </style>
@@ -332,7 +459,11 @@
   <div class="card glass">
     <div class="kicker">WELCOME ABOARD</div>
     <h1><span>ระบบควบคุม</span><span>สำหรับการจำลองการบิน</span></h1>
-    <div class="sub">Aspen EFD1000 · X-Plane 12 · Model Context Protocol</div>
+    <div class="authors">
+      <div class="author"><div class="name">นายอิสรา เพชรศิลา</div><div class="id">6651010420</div></div>
+      <div class="author"><div class="name">นายจิรายุส เสถียรพัฒนากูล</div><div class="id">6651010370</div></div>
+      <div class="author"><div class="name">นายชัชพล หงษ์สุวรรณ</div><div class="id">6551010991</div></div>
+    </div>
     <button id="go" class="glass">CLICK TO EXPLORE</button>
   </div>
 </div>
@@ -371,17 +502,57 @@
   <div class="fkeys"><i class="">F1 FRZ</i><i class="">F2 POS</i><i class="">F3 WX</i><i class="">F4 MALF</i><i class="">F5 A/C</i><i class="">F6 RPLY</i><i class="">F7 SNAP</i><i class="">F8 LOAD</i><i class="">F9 SAVE</i><i class="">F10 SYS</i><i class="">F11 DIAG</i><i class="k">F12 RST</i></div>
 </div>
 <div id="chat" class="glass" aria-hidden="true">
-  <div class="who">USER · COMMAND</div>
+  <div class="who">INSTRUCTOR</div>
   <div class="input"><span id="chat-text"></span><i class="caret"></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dfeaff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></div>
   <div class="reply" id="chat-reply"></div>
 </div>
 <div id="benL" class="benefit glass" aria-hidden="true">
   <div class="tag">USER</div><h3>ผู้ใช้งานได้อะไร</h3>
-  <ul><li><svg viewBox="0 0 24 24"><path d="M2 13l8-2 4-8 2 1-2 7 6 1 2 3-8 0-4 6-2-1 1-5-7-2z"/></svg><div><b>ผู้ช่วยที่รู้จักเครื่องบินแต่ละรุ่น</b><span>ไม่ต้องศึกษาแผงหน้าปัดหรือระบบใหม่ทุกครั้งที่เปลี่ยนรุ่น</span></div></li><li><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div><b>สั่งงานได้เร็ว ใช้งานง่าย</b><span>ไม่ต้องจำว่าฟังก์ชันอยู่เมนูไหน</span></div></li><li><svg viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg><div><b>รู้สถานะอุปกรณ์ได้ทันที</b><span>ถามระบบได้เลยว่าอุปกรณ์ทำงานปกติหรือไม่</span></div></li></ul>
+  <ul><li><svg viewBox="0 0 24 24"><path d="M2 13l8-2 4-8 2 1-2 7 6 1 2 3-8 0-4 6-2-1 1-5-7-2z"/></svg><div><b>ผู้ช่วยที่รู้จักเครื่องบินแต่ละรุ่น</b><span>ไม่ต้องศึกษาแผงหน้าปัดหรือระบบใหม่ทุกครั้งที่เปลี่ยนรุ่น</span></div></li><li><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div><b>สั่งงานได้เร็ว ใช้งานง่าย</b><span>ไม่ต้องจำว่าฟังก์ชันอยู่เมนูไหน</span></div></li></ul>
 </div>
 <div id="benR" class="benefit glass" aria-hidden="true">
   <div class="tag">MANUFACTURER</div><h3>ผู้ผลิตได้อะไร</h3>
-  <ul><li><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4z"/><path d="M20 4h-4a3 3 0 00-2 1"/><path d="M20 4v14h-6"/></svg><div><b>ลดภาระการอบรมการใช้งานระบบ</b></div></li><li><svg viewBox="0 0 24 24"><path d="M5 21L9 3M19 21L15 3M12 5v2M12 11v2M12 17v2"/></svg><div><b>ลดการเดินทางไปแก้ปัญหานอกสถานที่โดยไม่จำเป็น</b><span>ลูกค้าแก้ปัญหาง่ายๆ ได้เอง</span></div></li><li><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><div><b>ต้นแบบของระบบจำลองการบินที่ใช้งานง่าย</b></div></li></ul>
+  <ul><li><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4z"/><path d="M20 4h-4a3 3 0 00-2 1"/><path d="M20 4v14h-6"/></svg><div><b>ลดภาระการอบรมการใช้งานระบบ</b></div></li><li><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><div><b>ต้นแบบของระบบจำลองการบินที่ใช้งานง่าย</b></div></li></ul>
+</div>
+<div id="scope-hw" class="scope-card glass" aria-hidden="true">
+  <div class="tag">SCOPE 1 / 3 · HARDWARE</div>
+  <h2>ขอบเขตด้านฮาร์ดแวร์</h2>
+  <div class="sc-list">
+    <div class="sc-item">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 13h8M10 17h4"/></svg>
+      <div><b>จอจำลอง Aspen-EFD1000</b><span>พัฒนาขึ้นเอง รวมเครื่องมือวัดการบิน 4 ชนิดไว้ในหน้าจอเดียว</span></div>
+    </div>
+    <div class="sc-item">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>
+      <div><b>ทำงานบนระบบปฏิบัติการ Linux</b><span>ควบคุมโปรแกรมแสดงผลผ่านเซอร์วิสของระบบปฏิบัติการ</span></div>
+    </div>
+  </div>
+  <div class="sc-no">✕ ไม่จำลองครบทุกฟังก์ชันของรุ่นนี้ และไม่รวมจอแสดงผลรุ่นอื่น</div>
+</div>
+<div id="scope-sw" class="scope-card glass" aria-hidden="true">
+  <div class="tag">SCOPE 2 / 3 · SOFTWARE</div>
+  <h2>ขอบเขตด้านซอฟต์แวร์</h2>
+  <div class="sc-tiles">
+    <div class="sc-tile"><b>X-Plane 12</b><span>รับส่งสถานะและสั่งจำลองสถานการณ์การบิน</span></div>
+    <div class="sc-tile"><b>Model Context Protocol (MCP)</b><span>ตัวกลางให้ AI เรียกใช้ชุดเครื่องมือ</span></div>
+    <div class="sc-tile"><b>LLM สำเร็จรูป</b><span>ตีความภาษาธรรมชาติและเลือกเครื่องมือ</span></div>
+    <div class="sc-tile"><b>UI รับคำสั่งข้อความหน้าจอเดียว</b><span>ช่องทางเดียวสำหรับผู้ใช้ในการสั่งงานระบบ</span></div>
+  </div>
+  <div class="sc-no">✕ ไม่พัฒนา/ฝึกสอน LLM ขึ้นเอง และไม่แก้ไขซอร์สโค้ดของ X-Plane</div>
+</div>
+<div id="scope-fn" class="scope-card glass" aria-hidden="true">
+  <div class="tag">SCOPE 3 / 3 · FUNCTIONS</div>
+  <h2>ขอบเขตด้านฟังก์ชันการทำงาน</h2>
+  <div class="sc-sub">ชุดเครื่องมือวัด (2 คำสั่ง)</div>
+  <div class="sc-chips">
+    <span>เปิด / ปิด / รีสตาร์ทอุปกรณ์</span><span>ตอบคำถามฟังก์ชันและวิธีใช้งาน</span>
+  </div>
+  <div class="sc-sub">โปรแกรม X-Plane 12 (10 หมวด)</div>
+  <div class="sc-chips">
+    <span>สถานะการบิน</span><span>ควบคุมการบิน</span><span>ไฟสัญญาณ</span><span>ระบบบินอัตโนมัติ</span><span>เครื่องยนต์</span>
+    <span>สภาพอากาศ</span><span>เวลา</span><span>ระบบโปรแกรม</span><span>จำลองความล้มเหลว</span><span>ตำแหน่ง &amp; ควบคุมตรง</span>
+  </div>
+  <div class="sc-no">✕ ใช้ได้เฉพาะฟังก์ชันที่กำหนด และออกแบบสำหรับเครื่องฝึกจำลองการบินเท่านั้น ไม่ใช้กับอากาศยานจริง</div>
 </div>
 <div id="eq" class="glass" aria-hidden="true"><div class="tag" id="eq-tag"></div><h2 id="eq-title"></h2><p id="eq-body"></p><div class="var" id="eq-var"></div></div>
 <div id="mcp-board" class="glass" aria-hidden="true"></div>
@@ -437,7 +608,7 @@
     <text class="flow-lbl blue st5" style="--d:.05s" x="402" y="242" text-anchor="start">ผลการตัดสินใจ</text>
     <!-- s6 (scroll): top arrow label -> เรียกเครื่องมือ -->
     <text class="flow-lbl orange st6" style="--d:.05s" x="552" y="74" text-anchor="middle">เรียกเครื่องมือ</text>
-    <!-- s7 (scroll): MCP Server -> Device (สั่งการ) + live rain -->
+    <!-- s7 (scroll): MCP Server -> Device (สั่งการ) + live rain/clear -->
     <path class="flow-line st7" style="color:#8affc8;--d:.05s" stroke="#8affc8" marker-end="url(#arr-mint)" d="M 840 90 L 968 90"/>
     <text class="flow-lbl mint st7" style="--d:.05s" x="908" y="74" text-anchor="middle">สั่งการ</text>
     <!-- s8 (scroll): Device -> MCP Server (สถานะ) -->
@@ -468,8 +639,17 @@
   </div>
 </div>
 <div id="th" class="glass" aria-hidden="true"><div class="tag" id="th-tag"></div><h2 id="th-title"></h2><p id="th-body"></p></div>
+<svg id="pp-hud" aria-hidden="true">
+  <path id="pp-line" d=""/>
+  <circle class="ring" id="pp-ring" cx="0" cy="0" r="9"/>
+  <circle class="dot" id="pp-dot" cx="0" cy="0" r="3.8"/>
+</svg>
+<div id="pp-note" class="glass" aria-hidden="true">
+  <div class="ctag" id="pp-ctag"></div>
+  <div class="cbody" id="pp-cbody"></div>
+</div>
 <div id="paper" class="glass" aria-hidden="true">
-  <div class="tag">RELATED WORK</div><h2 id="pp-name"></h2><div class="by" id="pp-by"></div>
+  <div class="tag" id="pp-tag">RELATED WORK</div><h2 id="pp-name"></h2><div class="by" id="pp-by"></div>
   <div class="what" id="pp-what"></div>
   <div class="row"><b>ใกล้เรา</b><span id="pp-near"></span></div>
   <div class="row"><b>ต่างจากเรา</b><span id="pp-diff"></span></div>
@@ -478,14 +658,34 @@
   <div class="tag">WHERE THIS WORK SITS</div><h2>ยังไม่มีงานไหนที่ทำครบทั้งสองอย่าง</h2>
   <table>
     <tr><th>ผลงาน</th><th>สั่งงานอุปกรณ์จริง</th><th>ด้านการบิน</th></tr>
-    <tr><td><span class="sw" style="background:#5aa0ff"></span>LeRAAT</td><td class="n">✕</td><td class="y">✓</td></tr>
-    <tr><td><span class="sw" style="background:#ffb347"></span>IoT-MCP</td><td class="y">✓</td><td class="n">✕</td></tr>
-    <tr><td><span class="sw" style="background:#3ee08c"></span>MCP Landscape</td><td class="n">✕</td><td class="n">✕</td></tr>
+    <tr><td><span class="sw" style="background:#5aa0ff"></span>LeRAAT · เครื่องมือให้คำแนะนำแก่นักบิน</td><td class="n">✕</td><td class="y">✓</td></tr>
+    <tr><td><span class="sw" style="background:#ffb347"></span>IoT-MCP · การเชื่อมอุปกรณ์ด้วย MCP</td><td class="y">✓</td><td class="n">✕</td></tr>
+    <tr><td><span class="sw" style="background:#3ee08c"></span>Hou et al. · การวิเคราะห์ความเสี่ยง MCP</td><td class="n">✕</td><td class="n">✕</td></tr>
     <tr class="me"><td><span class="sw" style="background:#ffffff"></span>การศึกษานี้</td><td class="y">✓</td><td class="y">✓</td></tr>
   </table>
 </div>
 <div id="flash"></div>
 <div id="fx" class="glass">FX ON · E</div>
+<div id="badge-bg" class="sec-badge glass" aria-hidden="true">ความสำคัญและความเป็นมา</div>
+<div id="badge-obj" class="sec-badge glass" aria-hidden="true">วัตถุประสงค์</div>
+<div id="badge-scope" class="sec-badge glass" aria-hidden="true">ขอบเขตของการศึกษา</div>
+<div id="badge-theory" class="sec-badge glass" aria-hidden="true">ทฤษฎีที่เกี่ยวข้อง</div>
+<div id="badge-related" class="sec-badge glass" aria-hidden="true">ผลงานที่เกี่ยวข้อง</div>
+<div id="badge-eq" class="sec-badge glass" aria-hidden="true">อุปกรณ์ที่ใช้ในโครงงาน</div>
+<aside id="slide-nav" aria-label="เลือกหน้า">
+  <button id="slide-tab" type="button" aria-label="เปิด/ปิดแถบเลือกหน้า" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <div id="slide-panel" class="glass">
+    <div class="sn-head">
+      <div><div class="sn-tag">SLIDE OVER</div><h3>เลือกหน้า</h3></div>
+      <button id="slide-close" type="button" aria-label="ปิด">×</button>
+    </div>
+    <div id="slide-body">
+      <div class="sn-empty">พื้นที่สำหรับรายการเลขหน้า<br>(พร้อมเชื่อมต่อในขั้นถัดไป)</div>
+    </div>
+  </div>
+</aside>
 <div id="err"></div>
 
 <script type="module">
@@ -2137,8 +2337,20 @@ function makeCockpit() {
     depthWrite: false, toneMapped: false }), 0, 0.938, -0.94, 0.7);
   rainPane.visible = false;
   const sideGlass = paneMat(paneTex(1024, 320, false));
-  for (const sd of [-1, 1]) for (const [z0, z1] of [[-1.05, 0.2], [0.29, 1.27]])
-    add(new THREE.PlaneGeometry(z1 - z0, 0.4), sideGlass, 0.632 * sd, 0.935, (z0 + z1) / 2, 0, Math.PI / 2);
+  // front side windows: trapezoidal pane matching the slanted A-pillar (-1.20 at sill -> -0.74 at header) with zero gap/overhang
+  const frontSideShape = new THREE.Shape();
+  frontSideShape.moveTo(1.20, 0.722); frontSideShape.lineTo(0.74, 1.132);
+  frontSideShape.lineTo(-0.21, 1.132); frontSideShape.lineTo(-0.21, 0.722); frontSideShape.closePath();
+  const frontSideGeo = new THREE.ShapeGeometry(frontSideShape);
+  {
+    const pos = frontSideGeo.attributes.position, uv = frontSideGeo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + 0.21) / 1.41, (pos.getY(i) - 0.722) / 0.41);
+    uv.needsUpdate = true;
+  }
+  for (const sd of [-1, 1]) {
+    add(frontSideGeo, sideGlass, 0.630 * sd, 0, 0, 0, Math.PI / 2);
+    add(new THREE.PlaneGeometry(1.01, 0.415), sideGlass, 0.630 * sd, 0.928, 0.775, 0, Math.PI / 2);
+  }
 
 
   // ---------------- panel face texture: grain, sub-panel seams, recesses + screws round every instrument ----------------
@@ -2420,16 +2632,16 @@ function nodeTex(title, sub, accent) {
     g.fillStyle = bg; g.fill();
     g.lineWidth = 7; g.strokeStyle = accent; g.shadowColor = accent; g.shadowBlur = 26; g.stroke(); g.shadowBlur = 0;
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '600 76px Prompt, sans-serif'; g.fillText(title, W / 2, H * 0.42);
-    g.fillStyle = 'rgba(220,232,255,0.85)'; g.font = '500 38px Rajdhani, Prompt, sans-serif'; g.fillText(sub, W / 2, H * 0.72);
+    g.font = '600 76px Prompt, sans-serif'; g.fillText(title, W / 2, H * 0.42, W - 64);
+    g.fillStyle = 'rgba(220,232,255,0.85)'; g.font = '500 38px Rajdhani, Prompt, sans-serif'; g.fillText(sub, W / 2, H * 0.72, W - 64);
   });
 }
 const NODES = [
-  { key: 'user', step: 16, pos: [-12, 10, -40], w: 7.5, title: 'ผู้ใช้', sub: 'ครูฝึก · ภาษาธรรมชาติ', accent: '#9fc5ff' },
-  { key: 'llm', step: 16, pos: [0, 10, -40], w: 9.5, title: 'LLM', sub: 'Large Language Model', accent: '#7fd8ff' },
-  { key: 'mcp', step: 17, pos: [13, 10, -40], w: 9.5, title: 'MCP', sub: 'Model Context Protocol', accent: '#8affc8' },
-  { key: 'xp', step: 19, pos: [26, 16.5, -40], w: 9, title: 'X-Plane 12', sub: 'Web API · XPC', accent: '#ffd27f' },
-  { key: 'aspen', step: 20, pos: [26, 3.5, -40], w: 9, title: 'systemd Service', sub: 'Linux ฝังตัว', accent: '#ff9fd0' },
+  { key: 'user', step: 8, pos: [-12, 10, -40], w: 7.5, title: 'ผู้ใช้', sub: 'ครูฝึก · ภาษาธรรมชาติ', accent: '#9fc5ff' },
+  { key: 'llm', step: 8, pos: [0, 10, -40], w: 9.5, title: 'LLM', sub: 'Large Language Model', accent: '#7fd8ff' },
+  { key: 'mcp', step: 9, pos: [13, 10, -40], w: 9.5, title: 'MCP', sub: 'Model Context Protocol', accent: '#8affc8' },
+  { key: 'xp', step: 11, pos: [26, 16.5, -40], w: 9, title: 'X-Plane 12', sub: 'Web API · XPC', accent: '#ffd27f' },
+  { key: 'aspen', step: 12, pos: [26, 3.5, -40], w: 9.5, title: 'systemd & Security', sub: 'Linux ฝังตัว · จำกัดสิทธิ์ผ่านเครื่องมือ', accent: '#ff9fd0' },
 ];
 const nodeObj = {};
 for (const n of NODES) {
@@ -2438,7 +2650,7 @@ for (const n of NODES) {
   m.position.set(...n.pos); m.scale.setScalar(0.001); m.visible = false; ch2.add(m);
   nodeObj[n.key] = m; m.userData = n;
 }
-const LINKS = [['user', 'llm', 16], ['llm', 'mcp', 17], ['mcp', 'xp', 19], ['mcp', 'aspen', 20]];
+const LINKS = [['user', 'llm', 8], ['llm', 'mcp', 9], ['mcp', 'xp', 11], ['mcp', 'aspen', 12]];
 const linkObj = [];
 for (const [a, b, st] of LINKS) {
   const A = new V3(...NODES.find((n) => n.key === a).pos), B = new V3(...NODES.find((n) => n.key === b).pos);
@@ -2553,9 +2765,9 @@ const research = LIVERIES.map((lv, i) => {
 });
 const R_AWAY = [new V3(-70, -10, 70), new V3(70, -10, 70), new V3(0, 14, 60)];
 function researchTarget(i) {                     // where plane i should be for the current step (null = not in the scene)
-  const shownFrom = 21 + i;
-  if (step < shownFrom || step >= 25) return null;
-  if (step >= 24) return [new V3(-10, 3.4, -24), new V3(10, 3.4, -24), new V3(0, 5.4, -31)][i];
+  const shownFrom = 13 + i;
+  if (step < shownFrom || step >= 17) return null;
+  if (step >= 16) return [new V3(-10, 3.4, -24), new V3(10, 3.4, -24), new V3(0, 5.4, -31)][i];
   return [new V3(-15, 0.9, -3), new V3(15, 0.9, -3), new V3(0, 3.2, -22)][i];
 }
 function moveResearch() {
@@ -2627,15 +2839,15 @@ const laneTag = (text, key, color, step) => {
   m.position.copy(P(key)).add(new V3(-1.2, key === 'h0' ? 1.4 : 2.4, 0)); m.scale.setScalar(0.001); m.visible = false; ch3.add(m);
   ch3Items.push({ step, obj: m, kind: 'pop' });
 };
-laneTag('SOFTWARE', 'w1', '#7fd8ff', 1); laneTag('HARDWARE', 'h0', '#ff9fd0', 5);
-waypoint('w1', '1', 'X-Plane · คัดคำสั่ง', BLUE, 1, false);
-leg('w1', 'w2', BLUE, 2); waypoint('w2', '2', 'ทดสอบอ่าน/เขียน', BLUE, 2, false);
-leg('w2', 'w3', BLUE, 3); waypoint('w3', '3', 'MCP Server', BLUE, 3, false);
-leg('w3', 'w4', BLUE, 4); waypoint('w4', '4', 'Client · ReAct', BLUE, 4, false);
-{ const s0 = new THREE.Mesh(new THREE.CircleGeometry(0.35, 20), glowMat(PINK)); s0.position.copy(P('h0')); s0.scale.setScalar(0.001); s0.visible = false; ch3.add(s0); ch3Items.push({ step: 5, obj: s0, kind: 'pop' }); }
-leg('h0', 'w5', PINK, 5); waypoint('w5', '5', 'จอ Aspen', PINK, 5, true);
-leg('w4', 'w6', BLUE, 6); leg('w5', 'w6', PINK, 6); waypoint('w6', '6', 'เชื่อมระบบ · ความปลอดภัย', WHITE, 6, false);
-leg('w6', 'w7', GOLD, 7);
+laneTag('SOFTWARE', 'w1', '#7fd8ff', 17); laneTag('HARDWARE', 'h0', '#ff9fd0', 21);
+waypoint('w1', '1', 'X-Plane · คัดคำสั่ง', BLUE, 17, false);
+leg('w1', 'w2', BLUE, 18); waypoint('w2', '2', 'ทดสอบอ่าน/เขียน', BLUE, 18, false);
+leg('w2', 'w3', BLUE, 19); waypoint('w3', '3', 'MCP Server', BLUE, 19, false);
+leg('w3', 'w4', BLUE, 20); waypoint('w4', '4', 'Client · ReAct', BLUE, 20, false);
+{ const s0 = new THREE.Mesh(new THREE.CircleGeometry(0.35, 20), glowMat(PINK)); s0.position.copy(P('h0')); s0.scale.setScalar(0.001); s0.visible = false; ch3.add(s0); ch3Items.push({ step: 21, obj: s0, kind: 'pop' }); }
+leg('h0', 'w5', PINK, 21); waypoint('w5', '5', 'จอ Aspen', PINK, 21, true);
+leg('w4', 'w6', BLUE, 22); leg('w5', 'w6', PINK, 22); waypoint('w6', '6', 'เชื่อมระบบ · ความปลอดภัย', WHITE, 22, false);
+leg('w6', 'w7', GOLD, 23);
 { // ⑦ the runway: the project lands on its evaluation
   const tex = canvasTex(256, 768, (g, W, H) => {
     g.fillStyle = 'rgba(20,24,36,0.9)'; g.fillRect(40, 0, W - 80, H);
@@ -2649,7 +2861,7 @@ leg('w6', 'w7', GOLD, 7);
   strip.rotation.x = -Math.PI / 2 + 0.42; strip.rotation.z = -0.35; rw.add(strip);
   const lbl = wpLabel('7', 'ทดสอบ · ประเมินผล', '#ffd36a'); lbl.position.set(-0.6, 4.6, 6); rw.add(lbl);
   rw.scale.setScalar(0.001); rw.visible = false; ch3.add(rw);
-  ch3Items.push({ step: 7, obj: rw, kind: 'pop' });
+  ch3Items.push({ step: 23, obj: rw, kind: 'pop' });
 }
 // ======================= chapter 3 on the IFD550: the work plan drawn as a moving-map flight plan =======================
 const NAV_W = 1200, NAV_H = 940;
@@ -2662,10 +2874,10 @@ const NAV_WP = {            // [x, y, label anchor dx, dy, align]
 const NAV_TEXT = { 1: 'X-Plane · คัดคำสั่ง', 2: 'ทดสอบอ่าน/เขียน', 3: 'MCP Server', 4: 'Client · ReAct',
   5: 'จอ Aspen', 6: 'เชื่อมระบบ · ความปลอดภัย', 7: 'ทดสอบ · ประเมินผล' };
 const NAV_LEGS = [           // [from, to, step, dashed (hardware lane)]
-  [1, 2, 2], [2, 3, 3], [3, 4, 4], ['h0', 5, 5, true], [4, 6, 6], [5, 6, 6, true], [6, 7, 7]];
-const NAV_ACTIVE = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 4 };         // waypoint being talked about (8 = return to WP4)
-const SW_TGT = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 4, 6: 6, 7: 7, 8: 4 };              // software aircraft
-const HW_TGT = (st) => (st < 5 || st === 8 ? 'h0' : st === 5 ? 5 : 6);          // hardware aircraft (parked at h0 until step 5, returns on step 8)
+  [1, 2, 18], [2, 3, 19], [3, 4, 20], ['h0', 5, 21, true], [4, 6, 22], [5, 6, 22, true], [6, 7, 23]];
+const NAV_ACTIVE = { 17: 1, 18: 2, 19: 3, 20: 4, 21: 5, 22: 6, 23: 7, 24: 4 };         // waypoint being talked about (24 = return to WP4)
+const SW_TGT = { 17: 1, 18: 2, 19: 3, 20: 4, 21: 4, 22: 6, 23: 7, 24: 4 };              // software aircraft
+const HW_TGT = (st) => (st < 21 || st === 24 ? 'h0' : st === 21 ? 5 : 6);               // hardware aircraft (parked until step 5, returns on step 24)
 const MAGENTA = '#ff3df5', NAV_CYAN = '#6fe6ff';
 const navBase = (() => {                                   // static terrain for the map window, drawn once
   const c = document.createElement('canvas'); c.width = NAV_W; c.height = NAV_H; const g = c.getContext('2d');
@@ -2763,14 +2975,14 @@ function drawNav(t) {
     g.strokeStyle = MAGENTA; g.lineWidth = 5; g.stroke();
   });
   g.setLineDash([]);
-  const act = NAV_ACTIVE[step], shown = (k) => step >= Number(k);
+  const act = NAV_ACTIVE[step], shown = (k) => step >= 16 + Number(k);
   for (const k of [1, 2, 3, 4, 5, 6, 7]) {
     if (!shown(k)) continue;
     const [x, y] = navPt(k), c = k === act ? MAGENTA : '#ffffff';
     if (k === 7) navAirport(g, x, y, k === act ? MAGENTA : NAV_CYAN); else navStar(g, x, y, c);
     if (k === act) { g.strokeStyle = MAGENTA; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 26 + Math.sin(t * 4) * 4, 0, 7); g.stroke(); }
   }
-  const ringOn = step === 5 ? nav.hw : nav.sw;
+  const ringOn = step === 21 ? nav.hw : nav.sw;
   if (ringOn) navRing(g, ringOn[0], ringOn[1]);
   for (const k of [1, 2, 3, 4, 5, 6, 7]) {                  // identifiers: white text with a black halo, the way the real map prints them
     if (!shown(k)) continue;
@@ -2780,10 +2992,10 @@ function drawNav(t) {
   }
   halo(g, 'SOFTWARE', 250, 110, '700 28px Rajdhani, sans-serif', MAGENTA);
   halo(g, 'HARDWARE', 236, 742, '700 28px Rajdhani, sans-serif', MAGENTA);
-  const hwDim = step < 5 || (step === 8 && nav.hw && Math.hypot(nav.hw[0] - navPt('h0')[0], nav.hw[1] - navPt('h0')[1]) < 18);
+  const hwDim = step < 21 || (step === 24 && nav.hw && Math.hypot(nav.hw[0] - navPt('h0')[0], nav.hw[1] - navPt('h0')[1]) < 18);
   if (nav.hw && nav.hwOn) navPlane(g, nav.hw[0], nav.hw[1], nav.hwHdg, hwDim ? '#9aa0a6' : '#ffffff');
   if (nav.sw) navPlane(g, nav.sw[0], nav.sw[1], nav.swHdg, '#ffffff');
-  const trk = step === 5 ? nav.hwHdg : nav.swHdg;                                       // track box at the top of the map
+  const trk = step === 21 ? nav.hwHdg : nav.swHdg;                                       // track box at the top of the map
   g.fillStyle = '#000'; g.fillRect(X + Wm / 2 - 58, Y, 116, 50); g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(X + Wm / 2 - 58, Y, 116, 50);
   halo(g, 'TRK', X + Wm / 2 - 50, Y + 25, '600 16px Rajdhani, sans-serif', '#fff');
   halo(g, fmtHdg(trk).slice(0, 3), X + Wm / 2 + 12, Y + 27, '700 38px Rajdhani, sans-serif', '#fff', 'center');
@@ -2813,7 +3025,7 @@ function drawNav(t) {
     halo(g, label, 110, y - 6, '700 28px Rajdhani, sans-serif', '#fff', 'center'); g.fillStyle = '#3dff6e'; g.beginPath(); g.moveTo(160, y + 22); g.lineTo(190, y + 22); g.lineTo(190, y + 10); g.closePath(); g.fill(); };
   soft(700, 'Land'); soft(800, 'Nav');
   // datablock column, computed from the aircraft and the plan
-  const flyer = step === 5 ? nav.hw : nav.sw, wp = navPt(NAV_ACTIVE[step]);
+  const flyer = step === 21 ? nav.hw : nav.sw, wp = navPt(NAV_ACTIVE[step]);
   const dist = flyer ? Math.hypot(wp[0] - flyer[0], wp[1] - flyer[1]) * PX_NM : 0, gs = 120;
   const dtk = flyer ? Math.atan2(wp[0] - flyer[0], -(wp[1] - flyer[1])) * 180 / Math.PI : 0;
   const ete = dist / gs * 60, eteS = `${Math.floor(ete / 60)}:${String(Math.round(ete % 60)).padStart(2, '0')}`;
@@ -2824,10 +3036,10 @@ function drawNav(t) {
     halo(g, value, NAV_W - 58, ry, '700 34px Rajdhani, sans-serif', '#fff', 'right'); if (unit) halo(g, unit, NAV_W - 52, ry + 4, '600 16px Rajdhani, sans-serif', '#cfd6dd'); ry += 46; };
   row('Dtk', fmtHdg(dtk)); row('Dis', dist.toFixed(1), 'NM'); row('ETE', eteS, 'H:M');
   g.fillStyle = '#3a3f46'; g.fillRect(COLR + 8, ry - 20, NAV_W - COLR - 16, 2); ry += 12;
-  row('Step', `${step === 8 ? 4 : step} / 7`); row('Dest', 'WP7');
+  row('Step', `${step === 24 ? 4 : step - 16} / 7`); row('Dest', 'WP7');
   g.fillStyle = '#3a3f46'; g.fillRect(COLR + 8, ry - 20, NAV_W - COLR - 16, 2); ry += 12;
   halo(g, 'Lane', COLR + 14, ry, '600 24px Rajdhani, sans-serif', '#8fd8ff');
-  halo(g, step === 5 ? 'HARDWARE' : (step === 6 || step === 7) ? 'MERGED' : 'SOFTWARE', NAV_W - 16, ry, '700 28px Rajdhani, sans-serif', MAGENTA, 'right'); ry += 58;
+  halo(g, step === 21 ? 'HARDWARE' : (step === 22 || step === 23) ? 'MERGED' : 'SOFTWARE', NAV_W - 16, ry, '700 28px Rajdhani, sans-serif', MAGENTA, 'right'); ry += 58;
   row('GS', String(gs), 'Kts'); row('Trk', fmtHdg(trk));
   // tab row
   g.fillStyle = '#0a0f1a'; g.fillRect(0, NAV_H - 56, NAV_W, 56);
@@ -2843,17 +3055,17 @@ function flyTo(pos, hdgKey, tgt, dt) {                     // ease a map aircraf
   pos[0] += dx * f; pos[1] += dy * f;
 }
 function animateNav(dt, t) {
-  const inCh3 = step >= 1 && step <= 8, gtn = cockpit.userData.gtn;
+  const inCh3 = step >= 17 && step <= 24, gtn = cockpit.userData.gtn;
   if (inCh3 !== nav.on) { nav.on = inCh3; gtn.material.map = inCh3 ? navTex : ifdTex; gtn.material.needsUpdate = true;
     if (!inCh3) { nav.sw = nav.hw = null; nav.swRoute = []; nav.hwRoute = []; nav.legs.fill(0); } }
   cockpit.userData.yokeR.visible = !(inCh3 && look.fov < 45);   // the right yoke sits between the eye and the navigator
   if (!inCh3) return;
-  const legStep = step === 8 ? 4 : step;
+  const legStep = step === 24 ? 20 : step;
   NAV_LEGS.forEach(([, , st], i) => { nav.legs[i] = legStep >= st ? Math.min(1, nav.legs[i] + dt * 1.1) : 0; });
   const swT = navPt(SW_TGT[step]), hwT = navPt(HW_TGT(step));
   if (!nav.sw) nav.sw = [swT[0], swT[1]];
   if (!nav.hw) { const h = navPt('h0'); nav.hw = [h[0], h[1]]; nav.hwHdg = Math.atan2(navPt(5)[0] - h[0], -(navPt(5)[1] - h[1])) * 180 / Math.PI; }
-  if (step === 8) {
+  if (step === 24) {
     const flyRoute = (pos, hdgKey, route, finalTgt) => {
       if (route.length > 1) {
         const tgt = navPt(route[0]);
@@ -2872,15 +3084,15 @@ function animateNav(dt, t) {
     }
   } else {
     flyTo(nav.sw, 'swHdg', swT, dt);
-    if (step >= 5) flyTo(nav.hw, 'hwHdg', hwT, dt); else { const h = navPt('h0'); flyTo(nav.hw, 'hwHdg', h, dt); }
+    if (step >= 21) flyTo(nav.hw, 'hwHdg', hwT, dt); else { const h = navPt('h0'); flyTo(nav.hw, 'hwHdg', h, dt); }
     const near = (p) => Math.hypot(p[0] - swT[0], p[1] - swT[1]) < 5;                    // the two aircraft join up at WP6
-    nav.hwOn = step < 6 || (step === 6 && !(near(nav.sw) && near(nav.hw)));
-    if (step === 7) { nav.hw[0] = nav.sw[0]; nav.hw[1] = nav.sw[1]; nav.hwHdg = nav.swHdg; }
+    nav.hwOn = step < 22 || (step === 22 && !(near(nav.sw) && near(nav.hw)));
+    if (step === 23) { nav.hw[0] = nav.sw[0]; nav.hw[1] = nav.sw[1]; nav.hwHdg = nav.swHdg; }
   }
   nav.timer += dt; if (nav.timer > 1 / 30) { nav.timer = 0; drawNav(t); }
 }
 function showChapter3() {
-  const inCh3 = step >= 1 && step <= 8;
+  const inCh3 = step >= 17 && step <= 24;
   for (const it of ch3Items) {
     const on = inCh3 && step >= it.step, o = it.obj;
     if (it.kind === 'pop') {
@@ -2920,6 +3132,20 @@ const MCP_TOOL_PAGES = [
   ],
 ];
 function showChapter2() {
+  const showNodes = step >= 8 && step <= 12;
+  for (const n of NODES) {
+    const m = nodeObj[n.key], on = showNodes && step >= n.step;
+    if (on && !m.visible) { gsap.killTweensOf(m.scale); m.visible = true; gsap.fromTo(m.scale, { x: 0.001, y: 0.001, z: 1 }, { x: 1, y: 1, duration: 0.7, ease: 'back.out(1.6)' }); }
+    else if (!on && m.visible) { gsap.killTweensOf(m.scale); gsap.to(m.scale, { x: 0.001, y: 0.001, duration: 0.4, ease: 'power2.in', onComplete: () => (m.visible = false) }); }
+  }
+  for (const L of linkObj) {
+    const on = showNodes && step >= L.step;
+    if (on && !L.tube.visible) { L.tube.visible = L.dot.visible = true; gsap.to([L.tube.material, L.dot.material], { opacity: 0.9, duration: 0.8, delay: 0.3 }); }
+    else if (!on && L.tube.visible) gsap.to([L.tube.material, L.dot.material], { opacity: 0, duration: 0.4, onComplete: () => (L.tube.visible = L.dot.visible = false) });
+  }
+  const r = showNodes && step >= 10;
+  if (r && !react.visible) { gsap.killTweensOf(react.scale); react.visible = true; gsap.fromTo(react.scale, { x: 0.001, y: 0.001, z: 1 }, { x: 1, y: 1, duration: 0.8, ease: 'back.out(1.4)' }); }
+  else if (!r && react.visible) gsap.killTweensOf(react.scale), gsap.to(react.scale, { x: 0.001, y: 0.001, duration: 0.4, onComplete: () => (react.visible = false) });
   const onMcp = step >= MCP_STEP && step <= MCP_CHAT_STEP;
   const onMcpLogo = step === MCP_STEP;
   const onMcpTools = step === MCP_STEP + 1 || step === MCP_STEP + 2;
@@ -2949,14 +3175,16 @@ function showChapter2() {
   if (onMcpTools) $('mcp-board').innerHTML = renderMcpTools(MCP_TOOL_PAGES[step - MCP_STEP - 1]);
   $('mcp-board').classList.toggle('show', onMcpTools);
   $('ag-chat').classList.toggle('show', onAgChat);
-  $('chat').classList.toggle('show', onRainCmd);
+  $('chat').querySelector('.who').textContent = (step >= RAIN_STEP && step <= MCP_LAST) ? 'USER · COMMAND' : 'INSTRUCTOR';
+  $('chat').classList.toggle('show', (step >= 4 && step <= 7 && scopeBeat === 0) || onRainCmd);
   $('chat').classList.toggle('shrink', onFlow);
-  $('chat').classList.remove('docked');
   if (onFlow) $('fc-in').textContent = inFlow2 ? CHATS.clearDemo.cmd : CHATS.rainDemo.cmd;
   const fl = $('mcp-flow');
   fl.classList.toggle('show', onFlow);
   for (let k = 1; k <= 9; k++) fl.classList.toggle('s' + k, onFlow && flowStage >= k);
-  gsap.to(dusk, { d: onMcp ? 1 : 0, duration: 2.2, ease: 'sine.inOut' });
+  moveResearch();
+  const wantDusk = (step >= 8 && step <= MCP_CHAT_STEP) || step >= EQ_FIRST;
+  gsap.to(dusk, { d: wantDusk ? 1 : 0, duration: 2.2, ease: 'sine.inOut' });
   showChapter3();
   // cards
   const mcpCards = {
@@ -2972,17 +3200,41 @@ function showChapter2() {
       'ส่วนหน้าฝั่งผู้ใช้ที่เชื่อม <b>LLM</b> เข้ากับ <b>MCP Server</b> ผ่าน <b>JSON-RPC</b><br>รับคำสั่งภาษาธรรมชาติผ่านเว็บอินเทอร์เฟซ <b>Gradio</b> แล้ววนรอบคิด-เรียกเครื่องมือ-แสดงผลตอบกลับทันที',
       GRADIO_ICON],
   };
-  const th = onMcp ? mcpCards[step] : (step >= 1 && step <= 7 ? THEORY[step] : null);
+  const th = onMcp ? mcpCards[step] : (step <= 23 ? THEORY[step] : null);
   clearTimeout(thTimer);
   const wait = thHold - performance.now();
-  if (th && wait > 0) { $('th').classList.remove('show'); thTimer = setTimeout(() => { if ((step >= 1 && step <= 7 && THEORY[step]) || (step >= MCP_STEP && step <= MCP_CHAT_STEP)) $('th').classList.add('show'); }, wait); }
+  if (th && wait > 0) { $('th').classList.remove('show'); thTimer = setTimeout(() => { if ((step <= 23 && THEORY[step]) || (step >= MCP_STEP && step <= MCP_CHAT_STEP)) $('th').classList.add('show'); }, wait); }
   else $('th').classList.toggle('show', !!th);
-  $('th').classList.toggle('side', step >= 1 && step <= 7);
+  $('th').classList.toggle('side', step >= 17 && step <= 23);
   $('th').classList.toggle('hero', onMcpTools);
+  eqCard();
   if (th) { $('th-tag').textContent = th[0]; const lg = typeof th[3] === 'string' ? { src: th[3] } : th[3];                  // logo: before the title, or after it in place of the name
     const img = lg ? `<img class="logo${lg.after ? ' word' : ''}${th[1] ? '' : ' solo'}" src="${lg.src}" alt="${lg.alt || ''}">` : '';
     $('th-title').innerHTML = lg && lg.after ? th[1] + img : img + th[1]; $('th-body').innerHTML = th[2]; }
-  for (const id of ['hsicard', 'ios', 'benL', 'benR', 'paper', 'compare', 'eq']) $(id).classList.remove('show');
+  const pp = PAPERS[step - 13], showPP = step >= 13 && step <= 15;
+  clearTimeout(ppTimer); gsap.killTweensOf(ppLineProg);
+  $('paper').classList.remove('show');
+  $('pp-note').classList.remove('show');
+  $('pp-hud').classList.remove('show');
+  ppActive = false;
+  if (showPP && pp) {
+    const targetStep = step, acc = LIVERIES[step - 13].accent;
+    const waitPP = step === 14 ? 1750 : 1350;                  // wait for the camera pan to reach the aircraft first
+    ppTimer = setTimeout(() => {
+      if (step !== targetStep || state !== 'cockpit') return;
+      $('paper').style.setProperty('--acc', acc);
+      $('pp-note').style.setProperty('--acc', acc);
+      $('pp-hud').style.setProperty('--acc', acc);
+      for (const k of Object.keys(pp)) $('pp-' + k).innerHTML = pp[k];
+      ppActive = true;
+      ppLineProg.t = 0;
+      $('pp-hud').classList.add('show');
+      $('pp-note').classList.add('show');
+      $('paper').classList.add('show');
+      gsap.to(ppLineProg, { t: 1, duration: 0.48, ease: 'power2.out' });
+    }, waitPP);
+  }
+  $('compare').classList.toggle('show', step === 16);
 }
 function animateChapter2(dt, t) {
   if (!mcpDrawn) { mcpDrawn = true; const img = new Image(); img.onload = () => paintMcpHero(img); img.src = MCP_ICON; }
@@ -3002,6 +3254,34 @@ function animateChapter2(dt, t) {
     pl.rotation.z = Math.sin(t * 0.45 + ph) * 0.05;
     pl.userData.prop.rotation.z += dt * 47;
   });
+  const hudOn = ppActive && state === 'cockpit' && step >= 13 && step <= 15;
+  if (hudOn) {
+    const pl = research[step - 13].userData.plane;
+    const p3 = new V3(); pl.getWorldPosition(p3); p3.project(camera);
+    const ax = (p3.x * 0.5 + 0.5) * innerWidth, ay = (-p3.y * 0.5 + 0.5) * innerHeight;
+    const inView = p3.z < 1 && ax > 20 && ax < innerWidth - 20 && ay > 20 && ay < innerHeight - 20;
+    $('pp-hud').classList.toggle('show', inView);
+    if (inView) {
+      const r = $('pp-note').getBoundingClientRect();
+      let nx, ny, ex, ey;
+      if (ax > r.right + 22) {
+        nx = r.right; ny = Math.min(Math.max(ay, r.top + 28), r.bottom - 28);
+        const diag = Math.min(Math.abs(ny - ay), Math.abs(ax - nx) * 0.55);
+        ex = ax - diag; ey = ny;
+      } else {
+        nx = Math.min(Math.max(ax, r.left + 28), r.right - 28); ny = r.bottom;
+        const diag = Math.min(Math.abs(ax - nx), Math.abs(ay - ny) * 0.55);
+        ex = nx; ey = ay - Math.sign(ay - ny) * diag;
+      }
+      const len = Math.hypot(ex - ax, ey - ay) + Math.hypot(nx - ex, ny - ey);
+      const line = $('pp-line');
+      line.setAttribute('d', `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${nx.toFixed(1)} ${ny.toFixed(1)}`);
+      line.style.strokeDasharray = len.toFixed(1);
+      line.style.strokeDashoffset = (len * (1 - ppLineProg.t)).toFixed(1);
+      $('pp-dot').setAttribute('cx', ax.toFixed(1)); $('pp-dot').setAttribute('cy', ay.toFixed(1));
+      $('pp-ring').setAttribute('cx', ax.toFixed(1)); $('pp-ring').setAttribute('cy', ay.toFixed(1));
+    }
+  }
 }
 cockpit.visible = false;
 lead.add(cockpit);
@@ -3158,7 +3438,9 @@ $('go').addEventListener('click', startTransition);
 function startOutro() {
   if (state !== 'cockpit') return;
   state = 'outro';
-  for (const id of ['eq', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'hsicard', 'ios', 'chat', 'benL', 'benR', 'paper', 'compare', 'hint', 'info']) $(id).classList.remove('show');
+  scopeBeat = 0; clearTimeout(ppTimer); clearTimeout(rainTimer); ppActive = false;
+  for (const id of ['eq', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'hsicard', 'ios', 'badge-bg', 'badge-obj', 'badge-scope', 'badge-theory', 'badge-related', 'badge-eq', 'scope-hw', 'scope-sw', 'scope-fn', 'chat', 'benL', 'benR', 'paper', 'pp-note', 'pp-hud', 'compare', 'hint', 'info']) $(id).classList.remove('show');
+  $('chat').classList.remove('shrink');
   gsap.killTweensOf(look); gsap.killTweensOf(eyeOffT);
   const turn = { k: 0 }, y0 = look.yaw, p0 = look.pitch, f0 = look.fov, e0 = eyeOff.clone();
   gsap.to(turn, { k: 1, duration: 1.6, ease: 'power2.inOut',                   // first face forward again, back in the seat
@@ -3168,7 +3450,7 @@ function startOutro() {
       camera.fov = f0 + (66 - f0) * k; camera.updateProjectionMatrix();
     },
     onComplete: pullOut });
-  step = 0; clearTimeout(rainTimer); $('chat').classList.remove('shrink'); showChapter2();                                                     // clears the diagrams and brings the midday sky back
+  step = 0; showChapter2();                                                     // clears the diagrams and brings the midday sky back
   aspenDemo = false; setAspenBright(ASPEN_DIM, 0.1); playChat(null); setWeather(0, 1.2);
 }
 function pullOut() {
@@ -3210,43 +3492,51 @@ addEventListener('mousemove', (e) => {
   look.tPitch = THREE.MathUtils.clamp(dz(mouse.y, 0.4) * 0.9 - 0.2, -1.05, 0.5);
 });
 // ---------------- presentation steps: mouse wheel or a clicker (PageDown/PageUp, arrows, space) ----------------
-// 0 = free look · 1-7 = flight plan (work-plan steps 1-7 on the IFD550 moving map)
-// 8 = fly back to current progress (SW -> WP4, HW -> start, legs beyond WP4 cleared)
-// 9 = MCP logo + MCP Server · 10-11 = MCP toolset categories 1-5 & 6-10
-// 12 = Gradio logo + MCP Client · 13 = Gradio shifts left + empty chat frame
-// 14 = User rain command card (no rain yet) · 15-23 = Flow round 1 (rain starts at 21 on 'สั่งการ')
-// 24 = User clear-weather command card (rain still on) · 25-33 = Flow round 2 (rain clears at 31 on 'สั่งการ')
+// 0 = free look · (steps 1-2 HSI intro skipped) · 3 = the hard-to-use instructor-station card
+// 4 = it collapses into one text box (camera pulls back) · 5 = second command clears the weather
+// 6 = customer benefits · 7 = manufacturer benefits
 let step = 0;
-const MCP_STEP = 9, MCP_CLIENT_STEP = 12, MCP_CHAT_STEP = 13;
-const RAIN_STEP = 14, FLOW_STEP = 15, FLOW_RAIN_STEP = 21, FLOW_LAST = 23;
-const CLEAR_STEP = 24, FLOW2_STEP = 25, FLOW2_CLEAR_STEP = 31, FLOW2_LAST = 33, MCP_LAST = 33;
-const stepCount = () => MCP_LAST + 1;
+const MCP_STEP = 25, MCP_CLIENT_STEP = 28, MCP_CHAT_STEP = 29;
+const RAIN_STEP = 30, FLOW_STEP = 31, FLOW_RAIN_STEP = 37, FLOW_LAST = 39;
+const CLEAR_STEP = 40, FLOW2_STEP = 41, FLOW2_CLEAR_STEP = 47, FLOW2_LAST = 49, MCP_LAST = 49;
+const stepCount = () => EQ_FIRST + 1 + eqItems().length;   // the equipment list is one shorter in variant B
 const GRADIO_ICON = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 224"><defs><linearGradient id="g1" x1="-6.45%" x2="85.24%" y1="49.78%" y2="49.78%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient><linearGradient id="g2" x1="106.08%" x2="14.27%" y1="49.78%" y2="49.78%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient><linearGradient id="g3" x1="-12.87%" x2="169.8%" y1="75.86%" y2="74.88%"><stop offset="0%" stop-color="#F9D100"/><stop offset="100%" stop-color="#F97700"/></linearGradient></defs><path fill="url(#g1)" d="M119.871 64.78a16.346 16.346 0 0 1 16.258 0l111.654 64c10.956 6.28 10.956 22.083 0 28.363l-111.654 64a16.346 16.346 0 0 1-16.258 0l-111.654-64c-10.956-6.28-10.956-22.083 0-28.364l111.654-64Zm8.126 33.014-78.783 45.164 78.783 45.155 78.784-45.155-78.784-45.164Z"/><path fill="url(#g2)" d="M119.871 2.165a16.346 16.346 0 0 1 16.258 0l111.654 64c10.956 6.28 10.956 22.083 0 28.363l-111.654 64a16.346 16.346 0 0 1-16.258 0l-111.654-64c-10.956-6.28-10.956-22.083 0-28.363l111.654-64Zm8.126 33.015L49.214 80.343l78.783 45.156 78.784-45.156-78.784-45.163Z"/><path fill="url(#g3)" d="m120.19 64.755 16.174 28.412-111.93 63.723-16.175-28.412z"/></svg>');
+// chapter 3 · 17-23 = work-plan steps 1-7 · 24 = return to WP4 & h0 · 25-29 = MCP Server / Toolsets / Gradio Client & Chat · 30-49 = 2-round live MCP flow · 50+ = equipment
+// chapter 2 · 8 LLM · 9 MCP · 10 ReAct · 11 X-Plane · 12 device control · 13-15 one research aircraft each · 16 summary
 // MCP mark from the official repo (modelcontextprotocol/modelcontextprotocol docs/logo/dark.svg), cropped to the icon
 const MCP_ICON = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTk1IiBoZWlnaHQ9IjE5NSIgdmlld0JveD0iMCAwIDE5NSAxOTUiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0yNSA5Ny44NTI4TDkyLjg4MjIgMjkuOTcwNkMxMDIuMjU1IDIwLjU5OCAxMTcuNDUxIDIwLjU5OCAxMjYuODIzIDI5Ljk3MDZWMjkuOTcwNkMxMzYuMTk2IDM5LjM0MzEgMTM2LjE5NiA1NC41MzkxIDEyNi44MjMgNjMuOTExN0w3NS41NTgxIDExNS4xNzciIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNzYuMjY1MiAxMTQuNDdMMTI2LjgyMyA2My45MTE3QzEzNi4xOTYgNTQuNTM5MSAxNTEuMzkyIDU0LjUzOTEgMTYwLjc2NSA2My45MTE3TDE2MS4xMTggNjQuMjY1MkMxNzAuNDkxIDczLjYzNzggMTcwLjQ5MSA4OC44MzM4IDE2MS4xMTggOTguMjA2M0w5OS43MjQ4IDE1OS42Qzk2LjYwMDYgMTYyLjcyNCA5Ni42MDA2IDE2Ny43ODkgOTkuNzI0OCAxNzAuOTEzTDExMi4zMzEgMTgzLjUyIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTEwOS44NTMgNDYuOTQxMUw1OS42NDgyIDk3LjE0NTdDNTAuMjc1NiAxMDYuNTE4IDUwLjI3NTYgMTIxLjcxNCA1OS42NDgyIDEzMS4wODdWMTMxLjA4N0M2OS4wMjA4IDE0MC40NTkgODQuMjE2NyAxNDAuNDU5IDkzLjU4OTMgMTMxLjA4N0wxNDMuNzk0IDgwLjg4MjIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjIzLjg4NiA2My4xODE4SDIzOS4zNjRMMjYwLjA5MSAxMTMuNzczSDI2MC45MDlMMjgxLjYzNiA2My4xODE4SDI5Ny4xMTRWMTMzSDI4NC45NzdWODUuMDM0MUgyODQuMzNMMjY1LjAzNCAxMzIuNzk1SDI1NS45NjZMMjM2LjY3IDg0LjkzMThIMjM2LjAyM1YxMzNIMjIzLjg4NlY2My4xODE4Wk0zMzMuMTgyIDEzNC4wMjNDMzI4LjA2OCAxMzQuMDIzIDMyMy42MzYgMTMyLjg5OCAzMTkuODg2IDEzMC42NDhDMzE2LjEzNiAxMjguMzk4IDMxMy4yMjcgMTI1LjI1IDMxMS4xNTkgMTIxLjIwNUMzMDkuMTE0IDExNy4xNTkgMzA4LjA5MSAxMTIuNDMyIDMwOC4wOTEgMTA3LjAyM0MzMDguMDkxIDEwMS42MTQgMzA5LjExNCA5Ni44NzUgMzExLjE1OSA5Mi44MDY4QzMxMy4yMjcgODguNzM4NiAzMTYuMTM2IDg1LjU3OTUgMzE5Ljg4NiA4My4zMjk1QzMyMy42MzYgODEuMDc5NSAzMjguMDY4IDc5Ljk1NDUgMzMzLjE4MiA3OS45NTQ1QzMzOC4yOTUgNzkuOTU0NSAzNDIuNzI3IDgxLjA3OTUgMzQ2LjQ3NyA4My4zMjk1QzM1MC4yMjcgODUuNTc5NSAzNTMuMTI1IDg4LjczODYgMzU1LjE3IDkyLjgwNjhDMzU3LjIzOSA5Ni44NzUgMzU4LjI3MyAxMDEuNjE0IDM1OC4yNzMgMTA3LjAyM0MzNTguMjczIDExMi40MzIgMzU3LjIzOSAxMTcuMTU5IDM1NS4xNyAxMjEuMjA1QzM1My4xMjUgMTI1LjI1IDM1MC4yMjcgMTI4LjM5OCAzNDYuNDc3IDEzMC42NDhDMzQyLjcyNyAxMzIuODk4IDMzOC4yOTUgMTM0LjAyMyAzMzMuMTgyIDEzNC4wMjNaTTMzMy4yNSAxMjQuMTM2QzMzNi4wMjMgMTI0LjEzNiAzMzguMzQxIDEyMy4zNzUgMzQwLjIwNSAxMjEuODUyQzM0Mi4wNjggMTIwLjMwNyAzNDMuNDU1IDExOC4yMzkgMzQ0LjM2NCAxMTUuNjQ4QzM0NS4yOTUgMTEzLjA1NyAzNDUuNzYxIDExMC4xNyAzNDUuNzYxIDEwNi45ODlDMzQ1Ljc2MSAxMDMuNzg0IDM0NS4yOTUgMTAwLjg4NiAzNDQuMzY0IDk4LjI5NTVDMzQzLjQ1NSA5NS42ODE4IDM0Mi4wNjggOTMuNjAyMyAzNDAuMjA1IDkyLjA1NjhDMzM4LjM0MSA5MC41MTE0IDMzNi4wMjMgODkuNzM4NiAzMzMuMjUgODkuNzM4NkMzMzAuNDA5IDg5LjczODYgMzI4LjA0NSA5MC41MTE0IDMyNi4xNTkgOTIuMDU2OEMzMjQuMjk1IDkzLjYwMjMgMzIyLjg5OCA5NS42ODE4IDMyMS45NjYgOTguMjk1NUMzMjEuMDU3IDEwMC44ODYgMzIwLjYwMiAxMDMuNzg0IDMyMC42MDIgMTA2Ljk4OUMzMjAuNjAyIDExMC4xNyAzMjEuMDU3IDExMy4wNTcgMzIxLjk2NiAxMTUuNjQ4QzMyMi44OTggMTE4LjIzOSAzMjQuMjk1IDEyMC4zMDcgMzI2LjE1OSAxMjEuODUyQzMyOC4wNDUgMTIzLjM3NSAzMzAuNDA5IDEyNC4xMzYgMzMzLjI1IDEyNC4xMzZaTTM4OC4xNzkgMTMzLjkyQzM4NC4wNjUgMTMzLjkyIDM4MC4zODQgMTMyLjg2NCAzNzcuMTM0IDEzMC43NUMzNzMuODg0IDEyOC42MzYgMzcxLjMxNSAxMjUuNTY4IDM2OS40MjkgMTIxLjU0NUMzNjcuNTQzIDExNy41MjMgMzY2LjU5OSAxMTIuNjM2IDM2Ni41OTkgMTA2Ljg4NkMzNjYuNTk5IDEwMS4wNjggMzY3LjU1NCA5Ni4xNTkxIDM2OS40NjMgOTIuMTU5MUMzNzEuMzk1IDg4LjEzNjQgMzczLjk5NyA4NS4xMDIzIDM3Ny4yNyA4My4wNTY4QzM4MC41NDMgODAuOTg4NiAzODQuMTkgNzkuOTU0NSAzODguMjEzIDc5Ljk1NDVDMzkxLjI4MSA3OS45NTQ1IDM5My44MDQgODAuNDc3MyAzOTUuNzgxIDgxLjUyMjdDMzk3Ljc1OSA4Mi41NDU1IDM5OS4zMjcgODMuNzg0MSA0MDAuNDg2IDg1LjIzODZDNDAxLjY0NSA4Ni42NzA1IDQwMi41NDMgODguMDIyNyA0MDMuMTc5IDg5LjI5NTVINDAzLjY5VjYzLjE4MThINDE2LjA2NVYxMzNINDAzLjkyOVYxMjQuNzVINDAzLjE3OUM0MDIuNTQzIDEyNi4wMjMgNDAxLjYyMiAxMjcuMzc1IDQwMC40MTggMTI4LjgwN0MzOTkuMjEzIDEzMC4yMTYgMzk3LjYyMiAxMzEuNDIgMzk1LjY0NSAxMzIuNDJDMzkzLjY2OCAxMzMuNDIgMzkxLjE3OSAxMzMuOTIgMzg4LjE3OSAxMzMuOTJaTTM5MS42MjIgMTIzLjc5NUMzOTQuMjM2IDEyMy43OTUgMzk2LjQ2MyAxMjMuMDkxIDM5OC4zMDQgMTIxLjY4MkM0MDAuMTQ1IDEyMC4yNSA0MDEuNTQzIDExOC4yNjEgNDAyLjQ5NyAxMTUuNzE2QzQwMy40NTIgMTEzLjE3IDQwMy45MjkgMTEwLjIwNSA0MDMuOTI5IDEwNi44MThDNDAzLjkyOSAxMDMuNDMyIDQwMy40NTIgMTAwLjQ4OSA0MDIuNDk3IDk3Ljk4ODZDNDAxLjU2NSA5NS40ODg2IDQwMC4xNzkgOTMuNTQ1NSAzOTguMzM4IDkyLjE1OTFDMzk2LjUyIDkwLjc3MjcgMzk0LjI4MSA5MC4wNzk1IDM5MS42MjIgOTAuMDc5NUMzODguODcyIDkwLjA3OTUgMzg2LjU3NyA5MC43OTU1IDM4NC43MzYgOTIuMjI3M0MzODIuODk1IDkzLjY1OTEgMzgxLjUwOSA5NS42MzY0IDM4MC41NzcgOTguMTU5MUMzNzkuNjQ1IDEwMC42ODIgMzc5LjE3OSAxMDMuNTY4IDM3OS4xNzkgMTA2LjgxOEMzNzkuMTc5IDExMC4wOTEgMzc5LjY0NSAxMTMuMDExIDM4MC41NzcgMTE1LjU4QzM4MS41MzEgMTE4LjEyNSAzODIuOTI5IDEyMC4xMzYgMzg0Ljc3IDEyMS42MTRDMzg2LjYzNCAxMjMuMDY4IDM4OC45MTggMTIzLjc5NSAzOTEuNjIyIDEyMy43OTVaTTQ1Mi4zOTggMTM0LjAyM0M0NDcuMTQ4IDEzNC4wMjMgNDQyLjYxNCAxMzIuOTMyIDQzOC43OTUgMTMwLjc1QzQzNSAxMjguNTQ1IDQzMi4wOCAxMjUuNDMyIDQzMC4wMzQgMTIxLjQwOUM0MjcuOTg5IDExNy4zNjQgNDI2Ljk2NiAxMTIuNjAyIDQyNi45NjYgMTA3LjEyNUM0MjYuOTY2IDEwMS43MzkgNDI3Ljk4OSA5Ny4wMTE0IDQzMC4wMzQgOTIuOTQzMkM0MzIuMTAyIDg4Ljg1MjMgNDM0Ljk4OSA4NS42NzA1IDQzOC42OTMgODMuMzk3N0M0NDIuMzk4IDgxLjEwMjMgNDQ2Ljc1IDc5Ljk1NDUgNDUxLjc1IDc5Ljk1NDVDNDU0Ljk3NyA3OS45NTQ1IDQ1OC4wMjMgODAuNDc3MyA0NjAuODg2IDgxLjUyMjdDNDYzLjc3MyA4Mi41NDU1IDQ2Ni4zMTggODQuMTM2NCA0NjguNTIzIDg2LjI5NTVDNDcwLjc1IDg4LjQ1NDUgNDcyLjUgOTEuMjA0NSA0NzMuNzczIDk0LjU0NTVDNDc1LjA0NSA5Ny44NjM2IDQ3NS42ODIgMTAxLjgxOCA0NzUuNjgyIDEwNi40MDlWMTEwLjE5M0g0MzIuNzYxVjEwMS44NzVINDYzLjg1MkM0NjMuODMgOTkuNTExNCA0NjMuMzE4IDk3LjQwOTEgNDYyLjMxOCA5NS41NjgyQzQ2MS4zMTggOTMuNzA0NSA0NTkuOTIgOTIuMjM4NiA0NTguMTI1IDkxLjE3MDVDNDU2LjM1MiA5MC4xMDIzIDQ1NC4yODQgODkuNTY4MiA0NTEuOTIgODkuNTY4MkM0NDkuMzk4IDg5LjU2ODIgNDQ3LjE4MiA5MC4xODE4IDQ0NS4yNzMgOTEuNDA5MUM0NDMuMzY0IDkyLjYxMzYgNDQxLjg3NSA5NC4yMDQ1IDQ0MC44MDcgOTYuMTgxOEM0MzkuNzYxIDk4LjEzNjQgNDM5LjIyNyAxMDAuMjg0IDQzOS4yMDUgMTAyLjYyNVYxMDkuODg2QzQzOS4yMDUgMTEyLjkzMiA0MzkuNzYxIDExNS41NDUgNDQwLjg3NSAxMTcuNzI3QzQ0MS45ODkgMTE5Ljg4NiA0NDMuNTQ1IDEyMS41NDUgNDQ1LjU0NSAxMjIuNzA1QzQ0Ny41NDUgMTIzLjg0MSA0NDkuODg2IDEyNC40MDkgNDUyLjU2OCAxMjQuNDA5QzQ1NC4zNjQgMTI0LjQwOSA0NTUuOTg5IDEyNC4xNTkgNDU3LjQ0MyAxMjMuNjU5QzQ1OC44OTggMTIzLjEzNiA0NjAuMTU5IDEyMi4zNzUgNDYxLjIyNyAxMjEuMzc1QzQ2Mi4yOTUgMTIwLjM3NSA0NjMuMTAyIDExOS4xMzYgNDYzLjY0OCAxMTcuNjU5TDQ3NS4xNyAxMTguOTU1QzQ3NC40NDMgMTIyIDQ3My4wNTcgMTI0LjY1OSA0NzEuMDExIDEyNi45MzJDNDY4Ljk4OSAxMjkuMTgyIDQ2Ni4zOTggMTMwLjkzMiA0NjMuMjM5IDEzMi4xODJDNDYwLjA4IDEzMy40MDkgNDU2LjQ2NiAxMzQuMDIzIDQ1Mi4zOTggMTM0LjAyM1pNNDk4LjQ2MyA2My4xODE4VjEzM0g0ODYuMTIyVjYzLjE4MThINDk4LjQ2M1pNNTk1LjI3MyA4Ni43Mzg2SDU4Mi41MjNDNTgyLjE1OSA4NC42NDc3IDU4MS40ODkgODIuNzk1NSA1ODAuNTExIDgxLjE4MThDNTc5LjUzNCA3OS41NDU1IDU3OC4zMTggNzguMTU5MSA1NzYuODY0IDc3LjAyMjdDNTc1LjQwOSA3NS44ODY0IDU3My43NSA3NS4wMzQxIDU3MS44ODYgNzQuNDY1OUM1NzAuMDQ1IDczLjg3NSA1NjguMDU3IDczLjU3OTUgNTY1LjkyIDczLjU3OTVDNTYyLjEyNSA3My41Nzk1IDU1OC43NjEgNzQuNTM0MSA1NTUuODMgNzYuNDQzMkM1NTIuODk4IDc4LjMyOTUgNTUwLjYwMiA4MS4xMDIzIDU0OC45NDMgODQuNzYxNEM1NDcuMjg0IDg4LjM5NzcgNTQ2LjQ1NSA5Mi44NDA5IDU0Ni40NTUgOTguMDkwOUM1NDYuNDU1IDEwMy40MzIgNTQ3LjI4NCAxMDcuOTMyIDU0OC45NDMgMTExLjU5MUM1NTAuNjI1IDExNS4yMjcgNTUyLjkyIDExNy45NzcgNTU1LjgzIDExOS44NDFDNTU4Ljc2MSAxMjEuNjgyIDU2Mi4xMTQgMTIyLjYwMiA1NjUuODg2IDEyMi42MDJDNTY3Ljk3NyAxMjIuNjAyIDU2OS45MzIgMTIyLjMzIDU3MS43NSAxMjEuNzg0QzU3My41OTEgMTIxLjIxNiA1NzUuMjM5IDEyMC4zODYgNTc2LjY5MyAxMTkuMjk1QzU3OC4xNyAxMTguMjA1IDU3OS40MDkgMTE2Ljg2NCA1ODAuNDA5IDExNS4yNzNDNTgxLjQzMiAxMTMuNjgyIDU4Mi4xMzYgMTExLjg2NCA1ODIuNTIzIDEwOS44MThMNTk1LjI3MyAxMDkuODg2QzU5NC43OTUgMTEzLjIwNSA1OTMuNzYxIDExNi4zMTggNTkyLjE3IDExOS4yMjdDNTkwLjYwMiAxMjIuMTM2IDU4OC41NDUgMTI0LjcwNSA1ODYgMTI2LjkzMkM1ODMuNDU1IDEyOS4xMzYgNTgwLjQ3NyAxMzAuODY0IDU3Ny4wNjggMTMyLjExNEM1NzMuNjU5IDEzMy4zNDEgNTY5Ljg3NSAxMzMuOTU1IDU2NS43MTYgMTMzLjk1NUM1NTkuNTggMTMzLjk1NSA1NTQuMTAyIDEzMi41MzQgNTQ5LjI4NCAxMjkuNjkzQzU0NC40NjYgMTI2Ljg1MiA1NDAuNjcgMTIyLjc1IDUzNy44OTggMTE3LjM4NkM1MzUuMTI1IDExMi4wMjMgNTMzLjczOSAxMDUuNTkxIDUzMy43MzkgOTguMDkwOUM1MzMuNzM5IDkwLjU2ODIgNTM1LjEzNiA4NC4xMzY0IDUzNy45MzIgNzguNzk1NUM1NDAuNzI3IDczLjQzMTggNTQ0LjUzNCA2OS4zMjk1IDU0OS4zNTIgNjYuNDg4NkM1NTQuMTcgNjMuNjQ3NyA1NTkuNjI1IDYyLjIyNzMgNTY1LjcxNiA2Mi4yMjczQzU2OS42MDIgNjIuMjI3MyA1NzMuMjE2IDYyLjc3MjcgNTc2LjU1NyA2My44NjM2QzU3OS44OTggNjQuOTU0NSA1ODIuODc1IDY2LjU1NjggNTg1LjQ4OSA2OC42NzA1QzU4OC4xMDIgNzAuNzYxNCA1OTAuMjUgNzMuMzI5NSA1OTEuOTMyIDc2LjM3NUM1OTMuNjM2IDc5LjM5NzcgNTk0Ljc1IDgyLjg1MjMgNTk1LjI3MyA4Ni43Mzg2Wk02MjkuMTUxIDEzNC4wMjNDNjI0LjAzNyAxMzQuMDIzIDYxOS42MDUgMTMyLjg5OCA2MTUuODU1IDEzMC42NDhDNjEyLjEwNSAxMjguMzk4IDYwOS4xOTYgMTI1LjI1IDYwNy4xMjggMTIxLjIwNUM2MDUuMDgyIDExNy4xNTkgNjA0LjA2IDExMi40MzIgNjA0LjA2IDEwNy4wMjNDNjA0LjA2IDEwMS42MTQgNjA1LjA4MiA5Ni44NzUgNjA3LjEyOCA5Mi44MDY4QzYwOS4xOTYgODguNzM4NiA2MTIuMTA1IDg1LjU3OTUgNjE1Ljg1NSA4My4zMjk1QzYxOS42MDUgODEuMDc5NSA2MjQuMDM3IDc5Ljk1NDUgNjI5LjE1MSA3OS45NTQ1QzYzNC4yNjQgNzkuOTU0NSA2MzguNjk2IDgxLjA3OTUgNjQyLjQ0NiA4My4zMjk1QzY0Ni4xOTYgODUuNTc5NSA2NDkuMDk0IDg4LjczODYgNjUxLjEzOSA5Mi44MDY4QzY1My4yMDcgOTYuODc1IDY1NC4yNDEgMTAxLjYxNCA2NTQuMjQxIDEwNy4wMjNDNjU0LjI0MSAxMTIuNDMyIDY1My4yMDcgMTE3LjE1OSA2NTEuMTM5IDEyMS4yMDVDNjQ5LjA5NCAxMjUuMjUgNjQ2LjE5NiAxMjguMzk4IDY0Mi40NDYgMTMwLjY0OEM2MzguNjk2IDEzMi44OTggNjM0LjI2NCAxMzQuMDIzIDYyOS4xNTEgMTM0LjAyM1pNNjI5LjIxOSAxMjQuMTM2QzYzMS45OTEgMTI0LjEzNiA2MzQuMzEgMTIzLjM3NSA2MzYuMTczIDEyMS44NTJDNjM4LjAzNyAxMjAuMzA3IDYzOS40MjMgMTE4LjIzOSA2NDAuMzMyIDExNS42NDhDNjQxLjI2NCAxMTMuMDU3IDY0MS43MyAxMTAuMTcgNjQxLjczIDEwNi45ODlDNjQxLjczIDEwMy43ODQgNjQxLjI2NCAxMDAuODg2IDY0MC4zMzIgOTguMjk1NUM2MzkuNDIzIDk1LjY4MTggNjM4LjAzNyA5My42MDIzIDYzNi4xNzMgOTIuMDU2OEM2MzQuMzEgOTAuNTExNCA2MzEuOTkxIDg5LjczODYgNjI5LjIxOSA4OS43Mzg2QzYyNi4zNzggODkuNzM4NiA2MjQuMDE0IDkwLjUxMTQgNjIyLjEyOCA5Mi4wNTY4QzYyMC4yNjQgOTMuNjAyMyA2MTguODY2IDk1LjY4MTggNjE3LjkzNSA5OC4yOTU1QzYxNy4wMjYgMTAwLjg4NiA2MTYuNTcxIDEwMy43ODQgNjE2LjU3MSAxMDYuOTg5QzYxNi41NzEgMTEwLjE3IDYxNy4wMjYgMTEzLjA1NyA2MTcuOTM1IDExNS42NDhDNjE4Ljg2NiAxMTguMjM5IDYyMC4yNjQgMTIwLjMwNyA2MjIuMTI4IDEyMS44NTJDNjI0LjAxNCAxMjMuMzc1IDYyNi4zNzggMTI0LjEzNiA2MjkuMjE5IDEyNC4xMzZaTTY3Ny4wNTcgMTAyLjMxOFYxMzNINjY0LjcxNlY4MC42MzY0SDY3Ni41MTFWODkuNTM0MUg2NzcuMTI1QzY3OC4zMyA4Ni42MDIzIDY4MC4yNSA4NC4yNzI3IDY4Mi44ODYgODIuNTQ1NUM2ODUuNTQ1IDgwLjgxODIgNjg4LjgzIDc5Ljk1NDUgNjkyLjczOSA3OS45NTQ1QzY5Ni4zNTIgNzkuOTU0NSA2OTkuNSA4MC43MjczIDcwMi4xODIgODIuMjcyN0M3MDQuODg2IDgzLjgxODIgNzA2Ljk3NyA4Ni4wNTY4IDcwOC40NTUgODguOTg4NkM3MDkuOTU1IDkxLjkyMDUgNzEwLjY5MyA5NS40NzczIDcxMC42NyA5OS42NTkxVjEzM0g2OTguMzNWMTAxLjU2OEM2OTguMzMgOTguMDY4MiA2OTcuNDIgOTUuMzI5NSA2OTUuNjAyIDkzLjM1MjNDNjkzLjgwNyA5MS4zNzUgNjkxLjMxOCA5MC4zODY0IDY4OC4xMzYgOTAuMzg2NEM2ODUuOTc3IDkwLjM4NjQgNjg0LjA1NyA5MC44NjM2IDY4Mi4zNzUgOTEuODE4MkM2ODAuNzE2IDkyLjc1IDY3OS40MDkgOTQuMTAyMyA2NzguNDU1IDk1Ljg3NUM2NzcuNTIzIDk3LjY0NzcgNjc3LjA1NyA5OS43OTU1IDY3Ny4wNTcgMTAyLjMxOFpNNzQ5LjM2NCA4MC42MzY0VjkwLjE4MThINzE5LjI2MVY4MC42MzY0SDc0OS4zNjRaTTcyNi42OTMgNjguMDkwOUg3MzkuMDM0VjExNy4yNUM3MzkuMDM0IDExOC45MDkgNzM5LjI4NCAxMjAuMTgyIDczOS43ODQgMTIxLjA2OEM3NDAuMzA3IDEyMS45MzIgNzQwLjk4OSAxMjIuNTIzIDc0MS44MyAxMjIuODQxQzc0Mi42NyAxMjMuMTU5IDc0My42MDIgMTIzLjMxOCA3NDQuNjI1IDEyMy4zMThDNzQ1LjM5OCAxMjMuMzE4IDc0Ni4xMDIgMTIzLjI2MSA3NDYuNzM5IDEyMy4xNDhDNzQ3LjM5OCAxMjMuMDM0IDc0Ny44OTggMTIyLjkzMiA3NDguMjM5IDEyMi44NDFMNzUwLjMxOCAxMzIuNDg5Qzc0OS42NTkgMTMyLjcxNiA3NDguNzE2IDEzMi45NjYgNzQ3LjQ4OSAxMzMuMjM5Qzc0Ni4yODQgMTMzLjUxMSA3NDQuODA3IDEzMy42NyA3NDMuMDU3IDEzMy43MTZDNzM5Ljk2NiAxMzMuODA3IDczNy4xODIgMTMzLjM0MSA3MzQuNzA1IDEzMi4zMThDNzMyLjIyNyAxMzEuMjczIDczMC4yNjEgMTI5LjY1OSA3MjguODA3IDEyNy40NzdDNzI3LjM3NSAxMjUuMjk1IDcyNi42NyAxMjIuNTY4IDcyNi42OTMgMTE5LjI5NVY2OC4wOTA5Wk03ODIuMzA0IDEzNC4wMjNDNzc3LjA1NCAxMzQuMDIzIDc3Mi41MiAxMzIuOTMyIDc2OC43MDIgMTMwLjc1Qzc2NC45MDYgMTI4LjU0NSA3NjEuOTg2IDEyNS40MzIgNzU5Ljk0IDEyMS40MDlDNzU3Ljg5NSAxMTcuMzY0IDc1Ni44NzIgMTEyLjYwMiA3NTYuODcyIDEwNy4xMjVDNzU2Ljg3MiAxMDEuNzM5IDc1Ny44OTUgOTcuMDExNCA3NTkuOTQgOTIuOTQzMkM3NjIuMDA5IDg4Ljg1MjMgNzY0Ljg5NSA4NS42NzA1IDc2OC41OTkgODMuMzk3N0M3NzIuMzA0IDgxLjEwMjMgNzc2LjY1NiA3OS45NTQ1IDc4MS42NTYgNzkuOTU0NUM3ODQuODg0IDc5Ljk1NDUgNzg3LjkyOSA4MC40NzczIDc5MC43OTMgODEuNTIyN0M3OTMuNjc5IDgyLjU0NTUgNzk2LjIyNCA4NC4xMzY0IDc5OC40MjkgODYuMjk1NUM4MDAuNjU2IDg4LjQ1NDUgODAyLjQwNiA5MS4yMDQ1IDgwMy42NzkgOTQuNTQ1NUM4MDQuOTUyIDk3Ljg2MzYgODA1LjU4OCAxMDEuODE4IDgwNS41ODggMTA2LjQwOVYxMTAuMTkzSDc2Mi42NjhWMTAxLjg3NUg3OTMuNzU5Qzc5My43MzYgOTkuNTExNCA3OTMuMjI0IDk3LjQwOTEgNzkyLjIyNCA5NS41NjgyQzc5MS4yMjQgOTMuNzA0NSA3ODkuODI3IDkyLjIzODYgNzg4LjAzMSA5MS4xNzA1Qzc4Ni4yNTkgOTAuMTAyMyA3ODQuMTkgODkuNTY4MiA3ODEuODI3IDg5LjU2ODJDNzc5LjMwNCA4OS41NjgyIDc3Ny4wODggOTAuMTgxOCA3NzUuMTc5IDkxLjQwOTFDNzczLjI3IDkyLjYxMzYgNzcxLjc4MSA5NC4yMDQ1IDc3MC43MTMgOTYuMTgxOEM3NjkuNjY4IDk4LjEzNjQgNzY5LjEzNCAxMDAuMjg0IDc2OS4xMTEgMTAyLjYyNVYxMDkuODg2Qzc2OS4xMTEgMTEyLjkzMiA3NjkuNjY4IDExNS41NDUgNzcwLjc4MSAxMTcuNzI3Qzc3MS44OTUgMTE5Ljg4NiA3NzMuNDUyIDEyMS41NDUgNzc1LjQ1MiAxMjIuNzA1Qzc3Ny40NTIgMTIzLjg0MSA3NzkuNzkzIDEyNC40MDkgNzgyLjQ3NCAxMjQuNDA5Qzc4NC4yNyAxMjQuNDA5IDc4NS44OTUgMTI0LjE1OSA3ODcuMzQ5IDEyMy42NTlDNzg4LjgwNCAxMjMuMTM2IDc5MC4wNjUgMTIyLjM3NSA3OTEuMTM0IDEyMS4zNzVDNzkyLjIwMiAxMjAuMzc1IDc5My4wMDkgMTE5LjEzNiA3OTMuNTU0IDExNy42NTlMODA1LjA3NyAxMTguOTU1QzgwNC4zNDkgMTIyIDgwMi45NjMgMTI0LjY1OSA4MDAuOTE4IDEyNi45MzJDNzk4Ljg5NSAxMjkuMTgyIDc5Ni4zMDQgMTMwLjkzMiA3OTMuMTQ1IDEzMi4xODJDNzg5Ljk4NiAxMzMuNDA5IDc4Ni4zNzIgMTM0LjAyMyA3ODIuMzA0IDEzNC4wMjNaTTgyNC45OTQgODAuNjM2NEw4MzUuNTYyIDk5Ljk2NTlMODQ2LjMwMSA4MC42MzY0SDg1OS4zNThMODQzLjU3NCAxMDYuODE4TDg1OS42MzEgMTMzSDg0Ni42NDJMODM1LjU2MiAxMTQuMTQ4TDgyNC41ODUgMTMzSDgxMS40OTRMODI3LjQ0OSAxMDYuODE4TDgxMS45MDMgODAuNjM2NEg4MjQuOTk0Wk04OTUuMDUxIDgwLjYzNjRWOTAuMTgxOEg4NjQuOTQ5VjgwLjYzNjRIODk1LjA1MVpNODcyLjM4MSA2OC4wOTA5SDg4NC43MjJWMTE3LjI1Qzg4NC43MjIgMTE4LjkwOSA4ODQuOTcyIDEyMC4xODIgODg1LjQ3MiAxMjEuMDY4Qzg4NS45OTQgMTIxLjkzMiA4ODYuNjc2IDEyMi41MjMgODg3LjUxNyAxMjIuODQxQzg4OC4zNTggMTIzLjE1OSA4ODkuMjkgMTIzLjMxOCA4OTAuMzEyIDEyMy4zMThDODkxLjA4NSAxMjMuMzE4IDg5MS43OSAxMjMuMjYxIDg5Mi40MjYgMTIzLjE0OEM4OTMuMDg1IDEyMy4wMzQgODkzLjU4NSAxMjIuOTMyIDg5My45MjYgMTIyLjg0MUw4OTYuMDA2IDEzMi40ODlDODk1LjM0NyAxMzIuNzE2IDg5NC40MDMgMTMyLjk2NiA4OTMuMTc2IDEzMy4yMzlDODkxLjk3MiAxMzMuNTExIDg5MC40OTQgMTMzLjY3IDg4OC43NDQgMTMzLjcxNkM4ODUuNjUzIDEzMy44MDcgODgyLjg2OSAxMzMuMzQxIDg4MC4zOTIgMTMyLjMxOEM4NzcuOTE1IDEzMS4yNzMgODc1Ljk0OSAxMjkuNjU5IDg3NC40OTQgMTI3LjQ3N0M4NzMuMDYzIDEyNS4yOTUgODcyLjM1OCAxMjIuNTY4IDg3Mi4zODEgMTE5LjI5NVY2OC4wOTA5Wk05MjkuNzMgMTMzVjYzLjE4MThIOTU1LjkxMkM5NjEuMjc2IDYzLjE4MTggOTY1Ljc3NiA2NC4xODE4IDk2OS40MTIgNjYuMTgxOEM5NzMuMDcxIDY4LjE4MTggOTc1LjgzMiA3MC45MzE4IDk3Ny42OTYgNzQuNDMxOEM5NzkuNTgyIDc3LjkwOTEgOTgwLjUyNiA4MS44NjM2IDk4MC41MjYgODYuMjk1NUM5ODAuNTI2IDkwLjc3MjcgOTc5LjU4MiA5NC43NSA5NzcuNjk2IDk4LjIyNzNDOTc1LjgxIDEwMS43MDUgOTczLjAyNiAxMDQuNDQzIDk2OS4zNDQgMTA2LjQ0M0M5NjUuNjYyIDEwOC40MiA5NjEuMTI4IDEwOS40MDkgOTU1Ljc0MSAxMDkuNDA5SDkzOC4zODlWOTkuMDExNEg5NTQuMDM3Qzk1Ny4xNzMgOTkuMDExNCA5NTkuNzQxIDk4LjQ2NTkgOTYxLjc0MSA5Ny4zNzVDOTYzLjc0MSA5Ni4yODQxIDk2NS4yMTkgOTQuNzg0MSA5NjYuMTczIDkyLjg3NUM5NjcuMTUxIDkwLjk2NTkgOTY3LjYzOSA4OC43NzI3IDk2Ny42MzkgODYuMjk1NUM5NjcuNjM5IDgzLjgxODIgOTY3LjE1MSA4MS42MzY0IDk2Ni4xNzMgNzkuNzVDOTY1LjIxOSA3Ny44NjM2IDk2My43MyA3Ni4zOTc3IDk2MS43MDcgNzUuMzUyM0M5NTkuNzA3IDc0LjI4NDEgOTU3LjEyOCA3My43NSA5NTMuOTY5IDczLjc1SDk0Mi4zNzhWMTMzSDkyOS43M1pNOTkwLjk2NiAxMzNWODAuNjM2NEgxMDAyLjkzVjg5LjM2MzZIMTAwMy40OEMxMDA0LjQzIDg2LjM0MDkgMTAwNi4wNyA4NC4wMTE0IDEwMDguMzkgODIuMzc1QzEwMTAuNzMgODAuNzE1OSAxMDEzLjQgNzkuODg2NCAxMDE2LjQgNzkuODg2NEMxMDE3LjA4IDc5Ljg4NjQgMTAxNy44NCA3OS45MjA1IDEwMTguNjggNzkuOTg4NkMxMDE5LjU1IDgwLjAzNDEgMTAyMC4yNiA4MC4xMTM2IDEwMjAuODMgODAuMjI3M1Y5MS41Nzk1QzEwMjAuMzEgOTEuMzk3NyAxMDE5LjQ4IDkxLjIzODYgMTAxOC4zNCA5MS4xMDIzQzEwMTcuMjMgOTAuOTQzMiAxMDE2LjE1IDkwLjg2MzYgMTAxNS4xIDkwLjg2MzZDMTAxMi44NSA5MC44NjM2IDEwMTAuODMgOTEuMzUyMyAxMDA5LjAzIDkyLjMyOTVDMTAwNy4yNiA5My4yODQxIDEwMDUuODYgOTQuNjEzNiAxMDA0Ljg0IDk2LjMxODJDMTAwMy44MiA5OC4wMjI3IDEwMDMuMzEgOTkuOTg4NiAxMDAzLjMxIDEwMi4yMTZWMTMzSDk5MC45NjZaTTEwNDkuNzEgMTM0LjAyM0MxMDQ0LjYgMTM0LjAyMyAxMDQwLjE3IDEzMi44OTggMTAzNi40MiAxMzAuNjQ4QzEwMzIuNjcgMTI4LjM5OCAxMDI5Ljc2IDEyNS4yNSAxMDI3LjY5IDEyMS4yMDVDMTAyNS42NCAxMTcuMTU5IDEwMjQuNjIgMTEyLjQzMiAxMDI0LjYyIDEwNy4wMjNDMTAyNC42MiAxMDEuNjE0IDEwMjUuNjQgOTYuODc1IDEwMjcuNjkgOTIuODA2OEMxMDI5Ljc2IDg4LjczODYgMTAzMi42NyA4NS41Nzk1IDEwMzYuNDIgODMuMzI5NUMxMDQwLjE3IDgxLjA3OTUgMTA0NC42IDc5Ljk1NDUgMTA0OS43MSA3OS45NTQ1QzEwNTQuODMgNzkuOTU0NSAxMDU5LjI2IDgxLjA3OTUgMTA2My4wMSA4My4zMjk1QzEwNjYuNzYgODUuNTc5NSAxMDY5LjY2IDg4LjczODYgMTA3MS43IDkyLjgwNjhDMTA3My43NyA5Ni44NzUgMTA3NC44IDEwMS42MTQgMTA3NC44IDEwNy4wMjNDMTA3NC44IDExMi40MzIgMTA3My43NyAxMTcuMTU5IDEwNzEuNyAxMjEuMjA1QzEwNjkuNjYgMTI1LjI1IDEwNjYuNzYgMTI4LjM5OCAxMDYzLjAxIDEzMC42NDhDMTA1OS4yNiAxMzIuODk4IDEwNTQuODMgMTM0LjAyMyAxMDQ5LjcxIDEzNC4wMjNaTTEwNDkuNzggMTI0LjEzNkMxMDUyLjU1IDEyNC4xMzYgMTA1NC44NyAxMjMuMzc1IDEwNTYuNzQgMTIxLjg1MkMxMDU4LjYgMTIwLjMwNyAxMDU5Ljk5IDExOC4yMzkgMTA2MC44OSAxMTUuNjQ4QzEwNjEuODMgMTEzLjA1NyAxMDYyLjI5IDExMC4xNyAxMDYyLjI5IDEwNi45ODlDMTA2Mi4yOSAxMDMuNzg0IDEwNjEuODMgMTAwLjg4NiAxMDYwLjg5IDk4LjI5NTVDMTA1OS45OSA5NS42ODE4IDEwNTguNiA5My42MDIzIDEwNTYuNzQgOTIuMDU2OEMxMDU0Ljg3IDkwLjUxMTQgMTA1Mi41NSA4OS43Mzg2IDEwNDkuNzggODkuNzM4NkMxMDQ2Ljk0IDg5LjczODYgMTA0NC41OCA5MC41MTE0IDEwNDIuNjkgOTIuMDU2OEMxMDQwLjgzIDkzLjYwMjMgMTAzOS40MyA5NS42ODE4IDEwMzguNSA5OC4yOTU1QzEwMzcuNTkgMTAwLjg4NiAxMDM3LjEzIDEwMy43ODQgMTAzNy4xMyAxMDYuOTg5QzEwMzcuMTMgMTEwLjE3IDEwMzcuNTkgMTEzLjA1NyAxMDM4LjUgMTE1LjY0OEMxMDM5LjQzIDExOC4yMzkgMTA0MC44MyAxMjAuMzA3IDEwNDIuNjkgMTIxLjg1MkMxMDQ0LjU4IDEyMy4zNzUgMTA0Ni45NCAxMjQuMTM2IDEwNDkuNzggMTI0LjEzNlpNMTExMS40MyA4MC42MzY0VjkwLjE4MThIMTA4MS4zMlY4MC42MzY0SDExMTEuNDNaTTEwODguNzYgNjguMDkwOUgxMTAxLjFWMTE3LjI1QzExMDEuMSAxMTguOTA5IDExMDEuMzUgMTIwLjE4MiAxMTAxLjg1IDEyMS4wNjhDMTEwMi4zNyAxMjEuOTMyIDExMDMuMDUgMTIyLjUyMyAxMTAzLjg5IDEyMi44NDFDMTEwNC43MyAxMjMuMTU5IDExMDUuNjYgMTIzLjMxOCAxMTA2LjY5IDEyMy4zMThDMTEwNy40NiAxMjMuMzE4IDExMDguMTYgMTIzLjI2MSAxMTA4LjggMTIzLjE0OEMxMTA5LjQ2IDEyMy4wMzQgMTEwOS45NiAxMjIuOTMyIDExMTAuMyAxMjIuODQxTDExMTIuMzggMTMyLjQ4OUMxMTExLjcyIDEzMi43MTYgMTExMC43OCAxMzIuOTY2IDExMDkuNTUgMTMzLjIzOUMxMTA4LjM1IDEzMy41MTEgMTEwNi44NyAxMzMuNjcgMTEwNS4xMiAxMzMuNzE2QzExMDIuMDMgMTMzLjgwNyAxMDk5LjI0IDEzMy4zNDEgMTA5Ni43NyAxMzIuMzE4QzEwOTQuMjkgMTMxLjI3MyAxMDkyLjMyIDEyOS42NTkgMTA5MC44NyAxMjcuNDc3QzEwODkuNDQgMTI1LjI5NSAxMDg4LjczIDEyMi41NjggMTA4OC43NiAxMTkuMjk1VjY4LjA5MDlaTTExNDQuMDMgMTM0LjAyM0MxMTM4LjkxIDEzNC4wMjMgMTEzNC40OCAxMzIuODk4IDExMzAuNzMgMTMwLjY0OEMxMTI2Ljk4IDEyOC4zOTggMTEyNC4wNyAxMjUuMjUgMTEyMiAxMjEuMjA1QzExMTkuOTYgMTE3LjE1OSAxMTE4LjkzIDExMi40MzIgMTExOC45MyAxMDcuMDIzQzExMTguOTMgMTAxLjYxNCAxMTE5Ljk2IDk2Ljg3NSAxMTIyIDkyLjgwNjhDMTEyNC4wNyA4OC43Mzg2IDExMjYuOTggODUuNTc5NSAxMTMwLjczIDgzLjMyOTVDMTEzNC40OCA4MS4wNzk1IDExMzguOTEgNzkuOTU0NSAxMTQ0LjAzIDc5Ljk1NDVDMTE0OS4xNCA3OS45NTQ1IDExNTMuNTcgODEuMDc5NSAxMTU3LjMyIDgzLjMyOTVDMTE2MS4wNyA4NS41Nzk1IDExNjMuOTcgODguNzM4NiAxMTY2LjAxIDkyLjgwNjhDMTE2OC4wOCA5Ni44NzUgMTE2OS4xMiAxMDEuNjE0IDExNjkuMTIgMTA3LjAyM0MxMTY5LjEyIDExMi40MzIgMTE2OC4wOCAxMTcuMTU5IDExNjYuMDEgMTIxLjIwNUMxMTYzLjk3IDEyNS4yNSAxMTYxLjA3IDEyOC4zOTggMTE1Ny4zMiAxMzAuNjQ4QzExNTMuNTcgMTMyLjg5OCAxMTQ5LjE0IDEzNC4wMjMgMTE0NC4wMyAxMzQuMDIzWk0xMTQ0LjA5IDEyNC4xMzZDMTE0Ni44NyAxMjQuMTM2IDExNDkuMTggMTIzLjM3NSAxMTUxLjA1IDEyMS44NTJDMTE1Mi45MSAxMjAuMzA3IDExNTQuMyAxMTguMjM5IDExNTUuMjEgMTE1LjY0OEMxMTU2LjE0IDExMy4wNTcgMTE1Ni42MSAxMTAuMTcgMTE1Ni42MSAxMDYuOTg5QzExNTYuNjEgMTAzLjc4NCAxMTU2LjE0IDEwMC44ODYgMTE1NS4yMSA5OC4yOTU1QzExNTQuMyA5NS42ODE4IDExNTIuOTEgOTMuNjAyMyAxMTUxLjA1IDkyLjA1NjhDMTE0OS4xOCA5MC41MTE0IDExNDYuODcgODkuNzM4NiAxMTQ0LjA5IDg5LjczODZDMTE0MS4yNSA4OS43Mzg2IDExMzguODkgOTAuNTExNCAxMTM3IDkyLjA1NjhDMTEzNS4xNCA5My42MDIzIDExMzMuNzQgOTUuNjgxOCAxMTMyLjgxIDk4LjI5NTVDMTEzMS45IDEwMC44ODYgMTEzMS40NSAxMDMuNzg0IDExMzEuNDUgMTA2Ljk4OUMxMTMxLjQ1IDExMC4xNyAxMTMxLjkgMTEzLjA1NyAxMTMyLjgxIDExNS42NDhDMTEzMy43NCAxMTguMjM5IDExMzUuMTQgMTIwLjMwNyAxMTM3IDEyMS44NTJDMTEzOC44OSAxMjMuMzc1IDExNDEuMjUgMTI0LjEzNiAxMTQ0LjA5IDEyNC4xMzZaTTEyMDIuNDMgMTM0LjAyM0MxMTk3LjIgMTM0LjAyMyAxMTkyLjcyIDEzMi44NzUgMTE4OC45NyAxMzAuNThDMTE4NS4yNCAxMjguMjg0IDExODIuMzYgMTI1LjExNCAxMTgwLjM0IDEyMS4wNjhDMTE3OC4zNCAxMTcgMTE3Ny4zNCAxMTIuMzE4IDExNzcuMzQgMTA3LjAyM0MxMTc3LjM0IDEwMS43MDUgMTE3OC4zNiA5Ny4wMTE0IDExODAuNDEgOTIuOTQzMkMxMTgyLjQ1IDg4Ljg1MjMgMTE4NS4zNCA4NS42NzA1IDExODkuMDcgODMuMzk3N0MxMTkyLjgyIDgxLjEwMjMgMTE5Ny4yNSA3OS45NTQ1IDEyMDIuMzYgNzkuOTU0NUMxMjA2LjYxIDc5Ljk1NDUgMTIxMC4zOCA4MC43Mzg2IDEyMTMuNjUgODIuMzA2OEMxMjE2Ljk0IDgzLjg1MjMgMTIxOS41NyA4Ni4wNDU1IDEyMjEuNTIgODguODg2NEMxMjIzLjQ4IDkxLjcwNDUgMTIyNC41OSA5NSAxMjI0Ljg2IDk4Ljc3MjdIMTIxMy4wN0MxMjEyLjU5IDk2LjI1IDEyMTEuNDUgOTQuMTQ3NyAxMjA5LjY2IDkyLjQ2NTlDMTIwNy44OSA5MC43NjE0IDEyMDUuNTEgODkuOTA5MSAxMjAyLjUzIDg5LjkwOTFDMTIwMC4wMSA4OS45MDkxIDExOTcuOCA5MC41OTA5IDExOTUuODkgOTEuOTU0NUMxMTkzLjk4IDkzLjI5NTUgMTE5Mi40OSA5NS4yMjczIDExOTEuNDIgOTcuNzVDMTE5MC4zOCAxMDAuMjczIDExODkuODUgMTAzLjI5NSAxMTg5Ljg1IDEwNi44MThDMTE4OS44NSAxMTAuMzg2IDExOTAuMzggMTEzLjQ1NSAxMTkxLjQyIDExNi4wMjNDMTE5Mi40NyAxMTguNTY4IDExOTMuOTMgMTIwLjUzNCAxMTk1LjgyIDEyMS45MkMxMTk3LjczIDEyMy4yODQgMTE5OS45NyAxMjMuOTY2IDEyMDIuNTMgMTIzLjk2NkMxMjA0LjM1IDEyMy45NjYgMTIwNS45OCAxMjMuNjI1IDEyMDcuNDEgMTIyLjk0M0MxMjA4Ljg2IDEyMi4yMzkgMTIxMC4wOCAxMjEuMjI3IDEyMTEuMDYgMTE5LjkwOUMxMjEyLjAzIDExOC41OTEgMTIxMi43IDExNi45ODkgMTIxMy4wNyAxMTUuMTAySDEyMjQuODZDMTIyNC41NyAxMTguODA3IDEyMjMuNDggMTIyLjA5MSAxMjIxLjU5IDEyNC45NTVDMTIxOS43IDEyNy43OTUgMTIxNy4xNCAxMzAuMDIzIDEyMTMuODkgMTMxLjYzNkMxMjEwLjY0IDEzMy4yMjcgMTIwNi44MiAxMzQuMDIzIDEyMDIuNDMgMTM0LjAyM1pNMTI1Ny44NCAxMzQuMDIzQzEyNTIuNzIgMTM0LjAyMyAxMjQ4LjI5IDEzMi44OTggMTI0NC41NCAxMzAuNjQ4QzEyNDAuNzkgMTI4LjM5OCAxMjM3Ljg4IDEyNS4yNSAxMjM1LjgyIDEyMS4yMDVDMTIzMy43NyAxMTcuMTU5IDEyMzIuNzUgMTEyLjQzMiAxMjMyLjc1IDEwNy4wMjNDMTIzMi43NSAxMDEuNjE0IDEyMzMuNzcgOTYuODc1IDEyMzUuODIgOTIuODA2OEMxMjM3Ljg4IDg4LjczODYgMTI0MC43OSA4NS41Nzk1IDEyNDQuNTQgODMuMzI5NUMxMjQ4LjI5IDgxLjA3OTUgMTI1Mi43MiA3OS45NTQ1IDEyNTcuODQgNzkuOTU0NUMxMjYyLjk1IDc5Ljk1NDUgMTI2Ny4zOCA4MS4wNzk1IDEyNzEuMTMgODMuMzI5NUMxMjc0Ljg4IDg1LjU3OTUgMTI3Ny43OCA4OC43Mzg2IDEyNzkuODMgOTIuODA2OEMxMjgxLjg5IDk2Ljg3NSAxMjgyLjkzIDEwMS42MTQgMTI4Mi45MyAxMDcuMDIzQzEyODIuOTMgMTEyLjQzMiAxMjgxLjg5IDExNy4xNTkgMTI3OS44MyAxMjEuMjA1QzEyNzcuNzggMTI1LjI1IDEyNzQuODggMTI4LjM5OCAxMjcxLjEzIDEzMC42NDhDMTI2Ny4zOCAxMzIuODk4IDEyNjIuOTUgMTM0LjAyMyAxMjU3Ljg0IDEzNC4wMjNaTTEyNTcuOTEgMTI0LjEzNkMxMjYwLjY4IDEyNC4xMzYgMTI2MyAxMjMuMzc1IDEyNjQuODYgMTIxLjg1MkMxMjY2LjcyIDEyMC4zMDcgMTI2OC4xMSAxMTguMjM5IDEyNjkuMDIgMTE1LjY0OEMxMjY5Ljk1IDExMy4wNTcgMTI3MC40MiAxMTAuMTcgMTI3MC40MiAxMDYuOTg5QzEyNzAuNDIgMTAzLjc4NCAxMjY5Ljk1IDEwMC44ODYgMTI2OS4wMiA5OC4yOTU1QzEyNjguMTEgOTUuNjgxOCAxMjY2LjcyIDkzLjYwMjMgMTI2NC44NiA5Mi4wNTY4QzEyNjMgOTAuNTExNCAxMjYwLjY4IDg5LjczODYgMTI1Ny45MSA4OS43Mzg2QzEyNTUuMDcgODkuNzM4NiAxMjUyLjcgOTAuNTExNCAxMjUwLjgyIDkyLjA1NjhDMTI0OC45NSA5My42MDIzIDEyNDcuNTUgOTUuNjgxOCAxMjQ2LjYyIDk4LjI5NTVDMTI0NS43MSAxMDAuODg2IDEyNDUuMjYgMTAzLjc4NCAxMjQ1LjI2IDEwNi45ODlDMTI0NS4yNiAxMTAuMTcgMTI0NS43MSAxMTMuMDU3IDEyNDYuNjIgMTE1LjY0OEMxMjQ3LjU1IDExOC4yMzkgMTI0OC45NSAxMjAuMzA3IDEyNTAuODIgMTIxLjg1MkMxMjUyLjcgMTIzLjM3NSAxMjU1LjA3IDEyNC4xMzYgMTI1Ny45MSAxMjQuMTM2Wk0xMzA1Ljc0IDYzLjE4MThWMTMzSDEyOTMuNFY2My4xODE4SDEzMDUuNzRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K';
 // X-Plane 12 wordmark from x-plane.com (wp-content/themes/xplane2023/images/logo/x-plane-12.svg); it already reads "X PLANE 12"
 const XPLANE_LOGO = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTA2MCIgaGVpZ2h0PSIxODIiIHZpZXdCb3g9IjAgMCAxMDYwIDE4MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzE3MjFfMTE2OTkxKSI+CjxwYXRoIGQ9Ik0yOTIuMjUyIDQyLjIxMDlIMzQzLjgwOEMzNjcuOTA4IDQyLjIxMDkgMzgxLjk0MSA1NC40NDYyIDM4MS45NDEgNzIuMTg3NEMzODEuOTQxIDk2LjA0OTMgMzYxLjgwNyAxMDUuODM0IDMzNi40OSAxMDUuODM0SDMxNi45NjVMMzEwLjg2NCAxMzUuODE0SDI3Mi40MjNMMjkyLjI1MiA0Mi4yMTA5Wk0zMjEuODQzIDgyLjg5MzNIMzMxLjNDMzM4LjYyMiA4Mi44OTMzIDM0My4xOTggNzguOTE2OCAzNDMuMTk4IDcyLjQ5NjNDMzQzLjE5OCA2OC4yMTQgMzQxLjA2MiA2NC41NDAzIDMzNC4wNDYgNjQuNTQwM0gzMjUuODA5TDMyMS44NDMgODIuODkzM1oiIGZpbGw9IiMwMzcyOUUiLz4KPHBhdGggZD0iTTQwOS41NDcgNDIuMjEwOUg0NDguNTk1TDQzNC4yNTcgMTExLjM0SDQ4MC4wMTdMNDcwLjg2NSAxMzUuODExSDM4OS43MThMNDA5LjU0NyA0Mi4yMTA5WiIgZmlsbD0iIzAzNzI5RSIvPgo8cGF0aCBkPSJNMjQuMTAwMSAxMC4wOTM4SDExOC4zNjVMMTUxLjAwNyA0OS4yNDY3TDE5Ni43NjcgMTAuMDkzOEgyOTAuNDIyTDE5MS41ODEgOTYuOTY0M0wyNjQuMTg2IDE4MkgxNzAuNTMxTDEzNy4yNzkgMTQzLjQ1OEw5My42NTQ5IDE4MkgwTDk2LjcwNTYgOTYuOTY0M0wyNC4xMDAxIDEwLjA5MzhaIiBmaWxsPSIjMDM3MjlFIi8+CjxwYXRoIGQ9Ik02MjguNTI4IDEzNS44MTFMNjQ4LjA1MiA0Mi4yMDhINjkyLjU5MkM2OTcuNDc2IDYwLjU2MDkgNzAxLjc0NCA3OS44MzE1IDcwNC43OTUgOTMuMjkwNEg3MDUuNzFDNzA2LjAxOCA4Ni4yNTUxIDcwOS4zNzEgNjkuNDMxNSA3MTIuNDIxIDUzLjgzMTVMNzE0Ljg2MiA0Mi4yMDhINzQ5LjMzN0w3MjkuNTA4IDEzNS44MTFINjg3LjEwNEM2ODMuNzQ4IDEyMS40MzUgNjc3LjM0MiA5Mi45ODc1IDY3NC4yOTEgNzcuOTk5M0g2NzMuNjgxQzY3Mi43NjYgODkuMDExMSA2NjkuMTA1IDEwNi4xNCA2NjUuNzQ5IDEyMi4zNTJMNjYzLjAwNCAxMzUuODExSDYyOC41MjhaIiBmaWxsPSIjMDM3MjlFIi8+CjxwYXRoIGQ9Ik04NDguOTQxIDEwMC42MzVIODA0LjcwNkw4MDIuNTY4IDExMC43MjlIODUzLjUxN0w4NDQuMDU3IDEzNS41MDVINzU5LjU1NEw3NzkuMzgzIDQxLjkwNTNIODYzLjU4MUw4NTguMzk1IDY2LjM3NTlIODEyLjAyNUw4MDkuODg5IDc2LjE2NDFIODU0LjEyNEw4NDguOTQxIDEwMC42MzVaIiBmaWxsPSIjMDM3MjlFIi8+CjxwYXRoIGQ9Ik05MDUuNzg0IDI1LjA4Mkg5NTUuODExTDkzMi4wMTYgMTM1LjUwNkg4OTEuMTM4TDkwOS40NDIgNTEuOTk5N0g4OTUuMTA3TDkwNS43ODQgMjUuMDgyWiIgZmlsbD0iIzAzNzI5RSIvPgo8cGF0aCBkPSJNNTkyLjIyMyA0Mi41MTc2SDU0MC42NjdMNDkwLjAyOSAxMzYuMTE4SDUyOS45OUw1MzcuMDAzIDEyMi4wNDdINTY2LjI5M0w1NjcuNTEgMTM2LjExOEg2MDYuMjUzTDU5Mi4yMjMgNDIuNTE3NlpNNTQ4LjYwMiA5Ny41NzY0QzU1Mi41NjggODguNzA1OCA1NTguMDU5IDc1LjU1MjkgNTYxLjEwOSA2Ni45ODgySDU2Mi4wMjVDNTYyLjYzNSA3NS44NTU3IDU2My4yNDUgODkuOTI5MyA1NjQuMTYgOTcuNTc2NEg1NDguNjAyWiIgZmlsbD0iIzAzNzI5RSIvPgo8cGF0aCBkPSJNOTA2LjA4MyAyNS4wMzYxSDk1NS44MDhMOTMyLjAxMyAxMzUuNDU3SDg5MS4xMzhMOTA5LjQ0MiA1MS45NTA3SDg5NS4xMDRMOTA2LjA4MyAyNS4wMzYxWiIgZmlsbD0iIzAzNzI5RSIvPgo8cGF0aCBkPSJNMTA0Mi4wNSAxMzUuNTA1TDk2NC4zNTUgMTM1LjQ1Nkw5NjkuNDQ3IDExMS44M0MxMDEyLjc5IDc4LjEyMTUgMTAyMy4xOSA2NC4yMzQ0IDEwMjMuMTkgNTcuMjA4M0MxMDIzLjE5IDUxLjM5MzUgMTAyMC41NCA0OS43MTczIDEwMTIuNzYgNDkuNDU0MkMxMDA0Ljg4IDQ5LjE5MTEgOTk0Ljg0MSA1MS41MzExIDk4MC45MTcgNTguNjAzMUw5ODcuNDAzIDI4LjQ5MjFDMTAwMS45NiAyMy4wMTM3IDEwMTAuOTggMjMuMTMzIDEwMTkuNjcgMjMuMTMzQzEwNDIuMTEgMjMuMTMzIDEwNTYuODEgMjkuODEwNCAxMDU2IDUxLjY5NjNDMTA1NS4wNCA3Ny41MzExIDEwMzYuOTIgOTEuNjc4MiAxMDEzLjUgMTEwLjQ3OEgxMDUxLjVMMTA0Mi4wNSAxMzUuNTA1WiIgZmlsbD0iIzAzNzI5RSIvPgo8cGF0aCBkPSJNMjk2LjIxOCAzOC4yMzU0SDM0Ny43NzRDMzcxLjg3MSAzOC4yMzU0IDM4NS45MDcgNTAuNDcwNiAzODUuOTA3IDY4LjIxMThDMzg1LjkwNyA5Mi4wNzA3IDM2NS43NyAxMDEuODU5IDM0MC40NTIgMTAxLjg1OUgzMjAuOTI4TDMxNC44MjcgMTMxLjgzNUgyNzYuMzg5TDI5Ni4yMTggMzguMjM1NFpNMzI1LjgwOSA3OC45MTc3SDMzNS4yNjZDMzQyLjU4OCA3OC45MTc3IDM0Ny4xNjQgNzQuOTQxMiAzNDcuMTY0IDY4LjUyMDhDMzQ3LjE2NCA2NC4yMzg0IDM0NS4wMjggNjAuNTY0OCAzMzguMDEyIDYwLjU2NDhIMzI5Ljc3NUwzMjUuODA5IDc4LjkxNzdaIiBmaWxsPSIjMEZCNUU4Ii8+CjxwYXRoIGQ9Ik00MTMuODE4IDM4LjIzNTRINDUyLjg2OUw0MzguMjIzIDEwNy4wNTlINDgzLjk4Mkw0NzQuODMgMTMxLjgzNUgzOTMuOTg4TDQxMy44MTggMzguMjM1NFoiIGZpbGw9IiMwRkI1RTgiLz4KPHBhdGggZD0iTTM1LjY5MjMgMEgxMjkuOTU3TDE2Mi45MDQgMzkuMTUyOUwyMDguMzU5IDBIMzAyLjAxNEwyMDMuMTczIDg2Ljg3MDZMMjc1Ljc3OCAxNzEuOTA2SDE4Mi4xMjNMMTQ4LjU2NiAxMzMuMzY1TDEwNS4yNDcgMTcxLjkwNkgxMS4yODcxTDEwNy45OTMgODYuODcwNkwzNS42OTIzIDBaIiBmaWxsPSIjMEZCNUU4Ii8+CjxwYXRoIGQ9Ik02MzIuNDk0IDEzMS44MzVMNjUyLjMyMyAzOC4yMzU0SDY5Ni44NjZDNzAxLjc0NyA1Ni41ODgzIDcwNi4wMTggNzUuODU4OSA3MDkuMDY4IDg5LjMxNzdINzA5Ljk4NEM3MTAuMjg5IDgyLjI4MjQgNzEzLjY0NCA2NS40NTg5IDcxNi42OTUgNDkuODU4OUw3MTkuMTM2IDM4LjIzNTRINzUzLjYwOEw3MzMuNzc5IDEzMS44MzVINjkxLjM3OEM2ODguMDE5IDExNy40NjIgNjgxLjYxNiA4OS4wMTE4IDY3OC41NjUgNzQuMDI2Nkg2NzcuOTU1QzY3Ny4wNCA4NS4wMzg0IDY3My4zNzkgMTAyLjE2OCA2NzAuMDIzIDExOC4zOEw2NjcuMjc4IDEzMS44MzVINjMyLjQ5NFoiIGZpbGw9IiMwRkI1RTgiLz4KPHBhdGggZD0iTTg1Mi45MDMgOTYuNjU4M0g4MDguNjY5TDgwNi41MzQgMTA2Ljc1Mkg4NTcuNDc5TDg0OC4wMjIgMTMxLjUyOUg3NjMuNTIyTDc4My4zNTIgMzcuNjIzSDg2Ny41NDdMODYyLjY2OSA2Mi4zOTk1SDgxNS45OTFMODEzLjg1OCA3Mi4xODc4SDg1OC4zOTVMODUyLjkwMyA5Ni42NTgzWiIgZmlsbD0iIzBGQjVFOCIvPgo8cGF0aCBkPSJNOTEwLjA1MiAyMS4xMDU1SDk1OS43NzdMOTM1Ljk4MiAxMzEuNTI5SDg5NS4xMDZMOTEzLjQxIDQ4LjAyMzFIODk5LjA2OUw5MTAuMDUyIDIxLjEwNTVaIiBmaWxsPSIjMEZCNUU4Ii8+CjxwYXRoIGQ9Ik01OTYuNDk0IDM4LjU0MUg1NDQuOTM4TDQ5NC4yOTcgMTMyLjE0NEg1MzQuMjZMNTQxLjI3NyAxMTguMDdINTcwLjU2M0w1NzEuNzgzIDEzMi4xNDRINjEwLjUyN0w1OTYuNDk0IDM4LjU0MVpNNTUyLjg2OSA5My41OTk4QzU1Ni44MzUgODQuNzMyMyA1NjIuMzI5IDcxLjU3OTQgNTY1LjM4IDYzLjAxMTZINTY2LjI5NUM1NjYuOTA1IDcxLjg4MjIgNTY3LjUxMiA4NS45NTI4IDU2OC40MzEgOTMuNTk5OEg1NTIuODY5WiIgZmlsbD0iIzBGQjVFOCIvPgo8cGF0aCBkPSJNMTA0Ni4wMiAxMzEuNTc4TDk2OC4zMjQgMTMxLjUyOUw5NzMuNDE2IDEwNy45MDNDMTAxNi43NSA3NC4xOTE4IDEwMjcuMTUgNjAuMzA3OCAxMDI3LjE1IDUzLjI3ODZDMTAyNy4xNSA0Ny40NjM4IDEwMjQuNSA0NS43ODc2IDEwMTYuNzMgNDUuNTI0NUMxMDA4Ljg0IDQ1LjI2MTUgOTk4LjgwNiA0Ny42MDE0IDk4NC44ODMgNTQuNjczNUw5OTEuMzY5IDI0LjU2MjRDMTAwNS45MiAxOS4wODQgMTAxNC45NCAxOS4yMDMzIDEwMjMuNjQgMTkuMjAzM0MxMDQ2LjA3IDE5LjIwMzMgMTA2MC43OCAyNS44ODA3IDEwNTkuOTYgNDcuNzY2NkMxMDU5IDczLjYwMTUgMTA0MC44OSA4Ny43NDg1IDEwMTcuNDYgMTA2LjU0OEgxMDU1LjQ2TDEwNDYuMDIgMTMxLjU3OFoiIGZpbGw9IiMwRkI1RTgiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xNzIxXzExNjk5MSI+CjxyZWN0IHdpZHRoPSIxMDYwIiBoZWlnaHQ9IjE4MiIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K';
 const THEORY = {
-  1: ['CHAPTER 1 · STEP 1 · SOFTWARE', 'ศึกษาช่องทางรับส่งข้อมูลกับ X-Plane และคัดเลือกคำสั่ง', '<b>Web API</b> อ่าน/ตั้งค่าและสั่งคำสั่ง · <b>ปลั๊กอิน XPC</b> ย้ายตำแหน่ง หยุดการจำลอง<br>คัดคำสั่งจากไฟล์จริงของ X-Plane 12 ด้วยเกณฑ์: เกี่ยวกับเป้าหมาย · ย้อนกลับได้ · ไม่ใช่เครื่องมือนักพัฒนา · ตั้งค่าตรงๆ แทนคำสั่งแบบสลับ'],
-  2: ['CHAPTER 1 · STEP 2 · SOFTWARE', 'ทดสอบการอ่านและเขียนค่ากับ X-Plane จริง', 'ก่อนสร้างเครื่องมือ ลองอ่านเขียนค่าจริงทีละตัว<br>แล้วติดป้ายทุกคำสั่งว่า <b>ผ่านการทดสอบแล้ว</b> · <b>ยังไม่ทดสอบ</b> · <b>เสี่ยงเขียนไม่ติด</b>'],
-  3: ['CHAPTER 1 · STEP 3 · SOFTWARE', 'สร้างเซิร์ฟเวอร์ MCP', 'แยกโฟลเดอร์ตามหน้าที่: ชั้นคุยกับ X-Plane · ชั้นคุยกับฮาร์ดแวร์ · <b>ชุดเครื่องมือ 61 ตัวใน 3 กลุ่ม</b><br>แต่ละตัวประกาศด้วยฟังก์ชัน คำอธิบาย และชนิดข้อมูล ไลบรารีแปลงเป็น JSON ให้โมเดลอ่าน'],
-  4: ['CHAPTER 1 · STEP 4 · SOFTWARE', 'สร้างไคลเอนต์ตามแบบ ReAct', 'เปิดเซิร์ฟเวอร์และคุยผ่าน <b>JSON-RPC</b> · วนคิด-ทำ-ดูผลไม่เกิน 20 รอบ<br>ทดสอบกับ <b>DeepSeek</b> และสลับไปใช้โมเดลอื่นได้โดยไม่แก้วงรอบ'],
-  5: ['CHAPTER 1 · STEP 5 · HARDWARE', 'สร้างชุดเครื่องมือวัดการบิน (จอ Aspen)', 'โปรแกรมแสดงผลเขียนด้วย <b>LVGL</b> บนบอร์ดลินุกซ์ฝังตัว · รันเป็นเซอร์วิสของ <b>systemd</b><br>รับค่าการบินจาก X-Plane ทาง <b>UDP โดยตรง</b> ไม่ผ่านเซิร์ฟเวอร์'],
-  6: ['CHAPTER 1 · STEP 6 · INTEGRATION', 'เชื่อมจอเข้าระบบ พร้อมมาตรการความปลอดภัย', 'AI สั่งจอผ่าน <b>SSH</b>: เช็กสถานะ · เปิด · ปิด · รีสตาร์ท<br>จำกัดขอบเขต 3 ชั้น: ใช้ได้เฉพาะเครื่องมือที่ลงทะเบียน · ตรวจช่วงค่าในเครื่องมือ · ยืนยันกับผู้ใช้ก่อนทำสิ่งที่รบกวน'],
-  7: ['CHAPTER 1 · STEP 7 · EVALUATION', 'ทดสอบและประเมินผล', 'วัดว่า AI <b>เลือกเครื่องมือถูกต้องแค่ไหน</b> เมื่อได้รับคำสั่งภาษาธรรมชาติ<br>ผลการทดสอบจะนำเสนอในบทที่ 4'],
-  16: ['THEORY 1 · LLM', 'โมเดลภาษาขนาดใหญ่', 'เข้าใจคำสั่งภาษาธรรมชาติ และตอบกลับเป็นภาษาคนได้<br><b>แต่ลงมือทำเองไม่ได้</b> จึงต้อง "ขอ" ให้ระบบเรียกใช้เครื่องมือแทน (Tool Calling)'],
-  17: ['THEORY 2 · MCP', 'Model Context Protocol', 'มาตรฐานกลางที่ประกาศให้โมเดลรู้ว่า <b>มีเครื่องมืออะไรบ้าง</b> แต่ละตัวทำอะไร และรับค่าอะไร<br>โมเดลเจ้าไหนก็ใช้ชุดเครื่องมือเดียวกันได้ ไม่ต้องเขียนใหม่', MCP_ICON],
-  18: ['THEORY 3 · ReAct', 'ReAct · คิดแล้วทำ', 'โมเดลทำงานเป็นวงรอบ <b>คิด → เรียกเครื่องมือ → ดูผล → คิดต่อ</b><br>วนจนงานเสร็จ คำสั่งเดียวจึงใช้หลายเครื่องมือต่อกันได้'],
-  19: ['THEORY 4 · X-PLANE', '', 'ปลายทางแรกของคำสั่ง ทั้งสภาพอากาศ ระบบบนเครื่อง และความเสียหายจำลอง<br>สั่งผ่าน <b>Web API</b> และปลั๊กอิน <b>X-Plane Connect</b>', { src: XPLANE_LOGO, after: true, alt: 'X-Plane 12' }],
-  20: ['THEORY 5 · DEVICE CONTROL', 'การควบคุมอุปกรณ์ภายนอก', 'สั่งงาน<b>อุปกรณ์จริง</b>นอกโปรแกรมจำลอง<br>ผ่าน<b>เซอร์วิสของ systemd</b> บน<b>ลินุกซ์ฝังตัว</b>'],
+  8: ['THEORY 1 · LLM', 'โมเดลภาษาขนาดใหญ่', 'เข้าใจคำสั่งภาษาธรรมชาติ และตอบกลับเป็นภาษาคนได้<br><b>แต่ลงมือทำเองไม่ได้</b> จึงต้อง "ขอ" ให้ระบบเรียกใช้เครื่องมือแทน (Tool Calling)'],
+  9: ['THEORY 2 · MCP', 'Model Context Protocol', 'มาตรฐานกลางที่ประกาศให้โมเดลรู้ว่า <b>มีเครื่องมืออะไรบ้าง</b> แต่ละตัวทำอะไร และรับค่าอะไร<br>โมเดลเจ้าไหนก็ใช้ชุดเครื่องมือเดียวกันได้ ไม่ต้องเขียนใหม่', MCP_ICON],
+  10: ['THEORY 3 · ReAct', 'ReAct · คิดแล้วทำ', 'โมเดลทำงานเป็นวงรอบ <b>คิด → เรียกเครื่องมือ → ดูผล → คิดต่อ</b><br>วนจนงานเสร็จ คำสั่งเดียวจึงใช้หลายเครื่องมือต่อกันได้'],
+  11: ['THEORY 4 · X-PLANE', '', 'ปลายทางแรกของคำสั่ง ทั้งสภาพอากาศ ระบบบนเครื่อง และความเสียหายจำลอง<br>สั่งผ่าน <b>Web API</b> และปลั๊กอิน <b>X-Plane Connect</b>', { src: XPLANE_LOGO, after: true, alt: 'X-Plane 12' }],
+  17: ['CHAPTER 3 · STEP 1 · SOFTWARE', 'ศึกษาช่องทางรับส่งข้อมูลกับ X-Plane และคัดเลือกคำสั่ง', '<b>Web API</b> อ่าน/ตั้งค่าและสั่งคำสั่ง · <b>ปลั๊กอิน XPC</b> ย้ายตำแหน่ง หยุดการจำลอง<br>คัดคำสั่งจากไฟล์จริงของ X-Plane 12 ด้วยเกณฑ์: เกี่ยวกับเป้าหมาย · ย้อนกลับได้ · ไม่ใช่เครื่องมือนักพัฒนา · ตั้งค่าตรงๆ แทนคำสั่งแบบสลับ'],
+  18: ['CHAPTER 3 · STEP 2 · SOFTWARE', 'ทดสอบการอ่านและเขียนค่ากับ X-Plane จริง', 'ก่อนสร้างเครื่องมือ ลองอ่านเขียนค่าจริงทีละตัว<br>แล้วติดป้ายทุกคำสั่งว่า <b>ผ่านการทดสอบแล้ว</b> · <b>ยังไม่ทดสอบ</b> · <b>เสี่ยงเขียนไม่ติด</b>'],
+  19: ['CHAPTER 3 · STEP 3 · SOFTWARE', 'สร้างเซิร์ฟเวอร์ MCP', 'แยกโฟลเดอร์ตามหน้าที่: ชั้นคุยกับ X-Plane · ชั้นคุยกับฮาร์ดแวร์ · <b>ชุดเครื่องมือ 61 ตัวใน 3 กลุ่ม</b><br>แต่ละตัวประกาศด้วยฟังก์ชัน คำอธิบาย และชนิดข้อมูล ไลบรารีแปลงเป็น JSON ให้โมเดลอ่าน'],
+  20: ['CHAPTER 3 · STEP 4 · SOFTWARE', 'สร้างไคลเอนต์ตามแบบ ReAct', 'เปิดเซิร์ฟเวอร์และคุยผ่าน <b>JSON-RPC</b> · วนคิด-ทำ-ดูผลไม่เกิน 20 รอบ<br>ทดสอบกับ <b>DeepSeek</b> และสลับไปใช้โมเดลอื่นได้โดยไม่แก้วงรอบ'],
+  21: ['CHAPTER 3 · STEP 5 · HARDWARE', 'สร้างชุดเครื่องมือวัดการบิน (จอ Aspen)', 'โปรแกรมแสดงผลเขียนด้วย <b>LVGL</b> บนบอร์ดลินุกซ์ฝังตัว · รันเป็นเซอร์วิสของ <b>systemd</b><br>รับค่าการบินจาก X-Plane ทาง <b>UDP โดยตรง</b> ไม่ผ่านเซิร์ฟเวอร์'],
+  22: ['CHAPTER 3 · STEP 6 · INTEGRATION', 'เชื่อมจอเข้าระบบ พร้อมมาตรการความปลอดภัย', 'AI สั่งจอผ่าน <b>SSH</b>: เช็กสถานะ · เปิด · ปิด · รีสตาร์ท<br>จำกัดขอบเขต 3 ชั้น: ใช้ได้เฉพาะเครื่องมือที่ลงทะเบียน · ตรวจช่วงค่าในเครื่องมือ · ยืนยันกับผู้ใช้ก่อนทำสิ่งที่รบกวน'],
+  23: ['CHAPTER 3 · STEP 7 · EVALUATION', 'ทดสอบและประเมินผล', 'วัดว่า AI <b>เลือกเครื่องมือถูกต้องแค่ไหน</b> เมื่อได้รับคำสั่งภาษาธรรมชาติ<br>ผลการทดสอบจะนำเสนอในบทที่ 4'],
+  12: ['THEORY 5 · DEVICE CONTROL & SECURITY', 'การควบคุมอุปกรณ์ภายนอกและความปลอดภัย', 'สั่งงาน<b>อุปกรณ์จริง</b>นอกโปรแกรมจำลองผ่าน <b>systemd</b> บนลินุกซ์ฝังตัว<br><b>ไม่ให้ LLM ใช้เครื่องอย่างอิสระ</b> แต่จำกัดสิทธิ์ให้เรียกได้เฉพาะ<b>เครื่องมือที่เตรียมไว้ล่วงหน้า</b> เพื่อป้องกันการลบหรือแก้ไขไฟล์นอกขอบเขต'],
 };
 const PAPERS = [
-  { name: 'LeRAAT', by: 'Schlichting et al. · ECAI 2025', what: 'ต่อ AI เข้ากับ X-Plane ให้คำแนะนำนักบินแบบเวลาจริง โดยค้นจากคู่มืออากาศยาน',
-    near: 'ใช้ AI กับ X-Plane เหมือนกัน', diff: 'AI แค่แนะนำ สั่งงานไม่ได้ และไม่มีฮาร์ดแวร์' },
-  { name: 'IoT-MCP', by: 'Yang et al. · 2025 · preprint', what: 'ใช้ MCP ให้ AI สั่งงานอุปกรณ์ IoT จริงที่หลากหลาย พร้อมชุดทดสอบ',
-    near: 'ใช้ MCP สั่งงานอุปกรณ์จริงเหมือนกัน', diff: 'ไม่ใช่งานด้านการบิน' },
-  { name: 'MCP Landscape', by: 'Hou et al. · 2025 · preprint', what: 'วิเคราะห์ภัยคุกคามด้านความปลอดภัยของ MCP ตลอดอายุการใช้งานเซิร์ฟเวอร์',
-    near: 'ที่มาของมาตรการจำกัดขอบเขตการสั่งงาน (วัตถุประสงค์ข้อ 5)', diff: 'เป็นงานวิเคราะห์ ไม่ได้สร้างระบบ' },
+  { tag: 'RELATED WORK · 1 / 3', name: 'LeRAAT', by: 'Schlichting et al. · ECAI 2025<br>LLM-enabled Real-Time Aviation Advisory Tool',
+    what: 'ต่อ AI เข้ากับ X-Plane ให้คำแนะนำนักบินแบบเวลาจริง โดยค้นจากคู่มืออากาศยาน',
+    near: 'ใช้ AI กับ X-Plane เหมือนกัน', diff: 'AI แค่แนะนำ สั่งงานไม่ได้ และไม่มีฮาร์ดแวร์',
+    ctag: 'HOW IT WORKS · กลไกการทำงาน',
+    cbody: '<ul><li>เชื่อม X-Plane ผ่านปลั๊กอิน ดึง<b>ข้อมูลการบินขณะนั้น</b>ร่วมกับข้อความแจ้งเตือน</li><li>ใช้ <b>RAG</b> สืบค้นเนื้อหาจากคู่มืออากาศยานและเอกสารกำกับด้านการบิน</li><li>ส่งคำแนะนำที่สอดคล้องกับแนวปฏิบัติด้านการบิน <i>(Advisory Only)</i></li></ul>' },
+  { tag: 'RELATED WORK · 2 / 3', name: 'IoT-MCP', by: 'Yang et al. · 2025 · arXiv<br>Bridging LLMs and IoT Systems through Model Context Protocol',
+    what: 'ใช้ MCP ให้ AI สั่งงานอุปกรณ์ IoT จริงที่หลากหลาย พร้อมชุดทดสอบ',
+    near: 'ใช้ MCP สั่งงานอุปกรณ์จริงเหมือนกัน', diff: 'ไม่ใช่งานด้านการบิน และไม่มีโปรแกรมจำลองการบินร่วมด้วย',
+    ctag: 'ARCHITECTURE · สถาปัตยกรรมและชุดทดสอบ',
+    cbody: '<ul><li>ติดตั้ง <b>MCP Server ที่ขอบเครือข่าย (Edge)</b> เพื่อสั่งงานอุปกรณ์ที่มีความหลากหลายทางฮาร์ดแวร์</li><li>เสนอ <b>ชุดทดสอบ (Benchmark)</b> ประเมินความสามารถของ LLM ในการควบคุมอุปกรณ์จริง</li></ul>' },
+  { tag: 'RELATED WORK · 3 / 3', name: 'Hou et al. (2025)', by: 'arXiv · Preprint<br>Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions',
+    what: 'วิเคราะห์ภัยคุกคามด้านความปลอดภัยของ MCP ตลอดอายุการใช้งานเซิร์ฟเวอร์',
+    near: 'ที่มาของมาตรการจำกัดขอบเขตการสั่งงาน (วัตถุประสงค์ข้อ 4)', diff: 'เป็นงานวิเคราะห์ ไม่ได้สร้างระบบ',
+    ctag: 'SECURITY INSIGHTS · ความเสี่ยงและการนำไปใช้',
+    cbody: '<ul><li>ชี้ความเสี่ยงครบ <b>3 ระยะ:</b> การสร้าง · การติดตั้ง · การใช้งานต่อเนื่อง</li><li>ระบุช่องโหว่คำอธิบายเครื่องมือแฝงคำสั่งแปลกปลอม และการเปลี่ยนพฤติกรรมภายหลัง</li><li>นำมาใช้เป็นแนวทาง<b>จำกัดรายการเซิร์ฟเวอร์และเครื่องมือที่อนุญาตล่วงหน้า</b></li></ul>' },
 ];
 const CHATS = {
   rainDemo: { cmd: 'ช่วยปรับสภาพอากาศให้ด้านนอกมีฝนตกหนัก', reply: '', wx: 0 },
@@ -3294,7 +3584,27 @@ function playChat(key, instant = false) {
   }, 45); }, 700);
 }
 const aimAt = (obj) => { const p = lead.worldToLocal(obj.getWorldPosition(new V3())).sub(EYE); return { yaw: Math.atan2(-p.x, -p.z), pitch: Math.atan2(p.y, Math.hypot(p.x, p.z)) }; };
-let thHold = 0, thTimer = null, rainTimer = null, aspenDemo = false;
+let thHold = 0, thTimer = null, rainTimer = null, ppTimer = null, ppActive = false, ppLineProg = { t: 0 }, aspenDemo = false, scopeBeat = 0;
+function syncScopeUI(moveCam = false) {
+  const inScope = scopeBeat > 0;
+  $('chat').classList.toggle('show', (step >= 4 && step <= 7 && !inScope) || step === RAIN_STEP || step === CLEAR_STEP);
+  $('benL').classList.toggle('show', step >= 6 && step <= 7 && !inScope);
+  $('benR').classList.toggle('show', step === 7 && !inScope);
+  $('badge-obj').classList.toggle('show', step >= 6 && step <= 7 && !inScope);
+  $('badge-scope').classList.toggle('show', inScope);
+  $('scope-hw').classList.toggle('show', scopeBeat === 1);
+  $('scope-sw').classList.toggle('show', scopeBeat === 2);
+  $('scope-fn').classList.toggle('show', scopeBeat === 3);
+  if (moveCam) {
+    gsap.killTweensOf(look); look.locked = true;
+    if (scopeBeat === 1) {
+      const a = aimAt(hotspots.find((o) => o.name === 'aspen'));
+      gsap.to(look, { tYaw: a.yaw - 0.14, tPitch: a.pitch, tFov: 26, duration: 1.3, ease: 'power2.inOut' });
+    } else {
+      gsap.to(look, { tYaw: 0, tPitch: -0.2, tFov: 66, duration: 1.2, ease: 'power2.inOut' });
+    }
+  }
+}
 function aspenBeat(on) {                                  // frame the Aspen and move the chat aside so the display change is seen
   gsap.killTweensOf(look); look.locked = true;
   const a = aimAt(hotspots.find((o) => o.name === 'aspen'));
@@ -3305,33 +3615,67 @@ function aspenBeat(on) {                                  // frame the Aspen and
 function goStep(n) {
   if (state !== 'cockpit') return;
   if (n > stepCount() - 1 && step === stepCount() - 1) { startOutro(); return; }   // scrolling past the last item ends the tour
+  // between the rain (4) and the clear-up (5) there is one extra beat: the AI turns the Aspen display up (same step number)
+  if (step === 4 && n === 5 && !aspenDemo) { aspenDemo = true; aspenBeat(true); playChat('bright'); return; }
+  if (step === 4 && n === 3 && aspenDemo) { aspenDemo = false; aspenBeat(false); playChat('rain', true); return; }   // instant replay of 'rain' dims it again
+  if (step === 5 && n === 4) aspenDemo = true;
+  // between benefits (7) and chapter 2 (8): 3 scope beats (1=HW, 2=SW, 3=FN) on step 7
+  if (step === 7 && n === 8 && scopeBeat < 3) { scopeBeat++; syncScopeUI(true); return; }
+  if (step === 7 && n === 6 && scopeBeat > 0) { scopeBeat--; syncScopeUI(true); return; }
+  if (step === 8 && n === 7) scopeBeat = 3;
+  if (n !== 7) scopeBeat = 0;
+  if (n === 1 || n === 2) n = n > step ? 3 : 0;              // skip HSI zoom & explanation card: go straight between free look (0) and IOS (3)
+  if (n < 4) { aspenDemo = false; if (aspenLevel.v !== ASPEN_DIM) setAspenBright(ASPEN_DIM, 0.6); }
   n = Math.max(0, Math.min(stepCount() - 1, n));
   if (n === step) return;
   const prevStep = step;
-  const wasFP = step >= 1 && step <= 8, wasMcp = step >= MCP_STEP && step <= MCP_CHAT_STEP, isMcp = n >= MCP_STEP && n <= MCP_CHAT_STEP;
-  thHold = !wasFP && (n >= 1 && n <= 7) ? performance.now() + 1700 : (!wasMcp && isMcp) ? performance.now() + 900 : 0;
-  if (step === 7 && n === 8) { nav.swRoute = [6, 4]; nav.hwRoute = [6, 5, 'h0']; }
-  else if (n !== 8) { nav.swRoute = []; nav.hwRoute = []; }
+  const wasFP = step >= 17 && step <= 24, wasMcp = step >= MCP_STEP && step <= MCP_CHAT_STEP, isMcp = n >= MCP_STEP && n <= MCP_CHAT_STEP;
+  thHold = !wasFP && (n >= 17 && n <= 23) ? performance.now() + 1700 : (!wasMcp && isMcp) ? performance.now() + 900 : 0;   // entering chapter 3: zoom onto the navigator first, card after
+  if (step === 23 && n === 24) { nav.swRoute = [6, 4]; nav.hwRoute = [6, 5, 'h0']; }
+  else if (n !== 24) { nav.swRoute = []; nav.hwRoute = []; }
   step = n;
+  clearTimeout(rainTimer);
   $('info').classList.remove('show'); $('hint').classList.remove('show');
   gsap.killTweensOf(look); gsap.killTweensOf(eyeOffT);
-  gsap.to(eyeOffT, { x: 0, y: 0, z: 0, duration: 1.4, ease: 'power2.inOut' });
+  if (n < EQ_FIRST) gsap.to(eyeOffT, { x: 0, y: 0, z: 0, duration: 1.4, ease: 'power2.inOut' });
   const view = (yaw, pitch, fov, dur = 1.4) => { look.locked = true; gsap.to(look, { tYaw: yaw, tPitch: pitch, tFov: fov, duration: dur, ease: 'power2.inOut' }); };
   if (step === 0) {
     gsap.to(look, { tFov: 66, tPitch: -0.2, tYaw: 0, duration: 1.1, ease: 'power2.inOut', onComplete: () => (look.locked = false) });
-  } else if (step >= 1 && step <= 8) {                     // flight plan on the IFD550 moving map (8 = fly back to WP4 & h0)
+  } else if (step <= 7) view(0, -0.2, 66);                 // wide cockpit (IOS, chat, benefits)
+  else if (step <= 12) view(-0.13, 0.24, 62, 1.8);         // out through the windscreen at the diagram in the sky
+  else if (step === 13) view(1.3, 0.0, 55, 1.8);           // left window
+  else if (step === 14) view(-1.3, 0.0, 55, 2.2);          // right window
+  else if (step === 15) view(0, 0.05, 52, 1.8);            // straight ahead
+  else if (step === 16) view(0, 0.1, 62, 1.6);             // summary: all three in formation ahead
+  else if (step >= 17 && step <= 24) {                     // chapter 3: the flight plan on the IFD550 moving map (24 = fly back to WP4 & h0)
     look.locked = true;
     const a = aimAt(cockpit.userData.gtn);
-    const shift = step === 8 ? 0 : -0.046;                 // center the map on step 8 when no side card is open
+    const shift = step === 24 ? 0 : -0.046;                // center the map on step 24 when no side card is open
     gsap.to(look, { tYaw: a.yaw + shift, tPitch: a.pitch - 0.004, tFov: 8.2, duration: wasFP ? 1.0 : 1.6, ease: 'power3.inOut' });
   } else if (step === RAIN_STEP || step === CLEAR_STEP) {  // wide cockpit windscreen view with rounded command card
     view(0, -0.06, 66, 1.4);
   } else if (step >= MCP_STEP && step <= MCP_LAST) {       // windscreen view (MCP Server, Toolsets, Gradio Client, Flow diagrams)
     const wasFlow = (prevStep >= FLOW_STEP && prevStep <= FLOW_LAST) || (prevStep >= FLOW2_STEP && prevStep <= FLOW2_LAST);
     view(0, 0.22, 62, (wasMcp || wasFlow) ? 0.8 : 1.6);
+  } else if (step >= EQ_FIRST) {                           // equipment: lean between the front seats and look back at the rear bench
+    look.locked = true;
+    gsap.to(eyeOffT, { x: 0.27, y: 0.13, z: 0.6, duration: 1.8, ease: 'power2.inOut' });
+    gsap.to(look, step === EQ_FIRST ? { tYaw: Math.PI, tPitch: -1.02, tFov: 62, duration: 1.8, ease: 'power2.inOut' }
+                                    : { tYaw: Math.PI, tPitch: -0.36, tFov: 46, duration: 1.2, ease: 'power2.inOut' });
   }
-  clearTimeout(rainTimer);
-  if (step === RAIN_STEP) {
+  $('hsicard').classList.toggle('show', step === 2);
+  $('ios').classList.toggle('show', step === 3);
+  $('badge-bg').classList.toggle('show', step >= 3 && step <= 5);
+  $('badge-theory').classList.toggle('show', step >= 8 && step <= 12);
+  $('badge-related').classList.toggle('show', step >= 13 && step <= 16);
+  $('badge-eq').classList.toggle('show', step >= EQ_FIRST);
+  $('ios').classList.toggle('collapse', step >= 4);
+  if (step <= 7) {
+    const want = step === 4 ? (aspenDemo ? 'bright' : 'rain') : step >= 5 ? 'clear' : null;
+    const back = (want === 'rain' || want === 'bright') && chatKey === 'clear';   // stepping back from 5: snap, don't retype
+    if (want !== chatKey) playChat(want, back);
+    if (!want) setWeather(0, 1.2);
+  } else if (step === RAIN_STEP) {
     setWeather(0, 1.0);
     playChat('rainDemo', prevStep > RAIN_STEP);
   } else if (step === CLEAR_STEP) {
@@ -3343,12 +3687,15 @@ function goStep(n) {
       if (prevStep < FLOW_RAIN_STEP) rainTimer = setTimeout(() => { if (step >= FLOW_RAIN_STEP && step < FLOW2_CLEAR_STEP) setWeather(1, 2.0); }, 350);
       else setWeather(1, 1.2);
     } else if (step >= FLOW2_CLEAR_STEP && step <= FLOW2_LAST) {
-      if (prevStep < FLOW2_CLEAR_STEP) rainTimer = setTimeout(() => { if (step >= FLOW2_CLEAR_STEP) setWeather(0, 2.2); }, 350);
+      if (prevStep < FLOW2_CLEAR_STEP) rainTimer = setTimeout(() => { if (step >= FLOW2_CLEAR_STEP && step <= FLOW2_LAST) setWeather(0, 2.2); }, 350);
       else setWeather(0, 1.2);
     } else {
       setWeather(0, 1.2);
     }
   }
+  $('chat').classList.toggle('docked', step >= 6 && step <= 7);
+  if (step === 4 && aspenDemo) aspenBeat(true);                    // came back from 5 into the brightness beat
+  syncScopeUI();
   showChapter2();
 }
 let wheelLock = 0, wheelAcc = 0, wheelLast = 0;
@@ -3391,6 +3738,15 @@ function unfocus() {
   gsap.to(look, { tFov: 66, duration: 1, ease: 'power2.inOut', onComplete: () => (look.locked = false) });
 }
 $('close').addEventListener('click', unfocus);
+const setSlideNav = (open) => {
+  $('slide-nav').classList.toggle('open', open);
+  $('slide-tab').setAttribute('aria-expanded', String(open));
+};
+$('slide-tab').addEventListener('click', (e) => { e.stopPropagation(); setSlideNav(!$('slide-nav').classList.contains('open')); });
+$('slide-close').addEventListener('click', (e) => { e.stopPropagation(); setSlideNav(false); });
+$('slide-nav').addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+$('slide-nav').addEventListener('click', (e) => e.stopPropagation());
+addEventListener('click', () => { if ($('slide-nav').classList.contains('open')) setSlideNav(false); });
 addEventListener('keydown', (e) => {
   const next = ['PageDown', 'ArrowRight', 'ArrowDown', ' ', 'Enter'].includes(e.key), prev = ['PageUp', 'ArrowLeft', 'ArrowUp', 'Backspace'].includes(e.key);
   if (next || prev) {
@@ -3398,8 +3754,12 @@ addEventListener('keydown', (e) => {
     if (state === 'intro' && next) startTransition(); else goStep(step + (next ? 1 : -1));
     return;
   }
-  if (e.key === 'Escape') { unfocus(); goStep(0); }
+  if (e.key === 'Escape') {
+    if ($('slide-nav').classList.contains('open')) { setSlideNav(false); return; }
+    unfocus(); goStep(0);
+  }
   if (e.key === 'e' || e.key === 'E') setFx(!fxOn);
+  if (e.key === 'h' || e.key === 'H') setEqVariant(eqVariant === 'A' ? 'B' : 'A');   // equipment: notebook or LCD + Raspberry Pi
   if (e.key === 'r' || e.key === 'R') location.reload();
 });
 
@@ -3432,7 +3792,7 @@ function frame() {
   updateLightning(dt);
   animateChapter2(dt, t);
   animateChapter3(dt, t);
-  if (cockpit.visible) { animateNav(dt, t); }
+  if (cockpit.visible) { animateNav(dt, t); animateEquip(dt, t); }
   if (rain.visible) {
     for (let i = 0; i < RAIN_N; i++) {
       const o = i * 6, dz = 70 * dt, dy = -6 * dt;
@@ -3484,7 +3844,7 @@ function frame() {
       camera.position.addScaledVector(new V3(0, 1, 0).applyQuaternion(camera.quaternion), sway.y * 0.008);
       $('ios').style.translate = `${-sway.x * 14}px ${sway.y * 8}px`;
       $('hsicard').style.translate = `${-sway.x * 12}px ${sway.y * 7}px`;
-      for (const id of ['chat', 'benL', 'benR', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'paper', 'compare', 'eq']) $(id).style.translate = `${-sway.x * 12}px ${sway.y * 7}px`;
+      for (const id of ['chat', 'benL', 'benR', 'scope-hw', 'scope-sw', 'scope-fn', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'paper', 'compare', 'eq']) $(id).style.translate = `${-sway.x * 12}px ${sway.y * 7}px`;
     }
     if (Math.abs(camera.fov - look.fov) > 0.01) { camera.fov = look.fov; camera.updateProjectionMatrix(); }
     for (const s of shafts) s.children[0].material.opacity = 0.045 + Math.sin(t * 0.8 + s.userData.phase) * 0.015;
@@ -3497,7 +3857,7 @@ function frame() {
       drawAspen(lead.rotation.x * 4 + 0.035, lead.rotation.z * 4, 165 + Math.sin(t * 0.7) * 2.5,
                 8500 + lead.position.y * 40, 48 + Math.sin(t * 0.2) * 3);
     }
-    const h = cockpit.userData.hsi.userData.hsi, demo = false;
+    const h = cockpit.userData.hsi.userData.hsi, demo = step === 2;
     hsiClock = demo ? hsiClock + dt : 0;
     const tgt = hsiTarget(demo), f = 1 - Math.exp(-dt * 6);
     for (const key of ['hdg', 'crs', 'bug', 'dev']) hsiNow[key] += (tgt[key] - hsiNow[key]) * f;
@@ -3522,10 +3882,10 @@ function frame() {
 }
 
 // ======================= equipment on the rear bench: lifted one at a time, like picking an item in a game =======================
-const EQ_FIRST = 25;                                        // overview step; items follow at 26..30
-let eqVariant = 'B';                                        // B (default): LCD + Raspberry Pi 3 Model A+, A: second notebook runs the Aspen screen
+const EQ_FIRST = 50;                                        // overview step; items follow at 51..55 (variant A) or 51..54 (variant B)
+let eqVariant = 'A';                                        // A (default): second notebook runs the Aspen screen, B: LCD + Raspberry Pi 3 Model A+
 const EQ = (() => {
-  const root = new THREE.Group(); root.visible = false; cockpit.add(root);
+  const root = new THREE.Group(); cockpit.add(root);
   const Ms = (c, r = 0.5, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
   const box = (w, h, d, mat, x = 0, y = 0, z = 0, parent) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.18), mat); m.position.set(x, y, z); parent.add(m); return m; };
   const plane = (w, h, mat, x, y, z, parent, rx = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.x = rx; parent.add(m); return m; };
@@ -3775,7 +4135,7 @@ const EQ_TEXT = {
 const eqItems = () => EQ.ITEMS.filter((it) => !(eqVariant === 'B' && it.key === 'esp'));   // variant B has no ESP32-C3
 function eqCard() {
   const el = $('eq'); if (!el) return;
-  const on = step >= EQ_FIRST && step < mcpStep();
+  const on = step >= EQ_FIRST;
   el.classList.toggle('show', on);
   if (!on) return;
   const list = eqItems(), idx = step - EQ_FIRST - 1, it = list[idx];
@@ -3785,13 +4145,7 @@ function eqCard() {
   $('eq-body').textContent = key ? EQ_TEXT[key][1] : 'อุปกรณ์ทั้งหมดวางอยู่บนเบาะหลัง เลื่อนเพื่อดูทีละชิ้น';
   $('eq-var').textContent = eqVariant === 'A' ? 'แบบ A · โน้ตบุ๊ก  —  กด H เพื่อสลับ' : 'แบบ B · Raspberry Pi  —  กด H เพื่อสลับ';
 }
-function setEqVariant(v) {
-  const onMcp = step === mcpStep();
-  eqVariant = v;
-  if (onMcp) { step = mcpStep(); showChapter2(); return; }
-  if (step >= stepCount()) goStep(stepCount() - 1);
-  eqCard();
-}
+function setEqVariant(v) { eqVariant = v; if (step >= stepCount()) goStep(stepCount() - 1); eqCard(); }
 function renderChaseView(t) {                              // X-Plane style external view of the aircraft we are sitting in
   const ext = lead.userData.exteriorOnly, propMat = lead.userData.prop.children[0].material, op = propMat.opacity;
   const a = Math.sin(t * 0.12) * 0.35;                       // slow drift around the tail, like a hand-held chase view
@@ -3807,7 +4161,7 @@ function animateEquip(dt, t) {
   }
   EQ.ITEMS[1].obj = eqVariant === 'A' ? EQ.nb2 : EQ.lcd;
   EQ.nb2.visible = eqVariant === 'A'; EQ.lcd.visible = eqVariant === 'B';
-  const list = eqItems(), inEq = step >= EQ_FIRST && step < mcpStep(), pickIt = inEq ? list[step - EQ_FIRST - 1] : null, pick = pickIt ? 1 : -1, f = 1 - Math.exp(-dt * 4);
+  const list = eqItems(), inEq = step >= EQ_FIRST, pickIt = inEq ? list[step - EQ_FIRST - 1] : null, pick = pickIt ? 1 : -1, f = 1 - Math.exp(-dt * 4);
   EQ.esp.visible = eqVariant === 'A';
   EQ.k += ((inEq ? 1 : 0) - EQ.k) * f;
   EQ.spot.intensity = 3.5 * EQ.k; EQ.fill.intensity = 1.2 * EQ.k;
