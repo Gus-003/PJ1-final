@@ -391,7 +391,7 @@
   .sec-badge.show { opacity: 1; transform: translateY(0) scale(1);
     transition: opacity .45s ease .18s, transform .5s cubic-bezier(.2,.9,.25,1.08) .18s; }
   /* ---------- iPad-style Slide Over page navigator ---------- */
-  #slide-nav { --nav-w: 280px; position: fixed; top: 50%; right: 0; z-index: 22;
+  #slide-nav { --nav-w: 304px; position: fixed; top: 50%; right: 0; z-index: 22;
     display: flex; align-items: center; pointer-events: none;
     transform: translate(var(--nav-w), -50%);
     transition: transform .48s cubic-bezier(.22, 1, .36, 1); }
@@ -415,9 +415,9 @@
   #slide-tab:hover svg { transform: scale(1.45) translateX(-1px); opacity: 1; }
   #slide-nav.open #slide-tab svg { transform: rotate(180deg) scale(1.25); opacity: .95; }
   #slide-nav.open #slide-tab:hover svg { transform: rotate(180deg) scale(1.45) translateX(-1px); opacity: 1; }
-  #slide-panel { width: var(--nav-w); height: min(520px, 76vh); padding: 20px 18px;
+  #slide-panel { width: var(--nav-w); height: min(600px, 82vh); padding: 18px 16px;
     border-radius: 20px 0 0 20px; border-right: 0;
-    background: linear-gradient(145deg, rgba(32,48,86,.74), rgba(10,20,44,.86));
+    background: linear-gradient(145deg, rgba(32,48,86,.78), rgba(10,20,44,.9));
     display: flex; flex-direction: column; opacity: 0; pointer-events: none;
     transition: opacity .35s ease; }
   #slide-nav.open #slide-panel { opacity: 1; pointer-events: auto; }
@@ -428,10 +428,41 @@
   #slide-close { background: none; border: 0; color: rgba(255,255,255,.75); font-size: 22px; line-height: 1;
     cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background .2s, color .2s; }
   #slide-close:hover { background: rgba(255,255,255,.12); color: #fff; }
-  #slide-body { flex: 1; margin-top: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-  #slide-body .sn-empty { margin: auto; text-align: center; padding: 18px 14px; border-radius: 12px;
-    border: 1px dashed rgba(255,255,255,.22); background: rgba(255,255,255,.04);
-    font-size: 13px; line-height: 1.65; color: rgba(255,255,255,.68); font-weight: 300; }
+  #slide-body { flex: 1; margin-top: 12px; padding-right: 4px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+    scrollbar-width: thin; scrollbar-color: rgba(180,210,255,.32) transparent; }
+  #slide-body::-webkit-scrollbar { width: 5px; }
+  #slide-body::-webkit-scrollbar-thumb { background: rgba(180,210,255,.32); border-radius: 999px; }
+  .sn-group { display: flex; flex-direction: column; gap: 3px; }
+  .sn-ch { width: 100%; display: flex; align-items: center; gap: 9px; text-align: left; cursor: pointer;
+    padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.05); color: #eef5ff; font-family: 'Prompt', sans-serif;
+    font-size: 13.5px; font-weight: 600; line-height: 1.3; transition: background .2s, border-color .2s, transform .2s; }
+  .sn-ch:hover { background: rgba(130,185,255,.18); border-color: rgba(190,225,255,.4); }
+  .sn-ch.active { background: rgba(110,175,255,.26); border-color: rgba(180,220,255,.72);
+    box-shadow: 0 0 16px rgba(120,180,255,.22); color: #fff; }
+  .sn-ch .sn-no { flex: none; min-width: 24px; height: 22px; display: grid; place-items: center; border-radius: 6px;
+    font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    background: rgba(214,232,255,.14); color: var(--gold); }
+  .sn-ch.active .sn-no { background: rgba(150,205,255,.35); color: #fff; }
+  .sn-subs { display: flex; flex-direction: column; gap: 2px; margin-left: 14px; padding-left: 10px;
+    border-left: 1px solid rgba(200,225,255,.18); }
+  .sn-sub { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer;
+    padding: 5px 8px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+    color: rgba(226,238,255,.8); font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 400; line-height: 1.35;
+    transition: background .18s, border-color .18s, color .18s; }
+  .sn-sub:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .sn-sub.active { background: rgba(130,190,255,.22); border-color: rgba(180,220,255,.55); color: #fff; font-weight: 500; }
+  .sn-sub .sn-code { flex: none; min-width: 26px; font-family: 'Rajdhani', sans-serif; font-size: 12.5px; font-weight: 700;
+    letter-spacing: .04em; color: var(--gold); opacity: .88; }
+  .sn-sub.active .sn-code { color: #fff; opacity: 1; }
+  #page-num { position: fixed; right: 18px; bottom: 14px; z-index: 21; padding: 6px 14px; border-radius: 999px;
+    font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .14em; color: #fff;
+    cursor: pointer; opacity: 0; pointer-events: none;
+    transition: opacity .4s ease, transform .22s ease, box-shadow .22s ease; }
+  #page-num.show { opacity: .86; pointer-events: auto; }
+  #page-num:hover { opacity: 1; transform: translateY(-1px);
+    box-shadow: 0 0 22px rgba(150,200,255,.5), inset 0 1px 0 rgba(255,255,255,.75); }
+  #page-num .pn-sep, #page-num .pn-tot { opacity: .6; font-weight: 600; margin-left: 3px; }
   #err { position: fixed; inset: auto 20px 20px 20px; z-index: 40; padding: 14px; display: none;
     background: rgba(120, 0, 0, .8); border-radius: 10px; font: 13px monospace; white-space: pre-wrap; }
 </style>
@@ -684,11 +715,10 @@
       <div><div class="sn-tag">SLIDE OVER</div><h3>เลือกหน้า</h3></div>
       <button id="slide-close" type="button" aria-label="ปิด">×</button>
     </div>
-    <div id="slide-body">
-      <div class="sn-empty">พื้นที่สำหรับรายการเลขหน้า<br>(พร้อมเชื่อมต่อในขั้นถัดไป)</div>
-    </div>
+    <div id="slide-body"></div>
   </div>
 </aside>
+<button id="page-num" class="glass" type="button" aria-label="เลขหน้า · คลิกเพื่อเปิดแถบเลือกหน้า"><span id="page-cur">1</span><span class="pn-sep">/</span><span class="pn-tot">10</span></button>
 <div id="err"></div>
 
 <script type="module">
@@ -3431,6 +3461,7 @@ function startTransition() {
       enterCockpitView();          // guarantee the swap even if a frame was skipped
       state = 'cockpit';
       look.yaw = look.tYaw = 0; look.pitch = look.tPitch = -0.2; look.fov = look.tFov = 66;
+      $('page-num').classList.add('show'); updateSlideNav();
       $('hint').classList.add('show');
       setTimeout(() => $('hint').classList.remove('show'), 7000);
     } });
@@ -3442,7 +3473,8 @@ function startOutro() {
   if (state !== 'cockpit') return;
   state = 'outro';
   scopeBeat = 0; clearTimeout(ppTimer); clearTimeout(rainTimer); ppActive = false;
-  for (const id of ['eq', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'hsicard', 'ios', 'badge-bg', 'badge-obj', 'badge-scope', 'badge-theory', 'badge-related', 'badge-plan', 'badge-progress', 'badge-arch', 'badge-eq', 'scope-hw', 'scope-sw', 'scope-fn', 'chat', 'benL', 'benR', 'paper', 'pp-note', 'pp-hud', 'compare', 'hint', 'info']) $(id).classList.remove('show');
+  for (const id of ['eq', 'th', 'mcp-board', 'ag-chat', 'mcp-flow', 'hsicard', 'ios', 'badge-bg', 'badge-obj', 'badge-scope', 'badge-theory', 'badge-related', 'badge-plan', 'badge-progress', 'badge-arch', 'badge-eq', 'scope-hw', 'scope-sw', 'scope-fn', 'chat', 'benL', 'benR', 'paper', 'pp-note', 'pp-hud', 'compare', 'hint', 'info', 'page-num']) $(id).classList.remove('show');
+  setSlideNav(false);
   $('chat').classList.remove('shrink');
   gsap.killTweensOf(look); gsap.killTweensOf(eyeOffT);
   const turn = { k: 0 }, y0 = look.yaw, p0 = look.pitch, f0 = look.fov, e0 = eyeOff.clone();
@@ -3615,22 +3647,27 @@ function aspenBeat(on) {                                  // frame the Aspen and
                    : { tYaw: 0, tPitch: -0.2, tFov: 66, duration: 1.1, ease: 'power2.inOut' });
   $('chat').classList.toggle('docked', on);
 }
-function goStep(n) {
+function goStep(n, direct = false) {
   if (state !== 'cockpit') return;
-  if (n > stepCount() - 1 && step === stepCount() - 1) { startOutro(); return; }   // scrolling past the last item ends the tour
-  // between the rain (4) and the clear-up (5) there is one extra beat: the AI turns the Aspen display up (same step number)
-  if (step === 4 && n === 5 && !aspenDemo) { aspenDemo = true; aspenBeat(true); playChat('bright'); return; }
-  if (step === 4 && n === 3 && aspenDemo) { aspenDemo = false; aspenBeat(false); playChat('rain', true); return; }   // instant replay of 'rain' dims it again
-  if (step === 5 && n === 4) aspenDemo = true;
-  // between benefits (7) and chapter 2 (8): 3 scope beats (1=HW, 2=SW, 3=FN) on step 7
-  if (step === 7 && n === 8 && scopeBeat < 3) { scopeBeat++; syncScopeUI(true); return; }
-  if (step === 7 && n === 6 && scopeBeat > 0) { scopeBeat--; syncScopeUI(true); return; }
-  if (step === 8 && n === 7) scopeBeat = 3;
-  if (n !== 7) scopeBeat = 0;
-  if (n === 1 || n === 2) n = n > step ? 3 : 0;              // skip HSI zoom & explanation card: go straight between free look (0) and IOS (3)
-  if (n < 4) { aspenDemo = false; if (aspenLevel.v !== ASPEN_DIM) setAspenBright(ASPEN_DIM, 0.6); }
+  if (!direct) {
+    if (n > stepCount() - 1 && step === stepCount() - 1) { startOutro(); return; }   // scrolling past the last item ends the tour
+    // between the rain (4) and the clear-up (5) there is one extra beat: the AI turns the Aspen display up (same step number)
+    if (step === 4 && n === 5 && !aspenDemo) { aspenDemo = true; aspenBeat(true); playChat('bright'); updateSlideNav(); return; }
+    if (step === 4 && n === 3 && aspenDemo) { aspenDemo = false; aspenBeat(false); playChat('rain', true); updateSlideNav(); return; }   // instant replay of 'rain' dims it again
+    if (step === 5 && n === 4) aspenDemo = true;
+    // between benefits (7) and chapter 2 (8): 3 scope beats (1=HW, 2=SW, 3=FN) on step 7
+    if (step === 7 && n === 8 && scopeBeat < 3) { scopeBeat++; syncScopeUI(true); updateSlideNav(); return; }
+    if (step === 7 && n === 6 && scopeBeat > 0) { scopeBeat--; syncScopeUI(true); updateSlideNav(); return; }
+    if (step === 8 && n === 7) scopeBeat = 3;
+    if (n !== 7) scopeBeat = 0;
+    if (n === 1 || n === 2) n = n > step ? 3 : 0;              // skip HSI zoom & explanation card: go straight between free look (0) and IOS (3)
+  } else {
+    if (n !== 7) scopeBeat = 0;
+    if (n !== 4) aspenDemo = false;
+  }
+  if (n < 4 || (direct && n >= 8)) { aspenDemo = false; if (aspenLevel.v !== ASPEN_DIM) setAspenBright(ASPEN_DIM, 0.6); }
   n = Math.max(0, Math.min(stepCount() - 1, n));
-  if (n === step) return;
+  if (!direct && n === step) return;
   const prevStep = step;
   const wasFP = step >= 17 && step <= 24, wasMcp = step >= MCP_STEP && step <= MCP_CHAT_STEP, isMcp = n >= MCP_STEP && n <= MCP_CHAT_STEP;
   thHold = !wasFP && (n >= 17 && n <= 23) ? performance.now() + 1700 : (!wasMcp && isMcp) ? performance.now() + 900 : 0;   // entering chapter 3: zoom onto the navigator first, card after
@@ -3678,7 +3715,7 @@ function goStep(n) {
   $('ios').classList.toggle('collapse', step >= 4);
   if (step <= 7) {
     const want = step === 4 ? (aspenDemo ? 'bright' : 'rain') : step >= 5 ? 'clear' : null;
-    const back = (want === 'rain' || want === 'bright') && chatKey === 'clear';   // stepping back from 5: snap, don't retype
+    const back = direct || ((want === 'rain' || want === 'bright') && chatKey === 'clear');   // stepping back from 5 or direct jump: snap, don't retype
     if (want !== chatKey) playChat(want, back);
     if (!want) setWeather(0, 1.2);
   } else if (step === RAIN_STEP) {
@@ -3701,8 +3738,9 @@ function goStep(n) {
   }
   $('chat').classList.toggle('docked', step >= 6 && step <= 7);
   if (step === 4 && aspenDemo) aspenBeat(true);                    // came back from 5 into the brightness beat
-  syncScopeUI();
+  syncScopeUI(direct && step === 7);
   showChapter2();
+  updateSlideNav();
 }
 let wheelLock = 0, wheelAcc = 0, wheelLast = 0;
 addEventListener('wheel', (e) => {
@@ -3744,11 +3782,124 @@ function unfocus() {
   gsap.to(look, { tFov: 66, duration: 1, ease: 'power2.inOut', onComplete: () => (look.locked = false) });
 }
 $('close').addEventListener('click', unfocus);
+const NAV_GROUPS = [
+  { ch: 1, title: 'หน้าหลัก · ห้องนักบิน', step: 0, match: () => step === 0, items: [] },
+  { ch: 2, title: 'ความสำคัญและความเป็นมา', step: 3, match: () => step >= 3 && step <= 5, items: [
+    { code: '2.1', label: 'หน้าจอ IOS แบบเดิม', step: 3, match: () => step === 3 },
+    { code: '2.2', label: 'สั่งงานด้วยแชท (ฝนตก)', step: 4, aspen: false, match: () => step === 4 && !aspenDemo },
+    { code: '2.3', label: 'ปรับความสว่างจอ Aspen', step: 4, aspen: true, match: () => step === 4 && aspenDemo },
+    { code: '2.4', label: 'ปรับอากาศกลับมาปกติ', step: 5, match: () => step === 5 },
+  ] },
+  { ch: 3, title: 'วัตถุประสงค์', step: 6, match: () => (step === 6) || (step === 7 && scopeBeat === 0), items: [
+    { code: '3.1', label: 'ผู้ใช้งานได้อะไร', step: 6, match: () => step === 6 },
+    { code: '3.2', label: 'ผู้ผลิตได้อะไร', step: 7, scope: 0, match: () => step === 7 && scopeBeat === 0 },
+  ] },
+  { ch: 4, title: 'ขอบเขตของการศึกษา', step: 7, scope: 1, match: () => step === 7 && scopeBeat > 0, items: [
+    { code: '4.1', label: 'ด้านฮาร์ดแวร์', step: 7, scope: 1, match: () => step === 7 && scopeBeat === 1 },
+    { code: '4.2', label: 'ด้านซอฟต์แวร์', step: 7, scope: 2, match: () => step === 7 && scopeBeat === 2 },
+    { code: '4.3', label: 'ด้านฟังก์ชันการทำงาน', step: 7, scope: 3, match: () => step === 7 && scopeBeat === 3 },
+  ] },
+  { ch: 5, title: 'ทฤษฎีที่เกี่ยวข้อง', step: 8, match: () => step >= 8 && step <= 12, items: [
+    { code: '5.1', label: 'LLM · โมเดลภาษาขนาดใหญ่', step: 8, match: () => step === 8 },
+    { code: '5.2', label: 'Model Context Protocol', step: 9, match: () => step === 9 },
+    { code: '5.3', label: 'ReAct · คิดแล้วทำ', step: 10, match: () => step === 10 },
+    { code: '5.4', label: 'X-Plane 12', step: 11, match: () => step === 11 },
+    { code: '5.5', label: 'ควบคุมอุปกรณ์และความปลอดภัย', step: 12, match: () => step === 12 },
+  ] },
+  { ch: 6, title: 'ผลงานที่เกี่ยวข้อง', step: 13, match: () => step >= 13 && step <= 16, items: [
+    { code: '6.1', label: 'LeRAAT (2025)', step: 13, match: () => step === 13 },
+    { code: '6.2', label: 'IoT-MCP (2025)', step: 14, match: () => step === 14 },
+    { code: '6.3', label: 'Hou et al. (2025)', step: 15, match: () => step === 15 },
+    { code: '6.4', label: 'ตารางเปรียบเทียบผลงาน', step: 16, match: () => step === 16 },
+  ] },
+  { ch: 7, title: 'แผนการดำเนินงาน', step: 17, match: () => step >= 17 && step <= 24, items: [
+    { code: '7.1', label: 'Flight Plan (WP1–WP7)', step: 17, match: () => step >= 17 && step <= 23 },
+    { code: '7.2', label: 'สถานะปัจจุบัน (กลับ WP4)', step: 24, match: () => step === 24 },
+  ] },
+  { ch: 8, title: 'ความคืบหน้าของโครงงาน', step: 25, match: () => step >= MCP_STEP && step <= MCP_CHAT_STEP, items: [
+    { code: '8.1', label: 'MCP Server คืออะไร?', step: 25, match: () => step === 25 },
+    { code: '8.2', label: 'ชุดเครื่องมือใน MCP (1–5)', step: 26, match: () => step === 26 },
+    { code: '8.3', label: 'ชุดเครื่องมือใน MCP (6–10)', step: 27, match: () => step === 27 },
+    { code: '8.4', label: 'MCP Client (Gradio)', step: 28, match: () => step === 28 },
+    { code: '8.5', label: 'ตัวอย่างหน้าจอ Gradio Chat', step: 29, match: () => step === 29 },
+  ] },
+  { ch: 9, title: 'โครงสร้างการทำงานของระบบ', step: 30, match: () => step >= RAIN_STEP && step <= MCP_LAST, items: [
+    { code: '9.1', label: 'รอบ 1 · พิมพ์คำสั่งฝนตก', step: 30, match: () => step === 30 },
+    { code: '9.2', label: 'รอบ 1 · Flow การทำงาน', step: 31, match: () => step >= FLOW_STEP && step <= FLOW_LAST },
+    { code: '9.3', label: 'รอบ 2 · ปรับอากาศปกติ', step: 40, match: () => step === 40 },
+    { code: '9.4', label: 'รอบ 2 · Flow การทำงาน', step: 41, match: () => step >= FLOW2_STEP && step <= FLOW2_LAST },
+  ] },
+  { ch: 10, title: 'อุปกรณ์ที่ใช้ในโครงงาน', step: 50, match: () => step >= EQ_FIRST, items: [
+    { code: '10.1', label: 'ภาพรวมอุปกรณ์บนเบาะหลัง', step: 50, match: () => step === EQ_FIRST },
+    { code: '10.2', label: 'ดูอุปกรณ์ทีละชิ้น', step: 51, match: () => step > EQ_FIRST },
+  ] },
+];
+const navChBtns = [], navSubBtns = [];
+function jumpTo(target) {
+  if (state === 'intro') {
+    $('intro').classList.remove('show');
+    wingman.visible = false;
+    enterCockpitView();
+    state = 'cockpit';
+    camera.position.copy(EYE);
+    look.yaw = look.tYaw = 0; look.pitch = look.tPitch = -0.2; look.fov = look.tFov = 66;
+    camera.fov = 66; camera.updateProjectionMatrix();
+    $('page-num').classList.add('show');
+  }
+  if (state !== 'cockpit') return;
+  aspenDemo = !!target.aspen;
+  scopeBeat = target.scope ?? 0;
+  goStep(target.step, true);
+  setSlideNav(false);
+}
+(() => {
+  const body = $('slide-body');
+  body.innerHTML = '';
+  for (const g of NAV_GROUPS) {
+    const wrap = document.createElement('div'); wrap.className = 'sn-group';
+    const chBtn = document.createElement('button'); chBtn.type = 'button'; chBtn.className = 'sn-ch';
+    chBtn.innerHTML = `<span class="sn-no">${String(g.ch).padStart(2, '0')}</span><span>${g.title}</span>`;
+    chBtn.addEventListener('click', () => jumpTo(g));
+    wrap.appendChild(chBtn); navChBtns.push({ el: chBtn, g });
+    if (g.items.length) {
+      const subs = document.createElement('div'); subs.className = 'sn-subs';
+      for (const it of g.items) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'sn-sub';
+        b.innerHTML = `<span class="sn-code">${it.code}</span><span>${it.label}</span>`;
+        b.addEventListener('click', () => jumpTo(it));
+        subs.appendChild(b); navSubBtns.push({ el: b, it });
+      }
+      wrap.appendChild(subs);
+    }
+    body.appendChild(wrap);
+  }
+})();
+function updateSlideNav() {
+  let code = '1';
+  for (const { el, g } of navChBtns) {
+    const on = g.match();
+    el.classList.toggle('active', on);
+    if (on) code = String(g.ch);
+  }
+  for (const { el, it } of navSubBtns) {
+    const on = it.match();
+    el.classList.toggle('active', on);
+    if (on) code = it.code;
+  }
+  const cur = $('page-cur');
+  if (cur) cur.textContent = code;
+}
 const setSlideNav = (open) => {
   $('slide-nav').classList.toggle('open', open);
   $('slide-tab').setAttribute('aria-expanded', String(open));
+  if (open) {
+    updateSlideNav();
+    const act = $('slide-body').querySelector('.sn-sub.active, .sn-ch.active');
+    if (act) act.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
 };
 $('slide-tab').addEventListener('click', (e) => { e.stopPropagation(); setSlideNav(!$('slide-nav').classList.contains('open')); });
+$('page-num').addEventListener('click', (e) => { e.stopPropagation(); setSlideNav(!$('slide-nav').classList.contains('open')); });
 $('slide-close').addEventListener('click', (e) => { e.stopPropagation(); setSlideNav(false); });
 $('slide-nav').addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
 $('slide-nav').addEventListener('click', (e) => e.stopPropagation());
@@ -4218,6 +4369,7 @@ setTimeout(() => {
       if (!isNaN(fv)) look.fov = look.tFov = fv;
       state = 'cockpit'; wingman.visible = false; enterCockpitView();
       camera.fov = 66; camera.updateProjectionMatrix();
+      $('page-num').classList.add('show'); updateSlideNav();
     } else {
       $('intro').classList.add('show');
       if (DEBUG === 'auto') setTimeout(startTransition, 1500);
