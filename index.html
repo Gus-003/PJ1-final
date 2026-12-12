@@ -267,23 +267,23 @@
   #mcp-dir { position: fixed; left: 50%; top: 41%; z-index: 17; width: min(860px, 90vw); padding: 18px 22px 20px;
     transform: translate(-50%, -50%) scale(.92); opacity: 0; pointer-events: none;
     transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1.08);
-    background: linear-gradient(140deg, rgba(20,34,70,.72), rgba(10,16,38,.86));
-    border-color: rgba(138,255,200,.58);
-    box-shadow: 0 14px 48px rgba(0,0,0,.44), 0 0 28px rgba(138,255,200,.22), inset 0 1px 0 rgba(255,255,255,.5); }
+    background: linear-gradient(140deg, rgba(30,40,80,.68), rgba(10,14,36,.82));
+    border-color: var(--edge);
+    box-shadow: 0 14px 48px rgba(0,0,0,.44), 0 0 26px rgba(190,215,255,.18), inset 0 1px 0 rgba(255,255,255,.55); }
   #mcp-dir.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   #mcp-dir .dir-root { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
     padding: 10px 14px; border-radius: 12px;
-    background: rgba(138,255,200,.14); border: 1px solid rgba(138,255,200,.52); }
-  #mcp-dir .dir-ico { width: 22px; height: 22px; flex: none; stroke: #8affc8; fill: rgba(138,255,200,.16);
+    background: rgba(214,232,255,.12); border: 1px solid rgba(214,232,255,.4); }
+  #mcp-dir .dir-ico { width: 22px; height: 22px; flex: none; stroke: var(--gold); fill: rgba(214,232,255,.16);
     stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   #mcp-dir .dir-root-name { font-family: 'Rajdhani', monospace; font-size: 22px; font-weight: 700;
-    letter-spacing: .04em; color: #8affc8; }
-  #mcp-dir .dir-root-sub { font-size: 14px; font-weight: 400; color: #eef7ff;
-    padding: 3px 11px; border-radius: 999px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); }
+    letter-spacing: .04em; color: #fff; }
+  #mcp-dir .dir-root-sub { font-size: 14px; font-weight: 400; color: var(--gold);
+    padding: 3px 11px; border-radius: 999px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.2); }
   #mcp-dir .dir-tree { margin: 10px 0 0 22px; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; position: relative; }
   #mcp-dir .dir-row { position: relative; display: grid; grid-template-columns: 158px 1fr; align-items: center; gap: 14px;
     padding: 10px 14px; border-radius: 11px;
-    background: rgba(255,255,255,.06); border: 1px solid rgba(138,255,200,.26);
+    background: rgba(255,255,255,.06); border: 1px solid rgba(214,232,255,.24);
     opacity: 0; transform: translateX(-10px); transition: opacity .42s ease, transform .48s cubic-bezier(.2,.9,.25,1.08); }
   #mcp-dir.show .dir-row { opacity: 1; transform: none; }
   #mcp-dir.show .dir-row:nth-child(1) { transition-delay: .12s; }
@@ -291,18 +291,18 @@
   #mcp-dir.show .dir-row:nth-child(3) { transition-delay: .32s; }
   #mcp-dir.show .dir-row:nth-child(4) { transition-delay: .42s; }
   #mcp-dir .dir-row::before { content: ""; position: absolute; left: -22px; top: 50%; width: 22px; height: 2px;
-    background: rgba(138,255,200,.55); }
+    background: rgba(214,232,255,.5); }
   #mcp-dir .dir-row::after { content: ""; position: absolute; left: -22px; top: -11px; bottom: -11px; width: 2px;
-    background: rgba(138,255,200,.55); }
+    background: rgba(214,232,255,.5); }
   #mcp-dir .dir-row:first-child::after { top: -10px; }
   #mcp-dir .dir-row:last-child::after { bottom: 50%; }
   #mcp-dir .dir-folder { display: flex; align-items: center; gap: 8px; font-family: 'Rajdhani', monospace;
-    font-size: 18px; font-weight: 700; letter-spacing: .03em; color: #b8ffe0; white-space: nowrap; }
-  #mcp-dir .dir-folder svg { width: 17px; height: 17px; flex: none; stroke: #8affc8; fill: rgba(138,255,200,.14);
+    font-size: 18px; font-weight: 700; letter-spacing: .03em; color: #fff; white-space: nowrap; }
+  #mcp-dir .dir-folder svg { width: 17px; height: 17px; flex: none; stroke: var(--gold); fill: rgba(214,232,255,.14);
     stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  #mcp-dir .dir-desc { font-size: 14px; font-weight: 300; line-height: 1.48; color: rgba(235,244,255,.94); }
-  #mcp-dir .dir-desc code { font-family: 'Rajdhani', monospace; font-size: 14.5px; font-weight: 600; color: #8affc8;
-    padding: 1px 6px; border-radius: 5px; background: rgba(138,255,200,.12); }
+  #mcp-dir .dir-desc { font-size: 14px; font-weight: 300; line-height: 1.48; color: #fff; }
+  #mcp-dir .dir-desc code { font-family: 'Rajdhani', monospace; font-size: 14.5px; font-weight: 600; color: var(--gold);
+    padding: 1px 6px; border-radius: 5px; background: rgba(214,232,255,.14); }
   @media (max-width: 680px) {
     #mcp-dir .dir-row { grid-template-columns: 1fr; gap: 4px; }
   }
@@ -3297,7 +3297,7 @@ function showChapter2() {
   showChapter3();
   // cards
   const mcpCards = {
-    [MCP_STEP]: ['MODEL CONTEXT PROTOCOL · MCP SERVER', 'MCP Server คืออะไร?',
+    [MCP_STEP]: ['MODEL CONTEXT PROTOCOL · MCP SERVER', 'MCP Server',
       'ตัวกลางที่รวมชุดคำสั่ง (<b>Tools</b>) ให้ <b>AI</b> เรียกใช้งานได้ตามมาตรฐาน <b>MCP</b><br>ทำหน้าที่รับคำสั่งจากโมเดล ไปควบคุม <b>X-Plane 12</b> และ<b>ฮาร์ดแวร์จริง</b> แล้วส่งผลลัพธ์กลับอย่างปลอดภัย',
       MCP_ICON],
     [MCP_STEP + 1]: ['MCP TOOLSETS · 1 / 2', 'ชุดเครื่องมือใน MCP', 'หมวด 1–5 จากทั้งหมด 10 หมวด', MCP_ICON],
@@ -3892,7 +3892,7 @@ const NAV_GROUPS = [
     { code: '7.2', label: 'สถานะปัจจุบัน (กลับ WP4)', step: 24, match: () => step === 24 },
   ] },
   { ch: 8, title: 'ความคืบหน้าของโครงงาน', step: 25, match: () => step >= MCP_STEP && step <= MCP_CHAT_STEP, items: [
-    { code: '8.1', label: 'MCP Server คืออะไร?', step: 25, match: () => step === 25 },
+    { code: '8.1', label: 'MCP Server', step: 25, match: () => step === 25 },
     { code: '8.2', label: 'ชุดเครื่องมือใน MCP (1–5)', step: 26, match: () => step === 26 },
     { code: '8.3', label: 'ชุดเครื่องมือใน MCP (6–10)', step: 27, match: () => step === 27 },
     { code: '8.4', label: 'MCP Client (Gradio)', step: 28, match: () => step === 28 },
