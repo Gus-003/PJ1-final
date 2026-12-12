@@ -635,31 +635,7 @@
   <div class="sc-no">✕ ใช้ได้เฉพาะฟังก์ชันที่กำหนด และออกแบบสำหรับเครื่องฝึกจำลองการบินเท่านั้น ไม่ใช้กับอากาศยานจริง</div>
 </div>
 <div id="eq" class="glass" aria-hidden="true"><div class="tag" id="eq-tag"></div><h2 id="eq-title"></h2><p id="eq-body"></p><div class="var" id="eq-var"></div></div>
-<div id="mcp-dir" class="glass" aria-hidden="true">
-  <div class="dir-root">
-    <svg class="dir-ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-    <span class="dir-root-name">mcp_server/</span>
-    <span class="dir-root-sub">ฝั่งรับคำสั่งและคุม X-Plane / ฮาร์ดแวร์</span>
-  </div>
-  <div class="dir-tree">
-    <div class="dir-row">
-      <div class="dir-folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>tools/</div>
-      <div class="dir-desc">รวมชุดคำสั่ง (MCP Tools) ทั้งหมดที่เปิดให้ AI เรียกใช้งาน เช่น อ่านค่า/คุมเครื่องบิน, ค้นหาสนามบิน, และคุมจอ</div>
-    </div>
-    <div class="dir-row">
-      <div class="dir-folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>xplane/</div>
-      <div class="dir-desc">ชั้นเชื่อมต่อกับเกม X-Plane 12 โดยตรง</div>
-    </div>
-    <div class="dir-row">
-      <div class="dir-folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>hardware/</div>
-      <div class="dir-desc">ส่วนเชื่อมต่อและสั่งงานอุปกรณ์ฮาร์ดแวร์ภายนอก (เช่น จอแยกบน Raspberry Pi ผ่าน SSH / Serial)</div>
-    </div>
-    <div class="dir-row">
-      <div class="dir-folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>data-plane/</div>
-      <div class="dir-desc">เก็บเอกสารคู่มือและไฟล์ตัวอย่างอ้างอิง</div>
-    </div>
-  </div>
-</div>
+<div id="mcp-dir" class="glass" aria-hidden="true"></div>
 <div id="mcp-board" class="glass" aria-hidden="true"></div>
 <div id="ag-chat" class="glass" aria-hidden="true">
   <div class="ag-top">
@@ -3221,6 +3197,30 @@ function animateChapter3(dt, t) {
   }
 }
 
+const DIR_ICO = '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+const renderMcpDir = ({ root, sub, items }) =>
+  `<div class="dir-root"><svg class="dir-ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="dir-root-name">${root}</span><span class="dir-root-sub">${sub}</span></div><div class="dir-tree">${items.map(([f, d]) => `<div class="dir-row"><div class="dir-folder">${DIR_ICO}${f}</div><div class="dir-desc">${d}</div></div>`).join('')}</div>`;
+const MCP_DIRS = {
+  server: {
+    root: 'mcp_server/',
+    sub: 'ฝั่งรับคำสั่งและคุม X-Plane / ฮาร์ดแวร์',
+    items: [
+      ['tools/', 'รวมชุดคำสั่ง (MCP Tools) ทั้งหมดที่เปิดให้ AI เรียกใช้งาน เช่น อ่านค่า/คุมเครื่องบิน, ค้นหาสนามบิน, และคุมจอ'],
+      ['xplane/', 'ชั้นเชื่อมต่อกับเกม X-Plane 12 โดยตรง'],
+      ['hardware/', 'ส่วนเชื่อมต่อและสั่งงานอุปกรณ์ฮาร์ดแวร์ภายนอก (เช่น จอแยกบน Raspberry Pi ผ่าน SSH / Serial)'],
+      ['data-plane/', 'เก็บเอกสารคู่มือและไฟล์ตัวอย่างอ้างอิง'],
+    ],
+  },
+  client: {
+    root: 'mcp_client/',
+    sub: 'ฝั่ง UI, Agent และคุยกับ LLM API',
+    items: [
+      ['agent/', 'ส่วนวนลูปการทำงานของ AI และตัวกลางสำหรับเชื่อมต่อกับ LLM API ค่ายต่างๆ'],
+      ['transport/', 'ส่วนจัดการเปิด/ปิดการเชื่อมต่อและส่ง-รับคำสั่งกับ mcp_server'],
+      ['knowledge/', 'เก็บไฟล์ความรู้/ขั้นตอนการบิน (.md) ที่จะถูกโหลดไปใส่ใน System Prompt ให้ AI ใช้เป็นแนวทาง'],
+    ],
+  },
+};
 const renderMcpTools = (items) => `<div class="mcp-list">${items.map(([n, label, ex], i) => `<div class="mcp-item${i === items.length - 1 && items.length % 2 === 1 ? ' wide' : ''}"><span class="mcp-num">${String(n).padStart(2, '0')}</span><div class="mcp-txt"><span class="mcp-name">${label}</span><span class="mcp-ex">เช่น ${ex}</span></div></div>`).join('')}</div>`;
 const MCP_TOOL_PAGES = [
   [
@@ -3255,9 +3255,9 @@ function showChapter2() {
   else if (!r && react.visible) gsap.killTweensOf(react.scale), gsap.to(react.scale, { x: 0.001, y: 0.001, duration: 0.4, onComplete: () => (react.visible = false) });
   const onMcp = step >= MCP_STEP && step <= MCP_CHAT_STEP;
   const onMcpLogo = false;
-  const onMcpDir = step === MCP_STEP;
+  const onMcpDir = step === MCP_STEP || step === MCP_CLIENT_STEP;
   const onMcpTools = step === MCP_STEP + 1 || step === MCP_STEP + 2;
-  const onGradio = step === MCP_CLIENT_STEP || step === MCP_CHAT_STEP;
+  const onGradio = step === MCP_CHAT_STEP;
   const onAgChat = step === MCP_CHAT_STEP;
   const onRainCmd = step === RAIN_STEP || step === CLEAR_STEP;
   const inFlow1 = step >= FLOW_STEP && step <= FLOW_LAST;
@@ -3280,6 +3280,7 @@ function showChapter2() {
     gsap.killTweensOf(gradioHero.scale); gsap.killTweensOf(gradioHero.position);
     gsap.to(gradioHero.scale, { x: 0.001, y: 0.001, duration: 0.4, ease: 'power2.in', onComplete: () => { gradioHero.visible = false; gradioHero.position.x = -0.3; } });
   }
+  if (onMcpDir) $('mcp-dir').innerHTML = renderMcpDir(MCP_DIRS[step === MCP_STEP ? 'server' : 'client']);
   if (onMcpTools) $('mcp-board').innerHTML = renderMcpTools(MCP_TOOL_PAGES[step - MCP_STEP - 1]);
   $('mcp-dir').classList.toggle('show', onMcpDir);
   $('mcp-board').classList.toggle('show', onMcpTools);
@@ -3302,7 +3303,7 @@ function showChapter2() {
       MCP_ICON],
     [MCP_STEP + 1]: ['MCP TOOLSETS · 1 / 2', 'ชุดเครื่องมือใน MCP', 'หมวด 1–5 จากทั้งหมด 10 หมวด', MCP_ICON],
     [MCP_STEP + 2]: ['MCP TOOLSETS · 2 / 2', 'ชุดเครื่องมือใน MCP', 'หมวด 6–10 จากทั้งหมด 10 หมวด', MCP_ICON],
-    [MCP_CLIENT_STEP]: ['MCP CLIENT · GRADIO', 'MCP Client คืออะไร?',
+    [MCP_CLIENT_STEP]: ['MCP CLIENT · GRADIO', 'MCP Client',
       'ส่วนหน้าฝั่งผู้ใช้ที่เชื่อม <b>LLM</b> เข้ากับ <b>MCP Server</b> ผ่าน <b>JSON-RPC</b><br>รับคำสั่งภาษาธรรมชาติผ่านเว็บอินเทอร์เฟซ <b>Gradio</b> แล้ววนรอบคิด-เรียกเครื่องมือ-แสดงผลตอบกลับทันที'],
     [MCP_CHAT_STEP]: ['MCP CLIENT · GRADIO', 'MCP Client คืออะไร?',
       'ส่วนหน้าฝั่งผู้ใช้ที่เชื่อม <b>LLM</b> เข้ากับ <b>MCP Server</b> ผ่าน <b>JSON-RPC</b><br>รับคำสั่งภาษาธรรมชาติผ่านเว็บอินเทอร์เฟซ <b>Gradio</b> แล้ววนรอบคิด-เรียกเครื่องมือ-แสดงผลตอบกลับทันที',
